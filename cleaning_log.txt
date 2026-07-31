@@ -1,0 +1,8 @@
+parmad.txt -> criminal/parmad_cleaned.txt | raw=36025 cleaned=31723 removed=4302
+मुलुकी-अपराध-संहिता-ऐन-२०७४.txt -> criminal/मुलुकी-अपराध-संहिता-ऐन-२०७४_cleaned.txt | raw=199741 cleaned=194489 removed=5252
+15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv.txt -> family/15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv_cleaned.txt | raw=18648 cleaned=15030 removed=3618
+children's act 075.txt -> family/children's act 075_cleaned.txt | raw=68080 cleaned=65398 removed=2682
+मुलुकी_देवानी_(संहिता) ऐन,_२०७४.txt -> family/मुलुकी_देवानी_(संहिता) ऐन,_२०७४_cleaned.txt | raw=422171 cleaned=426007 removed=-3836
+6.भम_समबनध_ऐन_२०२१.txt -> land/6.भम_समबनध_ऐन_२०२१_cleaned.txt | raw=82663 cleaned=72390 removed=10273
+land acqusition acr 034.txt -> land/land acqusition acr 034_cleaned.txt | raw=33621 cleaned=34695 removed=-1074
+land revenue act 034.txt -> land/land revenue act 034_cleaned.txt | raw=33132 cleaned=29336 removed=3796

@@ -1,0 +1,8 @@
+15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv.txt -> 15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv_cleaned.txt | raw=18648 cleaned=15043 removed=3605
+6.भम_समबनध_ऐन_२०२१.txt -> 6.भम_समबनध_ऐन_२०२१_cleaned.txt | raw=82663 cleaned=72383 removed=10280
+children's act 075.txt -> children's act 075_cleaned.txt | raw=68080 cleaned=64913 removed=3167
+land acqusition acr 034.txt -> land acqusition acr 034_cleaned.txt | raw=33621 cleaned=32268 removed=1353
+land revenue act 034.txt -> land revenue act 034_cleaned.txt | raw=33132 cleaned=29315 removed=3817
+parmad.txt -> parmad_cleaned.txt | raw=36025 cleaned=31810 removed=4215
+मुलुकी-अपराध-संहिता-ऐन-२०७४.txt -> मुलुकी-अपराध-संहिता-ऐन-२०७४_cleaned.txt | raw=199741 cleaned=194479 removed=5262
+मुलुकी_देवानी_(संहिता) ऐन,_२०७४.txt -> मुलुकी_देवानी_(संहिता) ऐन,_२०७४_cleaned.txt | raw=422171 cleaned=426007 removed=-3836

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+env/
+
+# IDE/Extensions
+.vscode/
+*.vsix
+
+# Data and Databases
+chroma_db_data/
+pdf_files/
+txt_files/
+jsonl_files/
+data/
+output/
+scratch/
+cleaning_log.txt

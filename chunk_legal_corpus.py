@@ -2,6 +2,10 @@ import os
 import re
 import json
 import unicodedata
+from transformers import AutoTokenizer
+
+# Initialize tokenizer for exact token counting
+TOKENIZER = AutoTokenizer.from_pretrained('intfloat/multilingual-e5-large')
 
 # Regex for structural markers
 CHAPTER_RE = re.compile(r"^(पर[रि]च्छेद\s*[-–]?\s*[०-९0-9क-ह]+)")
@@ -19,10 +23,10 @@ STRUCT_MARKER_RE = re.compile(
 # Regex for splitting sentences (Devanagari danda, period, question mark)
 SENTENCE_SPLIT_RE = re.compile(r'(?<=[।.?])\s+')
 
-def approximate_tokens(text):
-    return len(text.split())
+def exact_tokens(text):
+    return len(TOKENIZER.encode(text))
 
-def chunk_text_by_tokens(text, max_tokens=450, overlap=50):
+def chunk_text_by_tokens(text, max_tokens=500, overlap=50):
     sentences = SENTENCE_SPLIT_RE.split(text)
     chunks = []
     
@@ -34,7 +38,7 @@ def chunk_text_by_tokens(text, max_tokens=450, overlap=50):
         if not sentence:
             continue
             
-        sentence_tokens = approximate_tokens(sentence)
+        sentence_tokens = exact_tokens(sentence)
         
         # If adding this sentence exceeds max_tokens AND we already have sentences
         if current_token_count + sentence_tokens > max_tokens and current_chunk_sentences:
@@ -46,7 +50,7 @@ def chunk_text_by_tokens(text, max_tokens=450, overlap=50):
             overlap_sentences = []
             overlap_tokens = 0
             for prev_sentence in reversed(current_chunk_sentences):
-                prev_tokens = approximate_tokens(prev_sentence)
+                prev_tokens = exact_tokens(prev_sentence)
                 if overlap_tokens + prev_tokens > overlap and overlap_sentences:
                     break
                 overlap_sentences.insert(0, prev_sentence)
@@ -144,9 +148,9 @@ def process_corpus(data_dir, output_dir):
                     continue
                     
                 # If section text is too long, chunk it
-                # We use 450 tokens to aim for 400-500 range
+                # We use 500 tokens to stay under the 512 token limit
                 try:
-                    text_chunks = chunk_text_by_tokens(sec["text"], max_tokens=450, overlap=50)
+                    text_chunks = chunk_text_by_tokens(sec["text"], max_tokens=500, overlap=50)
                     
                     # Detect language for metadata
                     is_english_doc = sec["text"].lower().count(' the ') > 2 or sec["text"].lower().count(' and ') > 2
@@ -164,7 +168,7 @@ def process_corpus(data_dir, output_dir):
                             }
                         })
                         summary_log[domain]["total_chunks"] += 1
-                        summary_log[domain]["total_length"] += approximate_tokens(chunk_text)
+                        summary_log[domain]["total_length"] += exact_tokens(chunk_text)
                 except Exception as e:
                     summary_log[domain]["failed_sections"] += 1
                     print(f"Failed to chunk section {sec['section_number']} in {filename}: {e}")

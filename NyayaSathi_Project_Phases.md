@@ -22,7 +22,7 @@
 
 ---
 
-## Phase 2 — Data Collection & Preprocessing 🔄 *In Progress (current focus)*
+## Phase 2 — Data Collection & Preprocessing ✅ *Completed*
 - Scrape/compile legal corpus:
   - Criminal: Criminal Code 2074, Criminal Procedure Code 2074, Evidence Act 2031
   - Family/Civil: Civil Code 2074 Part 2, Children's Act 2075, Domestic Violence Act 2066
@@ -34,11 +34,11 @@
 - Metadata tagging: domain / act / chapter / section / language / source.
 - Failed-parse logging for manual review.
 - **Deliverable:** Clean, chunked, metadata-tagged corpus ready for ingestion.
-- **Owner:** Akash (pipeline/architecture), Arati (scraping/data).
+-
 
 ---
 
-## Phase 3 — Vector Store & RAG Pipeline
+## Phase 3 — Vector Store & RAG Pipeline ✅ *Completed*
 - Ingest chunks into ChromaDB across 3 domain collections (`nyayasathi_criminal`, `nyayasathi_family`, `nyayasathi_land`), cosine similarity space.
 - Embed with multilingual-e5-large (LaBSE fallback for edge cases).
 - Build retrieval logic: domain routing → top-k retrieval → context assembly.
@@ -51,11 +51,14 @@
 
 ---
 
-## Phase 4 — Backend Development
+## Phase 4 — Backend Development 🔄 *In Progress (current focus)*
 - FastAPI service layer: query endpoint, domain classifier, session handling.
 - PostgreSQL schema: users, query logs, feedback, citation records.
 - Auth (if needed), rate limiting, logging.
 - Dockerize backend; set up GitHub Actions CI/CD.
+- **Challenge - Nepali Language Generation:** Ensure strict system prompts (potentially testing Qwen 2.5 vs LLaMA) to prevent the local LLM from code-switching or hallucinating grammar in the low-resource Nepali context.
+- **Challenge - Hardware/Memory Constraints:** Manage memory offloading (e.g., using 4-bit GGUF quantization) to run both `multilingual-e5-large` and the local LLM concurrently without triggering Out-Of-Memory (OOM) crashes on WSL2.
+- **Challenge - Strict Citation Grounding:** Programmatically pass exact chunk metadata directly from the backend retrieval logic to the frontend to avoid LLM-hallucinated citations.
 - **Deliverable:** Deployable backend API serving the RAG pipeline.
 
 ---
@@ -63,9 +66,9 @@
 ## Phase 5 — Frontend Development
 - React.js + Tailwind bilingual chat interface (Nepali/English toggle).
 - Citation display (act/section/source per answer).
+- **Challenge - Strict Citation Grounding UI:** Ensure citations are rendered strictly from the backend's explicit metadata payload (Act, Chapter, Section), rather than parsing them from the LLM's generative text output, guaranteeing legal accuracy.
 - Query history, feedback capture (thumbs up/down) for eval iteration.
 - **Deliverable:** Usable web UI connected to backend.
-- **Owner:** Mohit.
 
 ---
 
@@ -73,8 +76,9 @@
 - End-to-end integration: frontend ↔ backend ↔ vector store ↔ LLM.
 - Unit tests (chunking, retrieval, guard thresholds), integration tests (API), UI testing.
 - Load/latency testing for response times, specifically profiling the dual hallucination guard overhead.
+- **Challenge - Dual Hallucination Guard Latency:** Optimize FastAPI for asynchronous streaming and mitigate the massive latency spikes caused by the post-generation re-embedding check (Guard ②). Consider streaming partial drafts or using a lightweight fallback embedding model just for the guard.
 - **Deliverable:** Stable, integrated system passing test suite.
-- **Owner:** Shristi.
+-
 
 ---
 
@@ -110,9 +114,9 @@
 |---|---|
 | 0 – Proposal | June 2026 ✅ |
 | 1 – Setup | June–July 2026 ✅ |
-| 2 – Data Pipeline | July–Aug 2026 🔄 |
-| 3 – RAG Pipeline | Aug–Sept 2026 |
-| 4 – Backend | Sept–Oct 2026 |
+| 2 – Data Pipeline | July–Aug 2026 ✅ |
+| 3 – RAG Pipeline | Aug–Sept 2026 ✅ |
+| 4 – Backend | Sept–Oct 2026 🔄 |
 | 5 – Frontend | Oct–Nov 2026 |
 | 6 – Integration/Testing | Nov–Dec 2026 |
 | 7 – Evaluation | Dec 2026–Jan 2027 |

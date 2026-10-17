@@ -24,9 +24,13 @@ POST_LLM_GUARD_THRESHOLD = 0.5
 OLLAMA_URL = "http://localhost:11434/api/generate"
 DEFAULT_OLLAMA_MODEL = "llama3.1"
 
-# Global cache for embedding model and Chroma stores
+import threading
+
+# Global cache and thread locks for embedding model and Chroma stores
 _EMBEDDINGS = None
+_EMBEDDINGS_LOCK = threading.Lock()
 _VECTOR_STORES = {}
+_VECTOR_STORES_LOCK = threading.Lock()
 
 PROMPT_TEMPLATE = """You are an expert Nepalese legal assistant. You are given a context of extracted legal text to answer the user's question.
 
@@ -47,27 +51,32 @@ Answer:"""
 def get_cached_embeddings():
     global _EMBEDDINGS
     if _EMBEDDINGS is None:
-        _EMBEDDINGS = get_embedding_model()
+        with _EMBEDDINGS_LOCK:
+            if _EMBEDDINGS is None:
+                _EMBEDDINGS = get_embedding_model()
     return _EMBEDDINGS
 
 def clear_chroma_cache(domain: Optional[str] = None):
     global _VECTOR_STORES
-    if domain:
-        _VECTOR_STORES.pop(domain, None)
-    else:
-        _VECTOR_STORES.clear()
+    with _VECTOR_STORES_LOCK:
+        if domain:
+            _VECTOR_STORES.pop(domain, None)
+        else:
+            _VECTOR_STORES.clear()
 
 def get_chroma_collection(domain: str):
     global _VECTOR_STORES
     if domain not in _VECTOR_STORES:
-        db_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "chroma_db_data")
-        collection_name = f"nyayasathi_{domain}"
-        embeddings = get_cached_embeddings()
-        _VECTOR_STORES[domain] = Chroma(
-            collection_name=collection_name,
-            embedding_function=embeddings,
-            persist_directory=db_path
-        )
+        with _VECTOR_STORES_LOCK:
+            if domain not in _VECTOR_STORES:
+                db_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "chroma_db_data")
+                collection_name = f"nyayasathi_{domain}"
+                embeddings = get_cached_embeddings()
+                _VECTOR_STORES[domain] = Chroma(
+                    collection_name=collection_name,
+                    embedding_function=embeddings,
+                    persist_directory=db_path
+                )
     return _VECTOR_STORES[domain]
 
 def cosine_similarity(vec1: List[float], vec2: List[float]) -> float:

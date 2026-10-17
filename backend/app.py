@@ -35,12 +35,20 @@ app.add_middleware(
 
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from backend.database import init_db
 
 DIST_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "dist")
 if os.path.exists(DIST_DIR):
     assets_dir = os.path.join(DIST_DIR, "assets")
     if os.path.exists(assets_dir):
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+@app.on_event("startup")
+def on_startup():
+    init_db()
+    # Safely warm up embedding model on startup
+    from backend.rag_service import get_cached_embeddings
+    get_cached_embeddings()
 
 @app.get("/")
 def read_root():

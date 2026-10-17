@@ -1,0 +1,693 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  Scale, 
+  Globe, 
+  Send, 
+  BookOpen, 
+  CheckCircle2, 
+  AlertTriangle, 
+  Plus,
+  MessageSquare,
+  Copy,
+  Check,
+  ThumbsUp,
+  ThumbsDown,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ArrowRight,
+  ShieldCheck,
+  Trash2,
+  Download,
+  Activity
+} from 'lucide-react';
+
+const TRANSLATIONS = {
+  ne: {
+    appTitle: "न्यायसाथी",
+    appSubtitle: "नेपालको कानुनी सहायक",
+    newChat: "नयाँ कुराकानी",
+    historyTitle: "पछिल्ला कुराकानीहरू",
+    noHistory: "कुनै इतिहास छैन",
+    clearHistory: "इतिहास मेटाउनुहोस्",
+    langToggle: "English",
+    domainLabel: "क्षेत्र:",
+    domains: {
+      auto: "✨ स्वतः पहिचान",
+      criminal: "⚖️ फौजदारी",
+      family: "👨‍👩‍👧 देवानी/पारिवारिक",
+      land: "🌾 भूमिसम्बन्धी"
+    },
+    welcomeTitle: "नेपालको कानुन सम्बन्धी के जानकारी चाहिन्छ?",
+    welcomeSubtitle: "मुलुकी अपराध संहिता, देवानी संहिता र भूमिसम्बन्धी ऐनका प्रमाणित दफाहरूमा आधारित भरपर्दो परामर्श।",
+    sampleQuestions: [
+      { q: "चोरीको कसूरमा के कस्तो सजाय हुन्छ?", domain: "criminal" },
+      { q: "पति र पत्नी बीच सम्बन्धविच्छेद गर्ने कानुनी प्रक्रिया के हो?", domain: "family" },
+      { q: "मोही हक टुट्ने भएमा के व्यवस्था छ?", domain: "land" },
+      { q: "ठगीको कसूर र सजाय सम्बन्धी कानुन के छ?", domain: "criminal" }
+    ],
+    inputPlaceholder: "आफ्नो कानुनी जिज्ञासा सोध्नुहोस्... (Enter थिचेर पठाउनुहोस्)",
+    citationsTitle: "प्रमाणित कानुनी दफाहरू (Verified Citations)",
+    relevanceLabel: "सम्बन्धितता:",
+    guardPassed: "प्रमाणित",
+    driftWarning: "चेतावनी: उत्तर मूल कानुनी पाठभन्दा केही फरक हुन सक्छ।",
+    searchingStatus: "नेपाल कानुनको दफा र अनुसूचीहरू खोज्दै...",
+    copied: "कपी भयो!",
+    copy: "कपी",
+    thanksFeedback: "प्रतिक्रिया सुरक्षित भयो!",
+    submitFeedback: "पेश गर्नुहोस्",
+    cancelFeedback: "रद्द गर्नुहोस्",
+    feedbackPlaceholder: "कुनै टिप्पणी भए यहाँ लेख्नुहोस् (ऐच्छिक)...",
+    exportChat: "डाउनलोड",
+    disclaimer: "न्यायसाथी नेपालको आधिकारिक ऐन र दफामा आधारित छ। यो कानुन व्यवसायीको औपचारिक सल्लाहको विकल्प होइन।",
+    errorConnecting: "ब्याकइन्ड सर्भरसँग सम्पर्क हुन सकेन। कृपया 'python -m uvicorn backend.app:app' चालु रहेको सुनिश्चित गर्नुहोस्।"
+  },
+  en: {
+    appTitle: "NyayaSathi",
+    appSubtitle: "Nepalese Legal AI Assistant",
+    newChat: "New Chat",
+    historyTitle: "Recent Chats",
+    noHistory: "No chat history yet",
+    clearHistory: "Clear History",
+    langToggle: "नेपाली",
+    domainLabel: "Domain:",
+    domains: {
+      auto: "✨ Auto Detect",
+      criminal: "⚖️ Criminal",
+      family: "👨‍👩‍👧 Family/Civil",
+      land: "🌾 Land Law"
+    },
+    welcomeTitle: "How can I help you with Nepalese Law?",
+    welcomeSubtitle: "Grounded directly in the Criminal Code, Civil Code, and Land Acts with zero hallucinated citations.",
+    sampleQuestions: [
+      { q: "What is the legal punishment for theft?", domain: "criminal" },
+      { q: "What are the legal grounds for divorce in Nepal?", domain: "family" },
+      { q: "What happens when tenancy (Mohiyani) rights are severed?", domain: "land" },
+      { q: "What is the penalty for fraud and cheating?", domain: "criminal" }
+    ],
+    inputPlaceholder: "Ask a legal question... (Press Enter to send)",
+    citationsTitle: "Verified Statutory Citations",
+    relevanceLabel: "Relevance:",
+    guardPassed: "Verified",
+    driftWarning: "Notice: Answer may have slight semantic drift from original context.",
+    searchingStatus: "Searching statutory database and section codes...",
+    copied: "Copied!",
+    copy: "Copy",
+    thanksFeedback: "Feedback recorded!",
+    submitFeedback: "Submit",
+    cancelFeedback: "Cancel",
+    feedbackPlaceholder: "Optional comment on legal accuracy...",
+    exportChat: "Export",
+    disclaimer: "NyayaSathi is grounded in official Nepalese statutes. Not a substitute for formal advice from an advocate.",
+    errorConnecting: "Could not connect to backend server. Make sure FastAPI is running on port 8000."
+  }
+};
+
+const API_BASE = (typeof window !== 'undefined' && window.location.port === '5173')
+  ? 'http://localhost:8000'
+  : '';
+
+export default function App() {
+  const [lang, setLang] = useState('ne');
+  const [selectedDomain, setSelectedDomain] = useState('auto');
+  const [messages, setMessages] = useState([]);
+  const [inputQuery, setInputQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [copiedId, setCopiedId] = useState(null);
+  
+  // Feedback states
+  const [activeFeedbackQueryId, setActiveFeedbackQueryId] = useState(null);
+  const [feedbackRating, setFeedbackRating] = useState(null);
+  const [feedbackComment, setFeedbackComment] = useState('');
+  const [feedbackGiven, setFeedbackGiven] = useState({});
+
+  // Health and Sessions
+  const [systemStats, setSystemStats] = useState({ total_chunks: 2423, status: 'healthy' });
+  const [sessions, setSessions] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nyayasathi_sessions');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [currentSessionId, setCurrentSessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 9));
+
+  const chatBottomRef = useRef(null);
+  const textareaRef = useRef(null);
+  const t = TRANSLATIONS[lang];
+
+  useEffect(() => {
+    chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isLoading]);
+
+  useEffect(() => {
+    localStorage.setItem('nyayasathi_sessions', JSON.stringify(sessions));
+  }, [sessions]);
+
+  // Initial Health Check
+  useEffect(() => {
+    fetch(`${API_BASE}/api/health`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.chroma_collections) {
+          const total = Object.values(data.chroma_collections)
+            .filter(v => typeof v === 'number')
+            .reduce((a, b) => a + b, 0);
+          setSystemStats({ total_chunks: total || 2423, status: 'healthy' });
+        }
+      })
+      .catch(() => {
+        setSystemStats(prev => ({ ...prev, status: 'offline' }));
+      });
+  }, []);
+
+  const toggleLanguage = () => {
+    setLang(prev => (prev === 'ne' ? 'en' : 'ne'));
+  };
+
+  const startNewChat = () => {
+    const newId = 'sess_' + Math.random().toString(36).substring(2, 9);
+    setCurrentSessionId(newId);
+    setMessages([]);
+    setInputQuery('');
+    setActiveFeedbackQueryId(null);
+    if (textareaRef.current) textareaRef.current.focus();
+  };
+
+  const loadSessionHistory = async (sessionId) => {
+    setCurrentSessionId(sessionId);
+    setActiveFeedbackQueryId(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/history/${sessionId}`);
+      if (res.ok) {
+        const data = await res.json();
+        const loadedMessages = [];
+        (data.messages || []).forEach(m => {
+          loadedMessages.push({
+            id: `u_${m.query_id}`,
+            role: 'user',
+            content: m.query
+          });
+          loadedMessages.push({
+            id: m.query_id,
+            role: 'assistant',
+            content: m.answer,
+            domain: m.domain,
+            citations: m.citations || [],
+            queryId: m.query_id
+          });
+        });
+        setMessages(loadedMessages);
+      }
+    } catch (err) {
+      console.error("Could not load session history:", err);
+    }
+  };
+
+  const deleteSession = (e, sessionId) => {
+    e.stopPropagation();
+    const updated = sessions.filter(s => s.id !== sessionId);
+    setSessions(updated);
+    if (currentSessionId === sessionId) {
+      startNewChat();
+    }
+  };
+
+  const handleCopy = (text, id) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const openFeedbackPrompt = (queryId, rating) => {
+    if (feedbackGiven[queryId]) return;
+    setActiveFeedbackQueryId(queryId);
+    setFeedbackRating(rating);
+    setFeedbackComment('');
+  };
+
+  const submitFeedback = async () => {
+    if (!activeFeedbackQueryId) return;
+    try {
+      await fetch(`${API_BASE}/api/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query_id: activeFeedbackQueryId,
+          rating: feedbackRating,
+          comment: feedbackComment.trim() || (feedbackRating === 1 ? "Positive evaluation" : "Negative evaluation")
+        })
+      });
+      setFeedbackGiven(prev => ({ ...prev, [activeFeedbackQueryId]: feedbackRating }));
+    } catch (e) {
+      console.error("Feedback submission error:", e);
+    } finally {
+      setActiveFeedbackQueryId(null);
+    }
+  };
+
+  const exportTranscript = () => {
+    if (messages.length === 0) return;
+    let transcript = `NyayaSathi Legal Consultation Transcript\nDate: ${new Date().toLocaleString()}\nSession: ${currentSessionId}\n\n=========================================\n\n`;
+    messages.forEach(m => {
+      if (m.role === 'user') {
+        transcript += `[USER]: ${m.content}\n\n`;
+      } else {
+        transcript += `[NYAYASATHI ASSISTANT - Domain: ${m.domain || 'General'}]:\n${m.content}\n\n`;
+        if (m.citations && m.citations.length > 0) {
+          transcript += `Citations:\n`;
+          m.citations.forEach(c => {
+            transcript += ` - ${c.act_name} | ${c.chapter || ''} | ${c.section_number}\n`;
+          });
+          transcript += `\n`;
+        }
+        transcript += `-----------------------------------------\n\n`;
+      }
+    });
+
+    const blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `NyayaSathi_${currentSessionId}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleSend = async (queryOverride) => {
+    const queryToSend = queryOverride || inputQuery;
+    if (!queryToSend.trim() || isLoading) return;
+
+    const userMessage = {
+      id: Date.now(),
+      role: 'user',
+      content: queryToSend.trim()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputQuery('');
+    setIsLoading(true);
+
+    // Save session in sidebar
+    setSessions(prev => {
+      const exists = prev.find(s => s.id === currentSessionId);
+      if (!exists) {
+        return [{ id: currentSessionId, title: queryToSend.trim(), date: new Date().toLocaleDateString() }, ...prev];
+      }
+      return prev;
+    });
+
+    try {
+      const response = await fetch(`${API_BASE}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: queryToSend.trim(),
+          domain: selectedDomain,
+          session_id: currentSessionId,
+          provider: 'auto'
+        })
+      });
+
+      if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+
+      const data = await response.json();
+
+      const botMessage = {
+        id: data.query_id || Date.now(),
+        role: 'assistant',
+        content: data.answer,
+        citations: data.citations || [],
+        domain: data.domain,
+        warningStatus: data.warning_status,
+        warningMessage: data.warning_message,
+        relevanceScore: data.relevance_score,
+        queryId: data.query_id
+      };
+
+      setMessages(prev => [...prev, botMessage]);
+    } catch (err) {
+      console.error("Chat error:", err);
+      setMessages(prev => [
+        ...prev,
+        {
+          id: Date.now(),
+          role: 'assistant',
+          content: t.errorConnecting,
+          isError: true
+        }
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  return (
+    <div className="chatbot-shell">
+      {/* Collapsible Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
+        <div className="sidebar-header">
+          <div className="sidebar-brand">
+            <div className="sidebar-brand-icon">
+              <Scale size={20} />
+            </div>
+            <div className="sidebar-brand-text">
+              <h2>NyayaSathi</h2>
+              <p>Nepal Legal AI</p>
+            </div>
+          </div>
+          <button 
+            className="icon-btn" 
+            onClick={() => setSidebarOpen(false)}
+            style={{ color: '#94a3b8', borderColor: '#334155' }}
+            title="Collapse Sidebar"
+          >
+            <PanelLeftClose size={18} />
+          </button>
+        </div>
+
+        <button className="new-chat-btn" onClick={startNewChat}>
+          <Plus size={18} />
+          <span>{t.newChat}</span>
+        </button>
+
+        <div className="sidebar-history-label">{t.historyTitle}</div>
+
+        <div className="sidebar-history-list">
+          {sessions.length === 0 ? (
+            <p style={{ padding: '10px 16px', fontSize: '0.8rem', color: '#64748b' }}>
+              {t.noHistory}
+            </p>
+          ) : (
+            sessions.map(s => (
+              <div
+                key={s.id}
+                className={`history-item ${s.id === currentSessionId ? 'active' : ''}`}
+                onClick={() => loadSessionHistory(s.id)}
+              >
+                <div className="history-item-main">
+                  <MessageSquare size={14} style={{ flexShrink: 0, opacity: 0.7 }} />
+                  <span className="history-item-title">{s.title}</span>
+                </div>
+                <button 
+                  className="history-item-del" 
+                  onClick={(e) => deleteSession(e, s.id)}
+                  title="Delete chat"
+                >
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div className="sidebar-footer">
+          <div>TU IOE BCT Final Year Project</div>
+          <div className="system-status-chip">
+            <div className="status-dot"></div>
+            <span>{systemStats.total_chunks} legal chunks indexed</span>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Chat Stage */}
+      <div className="main-stage">
+        {/* Top Navbar */}
+        <header className="top-navbar">
+          <div className="nav-left">
+            {!sidebarOpen && (
+              <button 
+                className="icon-btn" 
+                onClick={() => setSidebarOpen(true)}
+                title="Open Sidebar"
+              >
+                <PanelLeftOpen size={18} />
+              </button>
+            )}
+            <div className="nav-title">{t.appTitle}</div>
+          </div>
+
+          {/* Domain Selection Tabs */}
+          <div className="domain-pill-group">
+            {Object.entries(t.domains).map(([key, label]) => (
+              <button
+                key={key}
+                className={`nav-domain-pill ${selectedDomain === key ? 'active' : ''}`}
+                onClick={() => setSelectedDomain(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="nav-right">
+            {messages.length > 0 && (
+              <button 
+                className="export-btn" 
+                onClick={exportTranscript}
+                title="Download chat consultation transcript"
+              >
+                <Download size={14} />
+                <span>{t.exportChat}</span>
+              </button>
+            )}
+            <button className="lang-switch-btn" onClick={toggleLanguage}>
+              <Globe size={15} />
+              <span>{t.langToggle}</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Chat Messages Feed */}
+        <div className="chat-feed">
+          <div className="feed-container">
+            {messages.length === 0 ? (
+              <div className="welcome-hero">
+                <div className="hero-emblem">
+                  <Scale size={32} />
+                </div>
+                <h1>{t.welcomeTitle}</h1>
+                <p>{t.welcomeSubtitle}</p>
+
+                <div className="suggestions-grid">
+                  {t.sampleQuestions.map((sample, idx) => (
+                    <button
+                      key={idx}
+                      className="prompt-card"
+                      onClick={() => {
+                        setSelectedDomain(sample.domain || 'auto');
+                        handleSend(sample.q);
+                      }}
+                    >
+                      <span className="prompt-card-text">{sample.q}</span>
+                      <ArrowRight size={16} color="#2563eb" style={{ flexShrink: 0 }} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              messages.map(msg => (
+                <div 
+                  key={msg.id} 
+                  className={`message-turn ${msg.role === 'user' ? 'user-turn' : 'bot-turn'}`}
+                >
+                  {msg.role === 'assistant' && (
+                    <div className="turn-avatar bot">
+                      <Scale size={18} />
+                    </div>
+                  )}
+
+                  <div className="turn-content">
+                    {msg.role === 'user' ? (
+                      <div className="user-bubble">{msg.content}</div>
+                    ) : (
+                      <div className="assistant-card">
+                        <div className="answer-body">{msg.content}</div>
+
+                        {/* Guard Warning Banner */}
+                        {msg.warningStatus && msg.warningMessage && (
+                          <div className="guard-banner warning">
+                            <AlertTriangle size={15} />
+                            <span>{msg.warningMessage}</span>
+                          </div>
+                        )}
+
+                        {/* Strict Grounded Citations Panel */}
+                        {msg.citations && msg.citations.length > 0 && (
+                          <div className="citations-panel">
+                            <div className="citations-label">
+                              <div className="citations-label-title">
+                                <BookOpen size={14} />
+                                <span>{t.citationsTitle}</span>
+                              </div>
+                              {msg.relevanceScore !== undefined && (
+                                <span className="confidence-tag">
+                                  <ShieldCheck size={12} style={{ display: 'inline', marginRight: 3 }} />
+                                  {t.relevanceLabel} {Math.round(msg.relevanceScore * 100)}% ({t.guardPassed})
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="citations-grid">
+                              {msg.citations.map((c, i) => (
+                                <div key={i} className="citation-chip">
+                                  <span className="citation-act-name">{c.act_name}</span>
+                                  <span className="citation-section-tag">
+                                    {c.chapter && `${c.chapter} • `}{c.section_number}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Response Action Toolbar */}
+                        <div className="response-toolbar">
+                          <span style={{ fontSize: '0.72rem' }}>
+                            Domain: <strong>{msg.domain || 'General'}</strong>
+                          </span>
+                          <div className="toolbar-actions">
+                            <button 
+                              className="tool-btn"
+                              onClick={() => handleCopy(msg.content, msg.id)}
+                            >
+                              {copiedId === msg.id ? (
+                                <>
+                                  <Check size={13} color="#059669" />
+                                  <span style={{ color: '#059669' }}>{t.copied}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={13} />
+                                  <span>{t.copy}</span>
+                                </>
+                              )}
+                            </button>
+
+                            {/* Feedback Thumb Buttons */}
+                            {msg.queryId && (
+                              <>
+                                <button
+                                  className={`tool-btn ${feedbackGiven[msg.queryId] === 1 ? 'active-positive' : ''}`}
+                                  onClick={() => openFeedbackPrompt(msg.queryId, 1)}
+                                  title="Accurate legal citation"
+                                >
+                                  <ThumbsUp size={13} />
+                                </button>
+                                <button
+                                  className={`tool-btn ${feedbackGiven[msg.queryId] === -1 ? 'active-negative' : ''}`}
+                                  onClick={() => openFeedbackPrompt(msg.queryId, -1)}
+                                  title="Inaccurate or incomplete"
+                                >
+                                  <ThumbsDown size={13} />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Interactive Feedback Comment Box */}
+                        {activeFeedbackQueryId === msg.queryId && (
+                          <div className="feedback-box">
+                            <input
+                              type="text"
+                              className="feedback-input"
+                              placeholder={t.feedbackPlaceholder}
+                              value={feedbackComment}
+                              onChange={(e) => setFeedbackComment(e.target.value)}
+                              autoFocus
+                            />
+                            <div className="feedback-actions">
+                              <button 
+                                className="feedback-cancel-btn"
+                                onClick={() => setActiveFeedbackQueryId(null)}
+                              >
+                                {t.cancelFeedback}
+                              </button>
+                              <button 
+                                className="feedback-submit-btn"
+                                onClick={submitFeedback}
+                              >
+                                {t.submitFeedback}
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {msg.role === 'user' && (
+                    <div className="turn-avatar user">
+                      You
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+
+            {/* Pulsing Loading Animation */}
+            {isLoading && (
+              <div className="message-turn bot-turn">
+                <div className="turn-avatar bot">
+                  <Scale size={18} />
+                </div>
+                <div className="turn-content">
+                  <div className="assistant-card">
+                    <div className="typing-skeleton">
+                      <div className="pulse-dot"></div>
+                      <div className="pulse-dot"></div>
+                      <div className="pulse-dot"></div>
+                      <span style={{ marginLeft: 6 }}>{t.searchingStatus}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div ref={chatBottomRef} />
+          </div>
+        </div>
+
+        {/* Input Bar Dock */}
+        <footer className="input-dock">
+          <div className="input-box-wrapper">
+            <textarea
+              ref={textareaRef}
+              className="input-textarea"
+              placeholder={t.inputPlaceholder}
+              value={inputQuery}
+              onChange={(e) => setInputQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+              disabled={isLoading}
+              rows={1}
+            />
+            <div className="input-controls">
+              <div className="input-domain-indicator">
+                <Scale size={13} />
+                <span>Active: {t.domains[selectedDomain]}</span>
+              </div>
+              <button 
+                className="input-send-btn"
+                onClick={() => handleSend()}
+                disabled={!inputQuery.trim() || isLoading}
+                title="Send Question"
+              >
+                <Send size={16} />
+              </button>
+            </div>
+          </div>
+          <p className="dock-disclaimer">{t.disclaimer}</p>
+        </footer>
+      </div>
+    </div>
+  );
+}

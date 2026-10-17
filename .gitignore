@@ -12,9 +12,17 @@ env/
 
 # Data and Databases
 chroma_db_data/
+*.db
+*.sqlite3
 pdf_files/
 txt_files/
 jsonl_files/
+# Caches & Testing
+.pytest_cache/
+node_modules/
+dist/
+
+# Artifacts & Local Datasets
 data/
 output/
 scratch/

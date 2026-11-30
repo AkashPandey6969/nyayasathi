@@ -13,10 +13,12 @@ load_dotenv()
 from backend.schemas import (
     ChatRequest, ChatResponse,
     FeedbackRequest, FeedbackResponse,
-    SessionHistoryResponse, MessageHistoryItem, Citation
+    SessionHistoryResponse, MessageHistoryItem, Citation,
+    DraftRequest, DraftResponse, ProceduralGuide
 )
 from backend.database import log_query, save_feedback, get_session_history, get_stats
 from backend.rag_service import query_rag_pipeline, get_chroma_collection
+from backend.draft_generator import generate_legal_draft
 
 app = FastAPI(
     title="NyayaSathi Legal Assistant API",
@@ -176,6 +178,7 @@ def chat_endpoint(request: ChatRequest):
     )
     
     citations_models = [Citation(**c) for c in result["citations"]]
+    guide_model = ProceduralGuide(**result["procedural_guide"]) if result.get("procedural_guide") else None
     
     return ChatResponse(
         query_id=query_id,
@@ -184,12 +187,30 @@ def chat_endpoint(request: ChatRequest):
         domain=result["domain"],
         answer=result["answer"],
         citations=citations_models,
+        procedural_guide=guide_model,
         warning_status=result["warning_status"],
         warning_message=result["warning_message"],
         relevance_score=result["relevance_score"],
         post_similarity_score=result["post_similarity_score"],
         latency_ms=result["latency_ms"]
     )
+
+@app.post("/api/generate_draft", response_model=DraftResponse)
+def create_draft(request: DraftRequest):
+    """
+    Generates structured Nepalese legal petition or FIR draft based on statutory grounds.
+    """
+    citations_data = [c.dict() for c in request.citations] if request.citations else []
+    draft = generate_legal_draft(
+        query=request.query,
+        domain=request.domain or "auto",
+        draft_type=request.draft_type or "auto",
+        applicant_name=request.applicant_name or "[निवेदकको नाम]",
+        respondent_name=request.respondent_name or "[विपक्षीको नाम]",
+        incident_details=request.incident_details,
+        citations=citations_data
+    )
+    return DraftResponse(**draft)
 
 @app.post("/api/feedback", response_model=FeedbackResponse)
 def submit_feedback(feedback: FeedbackRequest):

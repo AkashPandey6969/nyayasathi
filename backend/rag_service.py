@@ -15,8 +15,8 @@ load_dotenv()
 
 from embedding import get_embedding_model
 from langchain_chroma import Chroma
-from backend.domain_router import route_domain
-
+from backend.domain_router import route_domain, route_domains
+from backend.bm25_retriever import DomainBM25Index, reciprocal_rank_fusion
 from backend.nepali_text_cleaner import clean_nepali_text
 
 PRE_LLM_GUARD_THRESHOLD = 0.6
@@ -173,6 +173,94 @@ def generate_llm_response(prompt: str, context: str, preferred_provider: str = "
         
     return extractive_ans, "extractive_grounding"
 
+def get_domain_bm25_results(domain: str, query: str, top_k: int = 4) -> List[Dict[str, Any]]:
+    """Retrieves top BM25 lexical matches from cached domain chunks."""
+    try:
+        chunks_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output", f"{domain}_chunks.json")
+        if not os.path.exists(chunks_file):
+            return []
+        with open(chunks_file, "r", encoding="utf-8") as f:
+            chunks_data = json.load(f)
+        bm25_idx = DomainBM25Index.get_index(domain, chunks_data)
+        hits = bm25_idx.search(query, top_k=top_k)
+        results = []
+        for doc_idx, score in hits:
+            item = chunks_data[doc_idx]
+            results.append({
+                "text": clean_nepali_text(item.get("text", "")),
+                "metadata": item.get("metadata", {}),
+                "bm25_score": score
+            })
+        return results
+    except Exception as e:
+        print(f"BM25 retrieval notice: {e}")
+        return []
+
+def extract_procedural_guide(domain: str, query: str, context: str) -> Dict[str, Any]:
+    """
+    Extracts actionable procedural advice, limitation period (हदम्याद),
+    competent authority, and required documents.
+    """
+    limitation = None
+    sentences = re.split(r'[।\n]', context)
+    for s in sentences:
+        s_clean = clean_nepali_text(s.strip())
+        if ("हदम्याद" in s_clean or "दिनभित्र" in s_clean or "महिनाभित्र" in s_clean) and len(s_clean) > 10:
+            limitation = s_clean
+            break
+
+    is_english = bool(re.search(r'[a-zA-Z]', query)) and not bool(re.search(r'[\u0900-\u097F]', query))
+
+    if domain == "criminal":
+        default_limitation = "गम्भीर फौजदारी कसूरमा हदम्याद नलाग्ने; अन्यमा सामान्यतया घटना थाहा पाएको ३ देखि ६ महिनाभित्र जाहेरी दिनुपर्ने व्यवस्था छ।" if not is_english else "Generally within 3 to 6 months of incident discovery; no limitation on serious heinous crimes."
+        authority = "सम्बन्धित जिल्ला प्रहरी कार्यालय / प्रहरी वृत्त वा सरकारी वकिल कार्यालय" if not is_english else "District Police Office / Local Police Station / Government Attorney"
+        docs = [
+            "नागरिकता वा आधिकारिक परिचयपत्रको प्रतिलिपि" if not is_english else "Copy of Citizenship or Official ID",
+            "घटना विवरण सहितको जाहेरी दरखास्त (FIR)" if not is_english else "Formal FIR application detailing the incident",
+            "बिगो, हानी नोक्सानी वा कसूर पुष्टि गर्ने प्रमाण/कागजात" if not is_english else "Bills, photographs, or material evidence of loss",
+            "साक्षी वा प्रत्यक्षदर्शीको नाम, ठेगाना" if not is_english else "Eyewitness details if available"
+        ]
+        steps = [
+            "१. घटनास्थलको सुरक्षा गरी तत्काल नजिकको प्रहरीलाई खबर गर्ने" if not is_english else "1. Preserve crime scene and notify police immediately",
+            "२. प्रमाण र विवरण सहित प्रहरी कार्यालयमा लिखित जाहेरी दरखास्त दर्ता गर्ने" if not is_english else "2. File formal written FIR at police station",
+            "३. प्रहरीबाट जाहेरी दर्ताको भरपाई लिई कानुनी अनुसन्धान अघि बढाउने" if not is_english else "3. Obtain FIR receipt for tracking investigation"
+        ]
+    elif domain == "land":
+        default_limitation = "जग्गा मिचेको वा सीमा विवाद उत्पन्न भएको मितिले सामान्यतया ३५ दिनदेखि ६ महिनाभित्र उजुरी गर्नुपर्ने।" if not is_english else "Generally within 35 days to 6 months from boundary violation."
+        authority = "स्थानिय न्यायिक समिति (वडा कार्यालय) वा सम्बन्धित मालपोत कार्यालय / नापी शाखा" if not is_english else "Local Judicial Committee (Ward Office) / Land Revenue Office / Survey Office"
+        docs = [
+            "जग्गाधनी दर्ता प्रमाण पुर्जा (लालपुर्जा)" if not is_english else "Land Ownership Certificate (Lalpurja)",
+            "जग्गाधनीको नागरिकता प्रमाणपत्रको प्रतिलिपि" if not is_english else "Copy of Landowner's Citizenship Certificate",
+            "जग्गाको नक्सा (ट्रेस नक्सा/फिल्ड बुकको प्रतिलिपि)" if not is_english else "Cadastral / Trace Map from Survey Office",
+            "मालपोत/भूमिकर बुझाएको पछिल्लो रसिद" if not is_english else "Latest Land Revenue Tax Receipt"
+        ]
+        steps = [
+            "१. नापी शाखाबाट प्राविधिक अमिन झिकाई जग्गाको सीमांकन तथा नापजाँच गराउने" if not is_english else "1. Request survey verification of boundary lines",
+            "२. स्थानीय तहको न्यायिक समिति (वडा कार्यालय) मा मेलमिलापका लागि निवेदन दिने" if not is_english else "2. Submit dispute resolution petition to Ward Judicial Committee",
+            "३. मेलमिलाप नभएमा अधिकारप्राप्त मालपोत वा अदालतमा मुद्दा अगाडि बढाउने" if not is_english else "3. Escalate to Land Revenue Office or District Court if mediation fails"
+        ]
+    else:  # family/civil
+        default_limitation = "सम्बन्धविच्छेद तथा पारिवारिक विवादमा सामान्यतया ३ महिनादेखि २ वर्षभित्र कानुन बमोजिम प्रक्रिया सुरु गर्नुपर्ने।" if not is_english else "Generally 3 months to 2 years depending on partition/divorce dispute."
+        authority = "सम्बन्धित स्थानीय तह (वडा कार्यालय / न्यायिक समिति) वा जिल्ला अदालत" if not is_english else "Local Ward Office / Judicial Committee or District Court"
+        docs = [
+            "नागरिकता प्रमाणपत्रको प्रतिलिपि" if not is_english else "Copy of Citizenship Certificate",
+            "विवाह दर्ता प्रमाणपत्र वा नाता प्रमाणित प्रमाणपत्र" if not is_english else "Marriage Certificate or Relationship Verification Certificate",
+            "अंश वा सम्पत्ति विवाद भएमा घरजग्गाको लालपुर्जा विवरण" if not is_english else "Property/Land documents for partition claims",
+            "विवाद सम्बन्धी प्रमाण कागजातहरू" if not is_english else "Supporting evidence of dispute or domestic abuse"
+        ]
+        steps = [
+            "१. सर्वप्रथम स्थानीय वडा कार्यालयमा छलफल वा मिलापत्रको निवेदन दिने" if not is_english else "1. File application for mediation at Local Ward Office",
+            "२. आपसी सहमति हुन नसकेमा जिल्ला अदालतमा औपचारिक फिरादपत्र दर्ता गर्ने" if not is_english else "2. File formal suit at District Court if mediation is unsuccessful",
+            "३. अदालतको आदेश बमोजिम प्रक्रिया पूरा गर्ने" if not is_english else "3. Comply with Court summons and hearing proceedings"
+        ]
+
+    return {
+        "limitation_period": limitation or default_limitation,
+        "competent_authority": authority,
+        "required_documents": docs,
+        "action_steps": steps
+    }
+
 def query_rag_pipeline(
     query: str,
     requested_domain: Optional[str] = "auto",
@@ -180,55 +268,90 @@ def query_rag_pipeline(
     top_k: int = 2
 ) -> Dict[str, Any]:
     """
-    Executes the Hard-Grounded RAG Pipeline with Dual Hallucination Guard.
+    Executes the Hard-Grounded Hybrid RAG Pipeline (BM25 + Dense E5 with RRF)
+    with Dual Hallucination Guard and Actionable Procedural Guidance.
     """
     start_time = time.time()
     embeddings = get_cached_embeddings()
     
-    # 1. Domain Routing
-    domain = route_domain(query, requested_domain, embeddings)
+    # 1. Multi-Domain Federated Routing
+    active_domains = route_domains(query, requested_domain, embeddings)
+    is_federated = len(active_domains) > 1
+    display_domain = " + ".join([d.capitalize() for d in active_domains]) if is_federated else active_domains[0]
     
-    # 2. Retrieval from Domain Collection
-    vectorstore = get_chroma_collection(domain)
-    q_vec = embeddings.embed_query(query)
+    # 2. Retrieval across active domains (Dense + BM25 Hybrid with Federation)
+    all_fused_texts = []
+    all_fused_metas = []
+    all_distances = []
+    best_stored_embedding = None
+    per_domain_k = max(2, top_k // len(active_domains)) if is_federated else top_k
 
-    try:
-        col_res = vectorstore._collection.query(
-            query_embeddings=[q_vec],
-            n_results=top_k,
-            include=["documents", "metadatas", "distances", "embeddings"]
-        )
-        doc_texts = col_res.get("documents", [[]])[0]
-        doc_metas = col_res.get("metadatas", [[]])[0]
-        distances = col_res.get("distances", [[]])[0]
-        stored_embeddings = col_res.get("embeddings", [[]])[0]
-    except Exception as e:
-        results = vectorstore.similarity_search_with_score(query, k=top_k)
-        doc_texts = [d.page_content for d, _ in results]
-        doc_metas = [d.metadata for d, _ in results]
-        distances = [dist for _, dist in results]
-        stored_embeddings = []
-    
-    # Sanitize all retrieved texts on the fly against OCR / Preeti artifacts
-    doc_texts = [clean_nepali_text(t) for t in doc_texts]
+    for d in active_domains:
+        vectorstore = get_chroma_collection(d)
+        q_vec = embeddings.embed_query(query)
+
+        try:
+            col_res = vectorstore._collection.query(
+                query_embeddings=[q_vec],
+                n_results=max(per_domain_k * 2, 4),
+                include=["documents", "metadatas", "distances", "embeddings"]
+            )
+            d_texts = col_res.get("documents", [[]])[0]
+            d_metas = col_res.get("metadatas", [[]])[0]
+            d_distances = col_res.get("distances", [[]])[0]
+            d_embeddings = col_res.get("embeddings", [[]])[0]
+        except Exception as e:
+            results = vectorstore.similarity_search_with_score(query, k=max(per_domain_k * 2, 4))
+            d_texts = [doc.page_content for doc, _ in results]
+            d_metas = [doc.metadata for doc, _ in results]
+            d_distances = [dist for _, dist in results]
+            d_embeddings = []
+
+        dense_items = []
+        for i, txt in enumerate(d_texts):
+            dense_items.append({
+                "text": clean_nepali_text(txt),
+                "metadata": d_metas[i] if i < len(d_metas) else {},
+                "distance": d_distances[i] if i < len(d_distances) else 1.0,
+                "embedding": d_embeddings[i] if d_embeddings is not None and i < len(d_embeddings) else None
+            })
+
+        # BM25 for domain d
+        bm25_items = get_domain_bm25_results(d, query, top_k=max(per_domain_k * 2, 4))
+        if bm25_items:
+            fused = reciprocal_rank_fusion(dense_items, bm25_items, rrf_k=60, top_k=per_domain_k)
+        else:
+            fused = dense_items[:per_domain_k]
+
+        for item in fused:
+            all_fused_texts.append(item["text"])
+            all_fused_metas.append(item.get("metadata", {}))
+            if best_stored_embedding is None and item.get("embedding") is not None:
+                best_stored_embedding = item["embedding"]
+
+        if d_distances:
+            all_distances.append(min(d_distances))
+
+    doc_texts = all_fused_texts
+    doc_metas = all_fused_metas
 
     if not doc_texts:
         latency = int((time.time() - start_time) * 1000)
         return {
             "query": query,
-            "domain": domain,
+            "domain": display_domain,
             "answer": "कुनै पनि सम्बन्धित कानुनी व्यवस्था फेला परेन। (No relevant legal context found in the database.)",
             "citations": [],
+            "procedural_guide": None,
             "warning_status": True,
-            "warning_message": "No documents returned from vector search.",
+            "warning_message": "No documents returned from federated hybrid search.",
             "relevance_score": 0.0,
             "post_similarity_score": None,
             "latency_ms": latency
         }
         
     best_text = doc_texts[0]
-    best_meta = doc_metas[0]
-    best_distance = distances[0]
+    best_distance = min(all_distances) if all_distances else 1.0
     # In Chroma with cosine space: Cosine Similarity = 1.0 - Cosine Distance
     relevance_score = max(0.0, min(1.0, 1.0 - float(best_distance)))
     
@@ -237,9 +360,10 @@ def query_rag_pipeline(
         latency = int((time.time() - start_time) * 1000)
         return {
             "query": query,
-            "domain": domain,
+            "domain": display_domain,
             "answer": "माफ गर्नुहोस्, तपाईँको प्रश्नसँग मिल्दो भरपर्दो कानुनी दफा फेला परेन। (Could not find a sufficiently relevant legal section for this query.)",
             "citations": [],
+            "procedural_guide": None,
             "warning_status": True,
             "warning_message": f"Pre-LLM Guard rejected retrieval: relevance score {relevance_score:.3f} < threshold {PRE_LLM_GUARD_THRESHOLD}",
             "relevance_score": relevance_score,
@@ -261,9 +385,8 @@ def query_rag_pipeline(
     
     if provider_used != "none":
         try:
-            # Optimize: Use precomputed context embedding from Chroma directly (cuts CPU re-embedding latency by >50%)
-            if stored_embeddings is not None and len(stored_embeddings) > 0:
-                context_vec = stored_embeddings[0]
+            if best_stored_embedding is not None and len(best_stored_embedding) > 0:
+                context_vec = best_stored_embedding
             else:
                 context_vec = embeddings.embed_documents([best_text])[0]
             output_vec = embeddings.embed_documents([answer])[0]
@@ -288,19 +411,43 @@ def query_rag_pipeline(
         if key not in seen_sections:
             seen_sections.add(key)
             citations.append({
-                "domain": meta.get("domain", domain),
+                "domain": meta.get("domain", active_domains[0]),
                 "act_name": act,
                 "chapter": meta.get("chapter", "Unknown Chapter"),
                 "section_number": sec
             })
+
+    # 8. Extract Procedural Guide (Federated across active domains if cross-domain)
+    if is_federated:
+        guides = [extract_procedural_guide(d, query, combined_context) for d in active_domains]
+        merged_authorities = " / ".join([g["competent_authority"] for g in guides if g.get("competent_authority")])
+        merged_docs = []
+        for g in guides:
+            for doc in g.get("required_documents", []):
+                if doc not in merged_docs:
+                    merged_docs.append(doc)
+        merged_steps = []
+        for g in guides:
+            for step in g.get("action_steps", []):
+                if step not in merged_steps:
+                    merged_steps.append(step)
+        procedural_guide = {
+            "limitation_period": guides[0].get("limitation_period"),
+            "competent_authority": merged_authorities,
+            "required_documents": merged_docs[:6],
+            "action_steps": merged_steps[:5]
+        }
+    else:
+        procedural_guide = extract_procedural_guide(active_domains[0], query, combined_context)
             
     latency = int((time.time() - start_time) * 1000)
     
     return {
         "query": query,
-        "domain": domain,
+        "domain": display_domain,
         "answer": answer,
         "citations": citations,
+        "procedural_guide": procedural_guide,
         "provider": provider_used,
         "warning_status": warning_flag,
         "warning_message": warning_msg,

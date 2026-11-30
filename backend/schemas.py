@@ -7,6 +7,12 @@ class Citation(BaseModel):
     chapter: Optional[str] = "Unknown Chapter"
     section_number: Optional[str] = "Unknown Section"
 
+class ProceduralGuide(BaseModel):
+    limitation_period: Optional[str] = None
+    competent_authority: Optional[str] = None
+    required_documents: List[str] = []
+    action_steps: List[str] = []
+
 class ChatRequest(BaseModel):
     query: str = Field(..., description="The legal question in Nepali or English")
     domain: Optional[str] = Field("auto", description="Domain: 'criminal', 'family', 'land', or 'auto'")
@@ -20,6 +26,7 @@ class ChatResponse(BaseModel):
     domain: str
     answer: str
     citations: List[Citation]
+    procedural_guide: Optional[ProceduralGuide] = None
     warning_status: bool = False
     warning_message: Optional[str] = None
     relevance_score: Optional[float] = None
@@ -46,3 +53,19 @@ class MessageHistoryItem(BaseModel):
 class SessionHistoryResponse(BaseModel):
     session_id: str
     messages: List[MessageHistoryItem]
+
+class DraftRequest(BaseModel):
+    query: str = Field(..., description="The user query or context")
+    domain: Optional[str] = Field("auto", description="Domain: criminal, family, land, auto")
+    draft_type: Optional[str] = Field("auto", description="Draft type: 'fir' (जाहेरी), 'ward_petition' (न्यायिक समिति/वडा निवेदन), or 'auto'")
+    applicant_name: Optional[str] = "[निवेदकको नाम, ठेगाना]"
+    respondent_name: Optional[str] = "[विपक्षीको नाम, ठेगाना]"
+    incident_details: Optional[str] = None
+    citations: Optional[List[Citation]] = []
+
+class DraftResponse(BaseModel):
+    draft_title: str
+    draft_type: str
+    target_authority: str
+    statutory_grounds: List[str]
+    draft_text: str

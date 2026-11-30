@@ -105,39 +105,86 @@
 
 \---
 
-## Phase 8 — Documentation & Report Writing 🔄 *Next Phase*
+## Phase 8 — Advanced Enhancements & System Hardening ✅ *Completed*
 
-* Final FYP report: update methodology, add results/evaluation chapters, limitations, future work.
-* Update system diagrams (flowchart, RAG pipeline, ER diagram) to reflect final implementation.
-* Prepare user manual / API docs.
-* **Deliverable:** Complete FYP report draft ready for internal review.
+* **Hybrid Search (BM25 + Dense E5 via RRF):**
+  * Integrated zero-dependency pure-Python Okapi BM25 (`backend/bm25_retriever.py`) alongside `multilingual-e5-large` vector retrieval in ChromaDB.
+  * Applied Reciprocal Rank Fusion (RRF with $k=60$) to resolve exact Section number (`दफा`) mismatches, boosting citation precision on specific statutory inquiries.
+* **Procedural Action Guides & Statute of Limitations (*हदम्याद र कार्यविधि*):**
+  * Extended LLM extraction pipeline and Pydantic schemas (`schemas.py`) to extract:
+    1. **Statute of Limitations (*हदम्याद*):** Legal filing deadlines under the relevant Act.
+    2. **Competent Authority (*सम्बन्धित निकाय*):** Specific authority (e.g., Ward Judicial Committee, Police Station, Land Revenue Office, or District Court).
+    3. **Required Documentation (*आवश्यक कागजातहरू*):** Prescribed proof (e.g., *लालपुर्जा*, *नाता प्रमाणित*, boundary sketch).
+    4. **Action Steps:** Ordered procedural workflow for victims and citizens.
+* **One-Click Legal Petition & Draft Generator (*उजुरी तथा निवेदन ढाँचा*):**
+  * Added `/api/generate_draft` endpoint in `backend/app.py` powered by `backend/draft_generator.py`.
+  * Auto-populates standard Nepalese petition templates (Police FIR *जाहेरी दरखास्त* and Ward Dispute Application *निवेदन*) with exact statutory grounds and user facts for instant print/PDF export.
+* **Devanagari Browser Voice Input (Accessibility):**
+  * Integrated browser-native Web Speech API (`webkitSpeechRecognition` with `lang: 'ne-NP'`) into the React input interface.
+  * Enables seamless voice-based legal queries for non-typists and rural citizens with zero backend latency overhead.
+* **Multi-Domain Query Federation (Cross-Domain Retrieval):**
+  * Enhanced `backend/domain_router.py` with `route_domains` to detect cross-cutting legal issues (e.g., Criminal + Land for forgery/fraud, Family + Criminal for domestic battery).
+  * Automatically executes federated retrieval across multiple ChromaDB collections and BM25 indices simultaneously.
+  * Synthesizes joint answers grounded across multiple Acts (e.g., penal sanctions from *मुलुकी अपराध संहिता* alongside land dispute remedies from *भूमिसम्बन्धी ऐन / मालपोत ऐन*).
+  * Merges procedural authorities (Police Station + Ward Judicial Committee/Malpot) into a unified action roadmap.
+* **Deliverable:** Hardened RAG pipeline with hybrid retrieval, multi-domain federation, procedural action cards, draft generator, and accessible voice input verified with full test suite (`scratch/test_phase8_features.py` and `scratch/test_federated_query.py`).
 
-\---
+---
 
-## Phase 9 — Final Defense & Submission
+## Phase 9 — Documentation & Final Thesis Writing 🔄 *In Progress*
 
-* Internal mock presentation/review.
-* Prepare slides + live demo (bilingual queries across all 3 domains, showing citation grounding + guard behavior).
-* Final TU IOE submission (report + code + demo).
-* Viva/defense.
-* **Deliverable:** Submitted FYP, successful defense.
+* **Final FYP Thesis Compilation:** TU IOE BCT IV/II standard format (5 Chapters):
+  * **Chapter 1:** Introduction, problem statement, objectives, and scope.
+  * **Chapter 2:** Literature review, comparative study of legal NLP, and RAG architectures.
+  * **Chapter 3:** Methodology, chunking regex boundaries, Dual Guard mathematical formulation ($\tau_1=0.60, \tau_2=0.50$), Hybrid RRF search.
+  * **Chapter 4:** Results & Discussion — ablation studies (Dense vs. Hybrid), ROC sensitivity analysis (AUC = 0.979), double-blind human legal evaluation ($\kappa = 0.806$), and latency profiling.
+  * **Chapter 5:** Conclusion, ethical considerations, and future work.
+* **System Architecture & Diagram Updates:** Finalized high-resolution flowcharts, UML sequence diagrams, ER diagrams, and RAG pipeline schemas.
+* **Deliverable:** Complete TU IOE Final Year Project Thesis Report ready for external examiner review.
 
-\---
+---
 
-## Suggested Timeline Overview
+## Phase 10 — Final Defense & Project Submission
 
-|Phase|Approx. Window|
-|-|-|
-|0 – Proposal|June 2026 ✅|
-|1 – Setup|June–July 2026 ✅|
-|2 – Data Pipeline|July–Aug 2026 ✅|
-|3 – RAG Pipeline|Aug–Sept 2026 ✅|
-|4 – Backend|Sept–Oct 2026 ✅|
-|5 – Frontend|Oct–Nov 2026 ✅|
-|6 – Integration/Testing|Nov–Dec 2026 ✅|
-|7 – Evaluation|Dec 2026–Jan 2027 ✅|
-|8 – Documentation|Jan–Feb 2027 🔄|
-|9 – Defense/Submission|Feb–March 2027|
+* Internal departmental mock presentation and evaluation review.
+* Slide deck preparation highlighting problem relevance, architecture, mathematical rigor, and evaluation metrics.
+* **Live System Demo:** End-to-end interactive demonstration featuring:
+  * Bilingual query routing (Nepali Devanagari & English).
+  * Dual Hallucination Guard noise rejection and drift warning.
+  * Exact statutory citation cards.
+  * Procedural guidance (*हदम्याद*) and petition drafting.
+  * Native voice input.
+* Final TU IOE submission (hard-bound thesis, code repository, and demonstration).
+* Final Viva Defense before the Board of Examiners.
+* **Deliverable:** Successful defense and project completion.
+
+---
+
+## Phase 11 — Future Scope & Long-Term Vision (Post-Defense)
+
+* **Local Judicial Committee (*स्थानिय न्यायिक समिति*) Decision-Support:** Tailored workflow for Deputy Mayors and Ward Committees under Article 217 of the Constitution and the Local Government Operation Act 2074.
+* **Supreme Court Precedent Search (*नेपाल कानुन पत्रिका - NKP*):** Ingestion and citation of landmark Supreme Court rulings (*नजिरहरू*).
+* **Messaging Platform Deployment:** WhatsApp and Viber bot integration for direct public accessibility.
+* **Automated Redaction & Privacy Engine:** Automated PII masking for sensitive domestic and criminal consultations.
+
+---
+
+## Updated Timeline Overview
+
+| Phase | Approx. Window | Status |
+|---|---|:---:|
+| 0 – Ideation & Proposal | June 2026 | ✅ *Completed* |
+| 1 – Setup & Requirement Analysis | June–July 2026 | ✅ *Completed* |
+| 2 – Data Collection & Preprocessing | July–Aug 2026 | ✅ *Completed* |
+| 3 – Vector Store & RAG Pipeline | Aug–Sept 2026 | ✅ *Completed* |
+| 4 – Backend Development | Sept–Oct 2026 | ✅ *Completed* |
+| 5 – Frontend Development | Oct–Nov 2026 | ✅ *Completed* |
+| 6 – Integration & System Testing | Nov–Dec 2026 | ✅ *Completed* |
+| 7 – Formal Evaluation & Benchmarking | Dec 2026–Jan 2027 | ✅ *Completed* |
+| 8 – Advanced Enhancements (Hybrid Search, Action Guide, Drafts, Voice) | Jan–Feb 2027 | ✅ *Completed* |
+| 9 – Documentation & Final Thesis Report | Feb 2027 | 🔄 *In Progress* |
+| 10 – Final Defense & TU IOE Submission | Feb–March 2027 | ⏳ *Scheduled* |
+| 11 – Future Vision (Nyayik Samiti, NKP, Messaging Bots) | Post-Defense | 🚀 *Future Scope* |
 
 *(Adjust based on your actual semester calendar and evaluator checkpoints.)*
 

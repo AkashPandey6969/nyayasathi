@@ -61,43 +61,77 @@ def cosine_similarity(vec1: List[float], vec2: List[float]) -> float:
         return 0.0
     return float(dot_product / (norm1 * norm2))
 
-def classify_by_embeddings(query: str, embedding_model) -> str:
-    """Classifies query by finding cosine similarity with domain anchors."""
+def classify_federated_keywords(query: str) -> List[str]:
+    """
+    Scores query against known domain keywords and detects cross-domain intersections.
+    Returns a list of 1 or 2 relevant domains.
+    """
+    query_lower = query.lower()
+    scores = {"criminal": 0, "family": 0, "land": 0}
+    
+    for domain, keywords in DOMAIN_KEYWORDS.items():
+        for kw in keywords:
+            if kw in query_lower:
+                scores[domain] += 1
+                
+    matched = [(d, s) for d, s in scores.items() if s > 0]
+    if not matched:
+        return []
+        
+    matched.sort(key=lambda x: x[1], reverse=True)
+    
+    # If secondary domain has at least 1 keyword and top domain has <= 4 keywords, federate!
+    if len(matched) >= 2 and matched[1][1] >= 1 and matched[0][1] <= 4:
+        return [matched[0][0], matched[1][0]]
+        
+    return [matched[0][0]]
+
+def classify_federated_embeddings(query: str, embedding_model) -> List[str]:
+    """Classifies query by finding cosine similarity with domain anchors and federating close ties."""
     query_vector = embedding_model.embed_query(query)
     
-    best_domain = "criminal"
-    best_sim = -1.0
-    
+    sims = []
     for domain, desc in DOMAIN_DESCRIPTIONS.items():
         desc_vector = embedding_model.embed_documents([desc])[0]
         sim = cosine_similarity(query_vector, desc_vector)
-        if sim > best_sim:
-            best_sim = sim
-            best_domain = domain
-            
-    return best_domain
+        sims.append((domain, sim))
+        
+    sims.sort(key=lambda x: x[1], reverse=True)
+    
+    top_domain, top_sim = sims[0]
+    second_domain, second_sim = sims[1]
+    
+    # If top 2 domains have close semantic similarity (diff <= 0.05) and second_sim >= 0.60
+    if (top_sim - second_sim) <= 0.05 and second_sim >= 0.60:
+        return [top_domain, second_domain]
+        
+    return [top_domain]
 
-def route_domain(query: str, requested_domain: Optional[str] = "auto", embedding_model=None) -> str:
+def route_domains(query: str, requested_domain: Optional[str] = "auto", embedding_model=None) -> List[str]:
     """
-    Determines the target domain ('criminal', 'family', or 'land').
-    If requested_domain is explicitly valid, returns it.
-    Otherwise uses keyword heuristic + embedding fallback.
+    Determines the target domain(s) ('criminal', 'family', and/or 'land')
+    for Multi-Domain Query Federation.
     """
     valid_domains = {"criminal", "family", "land"}
     
     if requested_domain and requested_domain.lower() in valid_domains:
-        return requested_domain.lower()
+        return [requested_domain.lower()]
         
-    # Heuristic check
-    keyword_match = classify_by_keywords(query)
-    if keyword_match:
-        return keyword_match
+    # Heuristic multi-domain check
+    keyword_matches = classify_federated_keywords(query)
+    if keyword_matches:
+        return keyword_matches
         
     # Semantic embedding check if model is provided
     if embedding_model:
         try:
-            return classify_by_embeddings(query, embedding_model)
+            return classify_federated_embeddings(query, embedding_model)
         except Exception as e:
             print(f"Embedding classification fallback error: {e}")
             
-    return "criminal"
+    return ["criminal"]
+
+def route_domain(query: str, requested_domain: Optional[str] = "auto", embedding_model=None) -> str:
+    """Backward compatibility wrapper returning primary domain string."""
+    domains = route_domains(query, requested_domain, embedding_model)
+    return domains[0]

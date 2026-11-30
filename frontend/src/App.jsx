@@ -18,7 +18,14 @@ import {
   ShieldCheck,
   Trash2,
   Download,
-  Activity
+  Activity,
+  Mic,
+  MicOff,
+  FileText,
+  Clock,
+  Compass,
+  Printer,
+  X
 } from 'lucide-react';
 
 const TRANSLATIONS = {
@@ -45,7 +52,7 @@ const TRANSLATIONS = {
       { q: "मोही हक टुट्ने भएमा के व्यवस्था छ?", domain: "land" },
       { q: "ठगीको कसूर र सजाय सम्बन्धी कानुन के छ?", domain: "criminal" }
     ],
-    inputPlaceholder: "आफ्नो कानुनी जिज्ञासा सोध्नुहोस्... (Enter थिचेर पठाउनुहोस्)",
+    inputPlaceholder: "आफ्नो कानुनी जिज्ञासा सोध्नुहोस्... (Enter थिचेर पठाउनुहोस् वा बोलेर सोध्नुहोस्)",
     citationsTitle: "प्रमाणित कानुनी दफाहरू (Verified Citations)",
     relevanceLabel: "सम्बन्धितता:",
     guardPassed: "प्रमाणित",
@@ -58,6 +65,18 @@ const TRANSLATIONS = {
     cancelFeedback: "रद्द गर्नुहोस्",
     feedbackPlaceholder: "कुनै टिप्पणी भए यहाँ लेख्नुहोस् (ऐच्छिक)...",
     exportChat: "डाउनलोड",
+    voiceInput: "बोलेर सोध्नुहोस् (Voice Input)",
+    listening: "सुन्दैछ... रोक्न थिच्नुहोस्",
+    proceduralTitle: "कारबाही प्रक्रिया तथा हदम्याद (Procedural Roadmap)",
+    limitationLabel: "हदम्याद:",
+    authorityLabel: "सम्बन्धित निकाय:",
+    docsLabel: "आवश्यक प्रमाण तथा कागजातहरू:",
+    stepsLabel: "प्रक्रियागत चरणहरू:",
+    generateDraft: "उजुरी / निवेदन ढाँचा तयार गर्नुहोस्",
+    draftModalTitle: "प्रमाणित कानुनी मस्यौदा (Legal Petition Draft)",
+    copyDraft: "ढाँचा कपी गर्नुहोस्",
+    printDraft: "प्रिन्ट / डाउनलोड",
+    closeModal: "बन्द गर्नुहोस्",
     disclaimer: "न्यायसाथी नेपालको आधिकारिक ऐन र दफामा आधारित छ। यो कानुन व्यवसायीको औपचारिक सल्लाहको विकल्प होइन।",
     errorConnecting: "ब्याकइन्ड सर्भरसँग सम्पर्क हुन सकेन। कृपया 'python -m uvicorn backend.app:app' चालु रहेको सुनिश्चित गर्नुहोस्।"
   },
@@ -84,7 +103,7 @@ const TRANSLATIONS = {
       { q: "What happens when tenancy (Mohiyani) rights are severed?", domain: "land" },
       { q: "What is the penalty for fraud and cheating?", domain: "criminal" }
     ],
-    inputPlaceholder: "Ask a legal question... (Press Enter to send)",
+    inputPlaceholder: "Ask a legal question... (Press Enter to send or click Mic to speak)",
     citationsTitle: "Verified Statutory Citations",
     relevanceLabel: "Relevance:",
     guardPassed: "Verified",
@@ -97,6 +116,18 @@ const TRANSLATIONS = {
     cancelFeedback: "Cancel",
     feedbackPlaceholder: "Optional comment on legal accuracy...",
     exportChat: "Export",
+    voiceInput: "Voice Input (Speech-to-Text)",
+    listening: "Listening... Click to stop",
+    proceduralTitle: "Actionable Procedural Roadmap & Limitations",
+    limitationLabel: "Statute of Limitations:",
+    authorityLabel: "Competent Authority:",
+    docsLabel: "Required Proof & Documents:",
+    stepsLabel: "Procedural Action Steps:",
+    generateDraft: "Generate Legal Petition / FIR",
+    draftModalTitle: "Statutory Legal Petition Draft",
+    copyDraft: "Copy Draft",
+    printDraft: "Print / Save PDF",
+    closeModal: "Close",
     disclaimer: "NyayaSathi is grounded in official Nepalese statutes. Not a substitute for formal advice from an advocate.",
     errorConnecting: "Could not connect to backend server. Make sure FastAPI is running on port 8000."
   }
@@ -115,6 +146,16 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [copiedId, setCopiedId] = useState(null);
   
+  // Phase 8: Voice Input state
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef(null);
+
+  // Phase 8: Petition Draft Modal state
+  const [draftModalOpen, setDraftModalOpen] = useState(false);
+  const [activeDraft, setActiveDraft] = useState(null);
+  const [isGeneratingDraft, setIsGeneratingDraft] = useState(false);
+  const [draftCopied, setDraftCopied] = useState(false);
+
   // Feedback states
   const [activeFeedbackQueryId, setActiveFeedbackQueryId] = useState(null);
   const [feedbackRating, setFeedbackRating] = useState(null);
@@ -166,6 +207,117 @@ export default function App() {
     setLang(prev => (prev === 'ne' ? 'en' : 'ne'));
   };
 
+  // Phase 8: Toggle Speech-to-Text Recognition
+  const toggleSpeechRecognition = () => {
+    if (isListening) {
+      if (recognitionRef.current) recognitionRef.current.stop();
+      setIsListening(false);
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert(lang === 'ne' 
+        ? "तपाईँको ब्राउजरमा भ्वाइस इनपुट उपलब्ध छैन। कृपया Google Chrome वा Microsoft Edge प्रयोग गर्नुहोस्।" 
+        : "Speech recognition is not supported in this browser. Please use Chrome or Edge.");
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognitionRef.current = recognition;
+    recognition.lang = lang === 'ne' ? 'ne-NP' : 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+      setIsListening(true);
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = Array.from(event.results)
+        .map(result => result[0].transcript)
+        .join('');
+      setInputQuery(transcript);
+    };
+
+    recognition.onerror = (event) => {
+      console.warn("Speech recognition notice:", event.error);
+      setIsListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.start();
+  };
+
+  // Phase 8: Open Draft Modal and Fetch Generated Draft
+  const handleOpenDraftModal = async (msg) => {
+    setDraftModalOpen(true);
+    setIsGeneratingDraft(true);
+    setActiveDraft(null);
+    setDraftCopied(false);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/generate_draft`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: msg.userQuery || msg.content,
+          domain: msg.domain || 'auto',
+          citations: msg.citations || [],
+          draft_type: msg.domain === 'criminal' ? 'fir' : 'ward_petition'
+        })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        setActiveDraft(data);
+      } else {
+        throw new Error("Failed to generate draft");
+      }
+    } catch (err) {
+      console.error("Draft generation error:", err);
+    } finally {
+      setIsGeneratingDraft(false);
+    }
+  };
+
+  const handleCopyDraft = () => {
+    if (!activeDraft?.draft_text) return;
+    navigator.clipboard.writeText(activeDraft.draft_text);
+    setDraftCopied(true);
+    setTimeout(() => setDraftCopied(false), 2000);
+  };
+
+  const handlePrintDraft = () => {
+    if (!activeDraft?.draft_text) return;
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) return;
+    printWindow.document.write(`
+      <html>
+        <head>
+          <title>${activeDraft.draft_title}</title>
+          <style>
+            body { font-family: 'Noto Sans Devanagari', -apple-system, sans-serif; padding: 40px; line-height: 1.8; color: #111; }
+            h2 { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+            pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; }
+          </style>
+        </head>
+        <body>
+          <h2>${activeDraft.draft_title}</h2>
+          <pre>${activeDraft.draft_text}</pre>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => {
+      printWindow.print();
+    }, 250);
+  };
+
   const startNewChat = () => {
     const newId = 'sess_' + Math.random().toString(36).substring(2, 9);
     setCurrentSessionId(newId);
@@ -195,6 +347,8 @@ export default function App() {
             content: m.answer,
             domain: m.domain,
             citations: m.citations || [],
+            proceduralGuide: m.procedural_guide,
+            userQuery: m.query,
             queryId: m.query_id
           });
         });
@@ -319,11 +473,13 @@ export default function App() {
         role: 'assistant',
         content: data.answer,
         citations: data.citations || [],
+        proceduralGuide: data.procedural_guide,
         domain: data.domain,
         warningStatus: data.warning_status,
         warningMessage: data.warning_message,
         relevanceScore: data.relevance_score,
-        queryId: data.query_id
+        queryId: data.query_id,
+        userQuery: queryToSend.trim()
       };
 
       setMessages(prev => [...prev, botMessage]);
@@ -549,12 +705,69 @@ export default function App() {
                           </div>
                         )}
 
+                        {/* Phase 8: Actionable Procedural Guidance & Limitation Card */}
+                        {msg.proceduralGuide && (
+                          <div className="procedural-card">
+                            <div className="procedural-header">
+                              <div className="procedural-header-title">
+                                <Compass size={15} />
+                                <span>{t.proceduralTitle}</span>
+                              </div>
+                              {msg.proceduralGuide.limitation_period && (
+                                <span className="limitation-badge">
+                                  <Clock size={12} style={{ display: 'inline', marginRight: 4 }} />
+                                  <strong>{t.limitationLabel}</strong> {msg.proceduralGuide.limitation_period}
+                                </span>
+                              )}
+                            </div>
+
+                            {msg.proceduralGuide.competent_authority && (
+                              <div className="procedural-row">
+                                <strong>{t.authorityLabel}</strong>
+                                <span>{msg.proceduralGuide.competent_authority}</span>
+                              </div>
+                            )}
+
+                            {msg.proceduralGuide.required_documents && msg.proceduralGuide.required_documents.length > 0 && (
+                              <div className="procedural-section">
+                                <div className="procedural-section-label">{t.docsLabel}</div>
+                                <div className="doc-tags-wrap">
+                                  {msg.proceduralGuide.required_documents.map((doc, idx) => (
+                                    <span key={idx} className="doc-tag">✓ {doc}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {msg.proceduralGuide.action_steps && msg.proceduralGuide.action_steps.length > 0 && (
+                              <div className="procedural-section">
+                                <div className="procedural-section-label">{t.stepsLabel}</div>
+                                <ul className="action-steps-list">
+                                  {msg.proceduralGuide.action_steps.map((st, idx) => (
+                                    <li key={idx}>{st}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
                         {/* Response Action Toolbar */}
                         <div className="response-toolbar">
                           <span style={{ fontSize: '0.72rem' }}>
                             Domain: <strong>{msg.domain || 'General'}</strong>
                           </span>
                           <div className="toolbar-actions">
+                            {/* Phase 8: Petition Draft Button */}
+                            <button 
+                              className="tool-btn draft-trigger-btn"
+                              onClick={() => handleOpenDraftModal(msg)}
+                              title="Generate standard legal petition or FIR draft"
+                            >
+                              <FileText size={13} />
+                              <span>{t.generateDraft}</span>
+                            </button>
+
                             <button 
                               className="tool-btn"
                               onClick={() => handleCopy(msg.content, msg.id)}
@@ -675,19 +888,95 @@ export default function App() {
                 <Scale size={13} />
                 <span>Active: {t.domains[selectedDomain]}</span>
               </div>
-              <button 
-                className="input-send-btn"
-                onClick={() => handleSend()}
-                disabled={!inputQuery.trim() || isLoading}
-                title="Send Question"
-              >
-                <Send size={16} />
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button 
+                  type="button"
+                  className={`mic-btn ${isListening ? 'listening' : ''}`}
+                  onClick={toggleSpeechRecognition}
+                  title={isListening ? t.listening : t.voiceInput}
+                >
+                  {isListening ? <MicOff size={16} /> : <Mic size={16} />}
+                </button>
+                <button 
+                  className="input-send-btn"
+                  onClick={() => handleSend()}
+                  disabled={!inputQuery.trim() || isLoading}
+                  title="Send Question"
+                >
+                  <Send size={16} />
+                </button>
+              </div>
             </div>
           </div>
           <p className="dock-disclaimer">{t.disclaimer}</p>
         </footer>
       </div>
+
+      {/* Phase 8: Legal Petition / Draft Modal */}
+      {draftModalOpen && (
+        <div className="modal-overlay" onClick={() => setDraftModalOpen(false)}>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title-wrap">
+                <FileText size={20} className="modal-icon" />
+                <h3>{activeDraft?.draft_title || t.draftModalTitle}</h3>
+              </div>
+              <button 
+                className="icon-btn" 
+                onClick={() => setDraftModalOpen(false)}
+                style={{ border: 'none', background: 'transparent' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="modal-body">
+              {isGeneratingDraft ? (
+                <div className="modal-loading">
+                  <div className="pulse-dot"></div>
+                  <div className="pulse-dot"></div>
+                  <div className="pulse-dot"></div>
+                  <span style={{ marginLeft: 6 }}>कानुनी ढाँचा तयार गर्दै... (Preparing statutory draft...)</span>
+                </div>
+              ) : activeDraft ? (
+                <>
+                  <div className="modal-meta-box">
+                    <div><strong>{t.authorityLabel}</strong> {activeDraft.target_authority}</div>
+                    <div><strong>कानुनी आधार:</strong> {activeDraft.statutory_grounds.join(', ')}</div>
+                  </div>
+                  <div className="draft-preview-box">
+                    <pre>{activeDraft.draft_text}</pre>
+                  </div>
+                </>
+              ) : (
+                <p style={{ padding: 16, color: '#dc2626' }}>ढाँचा तयार हुन सकेन। कृपया पुनः प्रयास गर्नुहोस्।</p>
+              )}
+            </div>
+
+            <div className="modal-footer">
+              <button className="btn-secondary" onClick={() => setDraftModalOpen(false)}>
+                {t.closeModal}
+              </button>
+              <button 
+                className="btn-secondary" 
+                onClick={handlePrintDraft} 
+                disabled={!activeDraft || isGeneratingDraft}
+              >
+                <Printer size={14} />
+                <span>{t.printDraft}</span>
+              </button>
+              <button 
+                className="btn-primary" 
+                onClick={handleCopyDraft} 
+                disabled={!activeDraft || isGeneratingDraft}
+              >
+                {draftCopied ? <Check size={14} color="#059669" /> : <Copy size={14} />}
+                <span>{draftCopied ? t.copied : t.copyDraft}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

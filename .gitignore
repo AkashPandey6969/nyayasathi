@@ -10,20 +10,10 @@ env/
 .vscode/
 *.vsix
 
-# Data and Databases
-chroma_db_data/
-*.db
-*.sqlite3
-pdf_files/
-txt_files/
-jsonl_files/
 # Caches & Testing
 .pytest_cache/
 node_modules/
-dist/
 
-# Artifacts & Local Datasets
-data/
-output/
-scratch/
-cleaning_log.txt
+# Note: Datasets, chunks, outputs, and databases (data/, output/, chroma_db_data/,
+# pdf_files/, txt_files/, jsonl_files/, nyayasathi.db, frontend/dist/, scratch/)
+# are intentionally tracked in Git; keep .env, node_modules/, and caches ignored.

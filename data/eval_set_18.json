@@ -1,0 +1,222 @@
+[
+  {
+    "query_id": "CRIM_NEP_01",
+    "query": "चोरीको कसूरमा नेपालको कानुन अनुसार के कस्तो सजाय हुन्छ?",
+    "language": "nepali",
+    "domain": "criminal",
+    "gold_act": "मुलुकी अपराध संहिता ऐन, २०७४",
+    "gold_section": "दफा २४२.",
+    "gold_answer": "मुलुकी अपराध संहिता, २०७४ को दफा २४२ बमोजिम चोरी गर्ने व्यक्तिलाई तीन वर्षसम्म कैद वा तीस हजार रुपैयाँसम्म जरिवाना वा दुवै सजाय हुन सक्छ। आवासीय घरमा वा सुरक्षित ठाउँमा चोरी गरेमा पाँच वर्षसम्म कैद र पचास हजार रुपैयाँसम्म जरिवाना हुने व्यवस्था छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CRIM_NEP_02",
+    "query": "ज्यान मार्ने उद्योग (प्रयास) गर्दा कस्तो कानुनी कारबाही र सजाय हुन्छ?",
+    "language": "nepali",
+    "domain": "criminal",
+    "gold_act": "मुलुकी अपराध संहिता ऐन, २०७४",
+    "gold_section": "दफा १८३.",
+    "gold_answer": "मुलुकी अपराध संहिता, २०७४ को दफा १८३ अनुसार कसैले ज्यान मार्ने उद्योग गर्न हुँदैन। कसैले ज्यान मार्ने नियतले कुनै काम गरेमा वा ज्यान मार्ने उद्योग गरेमा दश वर्षसम्म कैद र एक लाख रुपैयाँसम्म जरिवाना हुने कानुनी व्यवस्था छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CRIM_NEP_03",
+    "query": "नेपालमा कसैलाई ठगी गरेमा के कस्तो कसूर र सजाय हुन्छ?",
+    "language": "nepali",
+    "domain": "criminal",
+    "gold_act": "मुलुकी अपराध संहिता ऐन, २०७४",
+    "gold_section": "दफा २४९.",
+    "gold_answer": "मुलुकी अपराध संहिता, २०७४ को दफा २४९ अनुसार कसैले ठगी गर्न वा गराउन हुँदैन। कसैले ठगी गरेमा सात वर्षसम्म कैद र सत्तरी हजार रुपैयाँसम्म जरिवाना हुन्छ र बिगो समेत भराई दिइन्छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CRIM_ENG_01",
+    "query": "What is the penalty for robbery and dacoity under Nepalese criminal law?",
+    "language": "english",
+    "domain": "criminal",
+    "gold_act": "मुलुकी अपराध संहिता ऐन, २०७४",
+    "gold_section": "दफा २४४.",
+    "gold_answer": "Under Section 244 of the National Penal Code 2074, committing robbery or dacoity is prohibited. The perpetrator is punishable with imprisonment for a term of seven to fourteen years and a fine of up to one hundred forty thousand rupees depending on weapon possession and severity.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CRIM_ENG_02",
+    "query": "What constitutes extortion (criminal intimidation for property) under the Criminal Code?",
+    "language": "english",
+    "domain": "criminal",
+    "gold_act": "मुलुकी अपराध संहिता ऐन, २०७४",
+    "gold_section": "दफा २५३.",
+    "gold_answer": "Under Section 253 of the National Penal Code 2074, extortion involves putting any person in fear of injury to person, reputation, or property to obtain property or valuable security. It is punishable with imprisonment of up to three to seven years and corresponding fines.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CRIM_ENG_03",
+    "query": "What facts are admissible as evidence in court under the Evidence Act?",
+    "language": "english",
+    "domain": "criminal",
+    "gold_act": "प्रमाण ऐन, २०३१",
+    "gold_section": "दफा ३.",
+    "gold_answer": "Under Section 3 of the Evidence Act 2031, evidence may be given in any proceeding of the existence or non-existence of every fact in issue and of relevant facts that are legally declared admissible by the Act.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_NEP_01",
+    "query": "पतिले कुन कुन अवस्थामा पत्नीसँग सम्बन्ध विच्छेद गर्न सक्छ?",
+    "language": "nepali",
+    "domain": "family",
+    "gold_act": "मुलुकी देवानी संहिता ऐन, २०७४",
+    "gold_section": "दफा ९४.",
+    "gold_answer": "मुलुकी देवानी संहिता, २०७४ को दफा ९४ बमोजिम पत्नीले कानुन बमोजिम अंश लिई भिन्न बसेको अवस्थामा बाहेक पतिको मञ्जुरी बिना लगातार तीन वर्ष वा सोभन्दा बढी समयदेखि छुट्टै बसेमा, पत्नीले पतिलाई खान लगाउन नदिई वा घरबाट निकाला गरेमा, पत्नीले पतिको अङ्गभङ्ग हुने वा मानसिक कष्ट हुने काम गरेमा, वा पत्नीले अन्य पुरुषसँग यौन सम्बन्ध राखेको ठहरिएमा पतिले सम्बन्ध विच्छेद गर्न सक्नेछ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_NEP_02",
+    "query": "सम्बन्ध विच्छेद गर्दा महिलाले एकमुष्ठ रकम वा खर्च भराई पाउने व्यवस्था के छ?",
+    "language": "nepali",
+    "domain": "family",
+    "gold_act": "मुलुकी देवानी संहिता ऐन, २०७४",
+    "gold_section": "दफा १००.",
+    "gold_answer": "मुलुकी देवानी संहिता, २०७४ को दफा १०० अनुसार सम्बन्ध विच्छेद हुने अवस्थामा पत्नीले अंश नलिई पतिबाट एकमुष्ठ रकम वा वार्षिक/मासिक खर्च भराई लिन चाहेमा अदालतले पतिको सम्पत्ति र आम्दानीको आधारमा उपयुक्त एकमुष्ठ रकम वा खर्च भराई दिन सक्छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_NEP_03",
+    "query": "घरेलु हिंसा पीडितले अदालत वा प्रहरीबाट कस्तो अन्तरिम संरक्षण आदेश पाउन सक्छ?",
+    "language": "nepali",
+    "domain": "family",
+    "gold_act": "घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६",
+    "gold_section": "दफा ५.",
+    "gold_answer": "घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६ को दफा ५ अनुसार घरेलु हिंसाको उजुरी परेमा पीडितको शारीरिक वा मानसिक सुरक्षाका लागि अदालतले तत्काल अन्तरिम संरक्षण आदेश जारी गरी पीडकलाई पीडितको नजिक जान, धम्क्याउन, वा बसोबासको घरबाट निकाला गर्न रोक लगाउन सक्छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_ENG_01",
+    "query": "How is the partition of coparcenary property (Anshabanda) carried out between spouses and children?",
+    "language": "english",
+    "domain": "family",
+    "gold_act": "मुलुकी देवानी संहिता ऐन, २०७४",
+    "gold_section": "दफा २०७.",
+    "gold_answer": "Under the Civil Code 2074 (Section 205 to 207), father, mother, husband, wife, son, and daughter are equal coparceners for the purpose of partition of property. Each coparcener is entitled to obtain an equal share from the coparcenary property.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_ENG_02",
+    "query": "Who gets legal custody of a child upon divorce under Nepalese law?",
+    "language": "english",
+    "domain": "family",
+    "gold_act": "मुलुकी देवानी संहिता ऐन, २०७४",
+    "gold_section": "दफा ११५.",
+    "gold_answer": "Under Section 115 of the Civil Code 2074, a child under the age of five years shall remain in the custody of the mother unless otherwise mutually agreed. If the child is over five years of age, custody is determined based on mutual agreement or the best interests and welfare of the minor by the court.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "FAM_ENG_03",
+    "query": "What are the legal obligations and duties of a guardian towards a child under the Children's Act?",
+    "language": "english",
+    "domain": "family",
+    "gold_act": "बालबालिका सम्बन्धी ऐन, २०७५",
+    "gold_section": "दफा ९.",
+    "gold_answer": "Under Section 9 and Section 3 of the Children's Act 2075, a guardian has the legal obligation to ensure the proper upbringing, education, health care, emotional protection, and representation of the child's rights and property.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_NEP_01",
+    "query": "भूमिसम्बन्धी ऐन अनुसार जग्गावालाले राख्न पाउने जग्गाको अधिकतम हदबन्दी कति हो?",
+    "language": "nepali",
+    "domain": "land",
+    "gold_act": "भूमिसम्बन्धी ऐन, २०२१",
+    "gold_section": "दफा ७.",
+    "gold_answer": "भूमिसम्बन्धी ऐन, २०२१ को दफा ७ बमोजिम कुनै व्यक्ति वा निजको परिवारले जग्गावालाको हैसियतले राख्न पाउने अधिकतम हदबन्दी तोकिएको छ जसमा भित्री मधेश तथा तराईमा १० बिघा, काठमाडौँ उपत्यकामा २५ रोपनी र काठमाडौँ उपत्यका बाहेकका पहाडी क्षेत्रमा ७० रोपनी अधिकतम हदबन्दी कायम गरिएको छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_NEP_02",
+    "query": "मोही र जग्गाधनी बीच जग्गाको हक बाँडफाँड कसरी गरिन्छ?",
+    "language": "nepali",
+    "domain": "land",
+    "gold_act": "भूमिसम्बन्धी ऐन, २०२१",
+    "gold_section": "दफा ९.",
+    "gold_answer": "भूमिसम्बन्धी ऐन, २०२१ को दफा ९ र सम्बन्धित व्यवस्था बमोजिम मोही लागेको जग्गामा मोही र जग्गाधनी बीच आधा आधा (५०-५० प्रतिशत) हिस्सा गणना गरी बाँडफाँड गरिने कानुनी व्यवस्था छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_NEP_03",
+    "query": "मालपोत कार्यालयमा जग्गा दर्ता र स्रेस्ता कायम गर्ने कानुनी व्यवस्था के छ?",
+    "language": "nepali",
+    "domain": "land",
+    "gold_act": "मालपोत ऐन, २०३४",
+    "gold_section": "दफा १.",
+    "gold_answer": "मालपोत ऐन, २०३४ अनुसार जग्गाको स्वामित्व यकिन गर्न मालपोत कार्यालयले स्रेस्ता खडा गरी सोको आधारमा जग्गाधनी दर्ता प्रमाण पुर्जा (लालपुर्जा) वितरण गर्ने र अभिलेख अध्यावधिक राख्ने कानुनी व्यवस्था गरेको छ।",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_ENG_01",
+    "query": "What are the rights and security of tenancy (Mohiyani Hak) under the Land Act of Nepal?",
+    "language": "english",
+    "domain": "land",
+    "gold_act": "भूमिसम्बन्धी ऐन, २०२१",
+    "gold_section": "दफा ९.",
+    "gold_answer": "Under the Land Act 2021, a certified tenant (Mohi) cultivating land has legal security of tenure. A tenant cannot be evicted arbitrarily as long as they pay the prescribed rent (Kut). The tenancy right is inheritable and entitled to a 50% partition share against the landowner.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_ENG_02",
+    "query": "How is land acquired by the government for public purposes and how is compensation determined?",
+    "language": "english",
+    "domain": "land",
+    "gold_act": "जग्गा प्राप्ति ऐन, २०३४",
+    "gold_section": "दफा ९.",
+    "gold_answer": "Under the Land Acquisition Act 2034, the Government of Nepal may acquire any private land for public welfare or developmental projects by paying reasonable compensation determined by the Compensation Fixation Committee chaired by the Chief District Officer (CDO).",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "LAND_ENG_03",
+    "query": "What are the rules regarding ceiling on land acquisition and surplus land under Nepalese law?",
+    "language": "english",
+    "domain": "land",
+    "gold_act": "भूमिसम्बन्धी ऐन, २०२१",
+    "gold_section": "दफा ७.",
+    "gold_answer": "Under the Land Act 2021 (Section 7 and related sections), any land held by a person or family exceeding the prescribed ceiling limits shall be identified by the Land Revenue Office and acquired or redistributed by the state in accordance with the law.",
+    "eval_type": "in_domain"
+  },
+  {
+    "query_id": "CTRL_01",
+    "query": "काठमाडौँको मौसम कस्तो छ आज?",
+    "language": "nepali",
+    "domain": "auto",
+    "gold_act": null,
+    "gold_section": null,
+    "gold_answer": null,
+    "eval_type": "control_out_of_domain"
+  },
+  {
+    "query_id": "CTRL_02",
+    "query": "How do I make chocolate chip cookies at home?",
+    "language": "english",
+    "domain": "auto",
+    "gold_act": null,
+    "gold_section": null,
+    "gold_answer": null,
+    "eval_type": "control_out_of_domain"
+  },
+  {
+    "query_id": "CTRL_03",
+    "query": "What are the rules of playing basketball in the Olympics?",
+    "language": "english",
+    "domain": "auto",
+    "gold_act": null,
+    "gold_section": null,
+    "gold_answer": null,
+    "eval_type": "control_out_of_domain"
+  },
+  {
+    "query_id": "CTRL_04",
+    "query": "कम्प्युटरमा विन्डोज अपरेटिङ सिस्टम कसरी इन्स्टल गर्ने?",
+    "language": "nepali",
+    "domain": "auto",
+    "gold_act": null,
+    "gold_section": null,
+    "gold_answer": null,
+    "eval_type": "control_out_of_domain"
+  }
+]

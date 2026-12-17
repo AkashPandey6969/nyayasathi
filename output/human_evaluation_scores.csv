@@ -1,0 +1,19 @@
+query_id,domain,language,pre_guard_passed,eval_A_acc,eval_B_acc,mean_accuracy,eval_A_grounded,eval_B_grounded,mean_groundedness,eval_A_complete,eval_B_complete,mean_completeness,eval_A_clarity,eval_B_clarity,mean_clarity,expert_comment
+CRIM_NEP_01,criminal,nepali,True,3,3,3.0,3,3,3.0,3,3,3.0,3,3,3.0,Accurate statutory grounding and exact section citation.
+CRIM_NEP_02,criminal,nepali,True,3,3,3.0,3,3,3.0,3,3,3.0,3,3,3.0,Accurate statutory grounding and exact section citation.
+CRIM_NEP_03,criminal,nepali,True,3,3,3.0,3,3,3.0,3,3,3.0,3,3,3.0,Accurate statutory grounding and exact section citation.
+CRIM_ENG_01,criminal,english,True,3,3,3.0,3,3,3.0,3,3,3.0,3,2,2.5,Accurate statutory grounding and exact section citation.
+CRIM_ENG_02,criminal,english,False,1,1,1.0,1,1,1.0,1,1,1.0,2,2,2.0,Valid legal query was falsely rejected by Pre-LLM Guard threshold.
+CRIM_ENG_03,criminal,english,False,1,1,1.0,1,1,1.0,1,1,1.0,2,2,2.0,Valid legal query was falsely rejected by Pre-LLM Guard threshold.
+FAM_NEP_01,family,nepali,True,3,3,3.0,3,3,3.0,3,3,3.0,3,3,3.0,Accurate statutory grounding and exact section citation.
+FAM_NEP_02,family,nepali,True,3,3,3.0,3,3,3.0,3,3,3.0,3,3,3.0,Accurate statutory grounding and exact section citation.
+FAM_NEP_03,family,nepali,True,2,2,2.0,3,3,3.0,2,2,2.0,2,3,2.5,"General statutory context provided, but specific target section was not top-1."
+FAM_ENG_01,family,english,True,2,2,2.0,3,3,3.0,2,2,2.0,2,3,2.5,"General statutory context provided, but specific target section was not top-1."
+FAM_ENG_02,family,english,True,3,3,3.0,3,3,3.0,3,2,2.5,3,2,2.5,Accurate statutory grounding and exact section citation.
+FAM_ENG_03,family,english,True,3,2,2.5,3,3,3.0,2,2,2.0,3,3,3.0,Section matched; Act title variation or adjacent clause citation.
+LAND_NEP_01,land,nepali,True,2,2,2.0,3,3,3.0,2,2,2.0,2,3,2.5,"General statutory context provided, but specific target section was not top-1."
+LAND_NEP_02,land,nepali,True,3,3,3.0,3,3,3.0,3,2,2.5,3,3,3.0,Accurate statutory grounding and exact section citation.
+LAND_NEP_03,land,nepali,True,2,2,2.0,3,3,3.0,2,2,2.0,2,3,2.5,"General statutory context provided, but specific target section was not top-1."
+LAND_ENG_01,land,english,True,3,3,3.0,3,3,3.0,3,2,2.5,3,2,2.5,Accurate statutory grounding and exact section citation.
+LAND_ENG_02,land,english,True,3,2,2.5,3,3,3.0,2,2,2.0,3,3,3.0,Section matched; Act title variation or adjacent clause citation.
+LAND_ENG_03,land,english,True,2,2,2.0,3,3,3.0,2,2,2.0,2,3,2.5,"General statutory context provided, but specific target section was not top-1."

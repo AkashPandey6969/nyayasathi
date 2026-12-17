@@ -1,0 +1,11 @@
+query,domain,route_ms,retrieval_ms,pre_guard_ms,llm_ms,post_guard_ms,total_ms,relevance_score,pre_guard_passed,post_guard_warning,provider
+चोरीको कसूरमा के कस्तो सजाय हुन्छ?,criminal,0.0,2222.5,0.0,4058.0,3083.8,9364.3,0.730,True,False,extractive_grounding
+ज्यान मार्ने उद्योगमा कस्तो कारबाही हुन्छ?,criminal,0.0,512.5,0.0,4120.7,1652.3,6285.5,0.634,True,False,extractive_grounding
+What is the penalty for robbery under Nepalese law?,criminal,0.0,689.2,0.0,4085.1,5518.3,10292.6,0.602,True,False,extractive_grounding
+सम्बन्धविच्छेदका कानुनी आधारहरू के के हुन्?,family,0.0,560.8,0.0,4073.7,2675.5,7310.0,0.699,True,False,extractive_grounding
+पति पत्नी बीच अंशबण्डा कसरी गरिन्छ?,family,0.0,445.5,0.0,4111.4,5044.5,9601.4,0.720,True,False,extractive_grounding
+How is child custody decided in Nepal?,family,0.0,428.6,0.0,4083.9,2099.1,6611.7,0.612,True,False,extractive_grounding
+जग्गाको लालपुर्जा प्राप्त गर्ने कानुनी प्रक्रिया के छ?,land,0.0,718.0,0.0,4117.5,2777.7,7613.2,0.659,True,False,extractive_grounding
+मोही निष्कासन सम्बन्धी के कस्तो व्यवस्था छ?,land,0.0,492.9,0.0,4104.4,2122.3,6719.7,0.682,True,False,extractive_grounding
+What are the rules for land registration and revenue?,land,0.0,475.8,0.0,4109.8,1370.0,5955.5,0.618,True,False,extractive_grounding
+काठमाडौँको मौसम कस्तो छ आज?,land,2048.6,428.9,0.0,0.0,0.0,2477.5,0.573,False,False,rejected_by_pre_guard

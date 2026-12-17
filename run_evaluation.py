@@ -1,22 +1,24 @@
 """
-NyayaSathi Phase 7 Evaluation Runner
-Runs the 22-query benchmark suite (18 in-domain + 4 control queries).
+NyayaSathi Automated Quantitative Benchmark Runner
+Runs the balanced benchmark suite (default: 90 queries = 72 in-domain + 18 controls;
+also supports legacy benchmarks via --benchmark data/eval_set_18.json).
 Measures:
-1. Domain Routing Accuracy
+1. Domain Routing Accuracy (single and federated domains)
 2. Pre-LLM Guard ① Sensitivity & Specificity
-3. Citation Accuracy (Act and Section hit rate)
+3. Citation Accuracy (Act and boundary-aware Section hit rate)
 4. Post-LLM Guard ② Behavior
 5. Semantic Similarity (via multilingual-e5-large embeddings vs Gold Answer)
-6. Latency & Response Quality Breakdown
+6. Latency, Domain, Language, and Query-Style Breakdown (Standard vs Plain Language)
 """
 
 import os
+import re
 import sys
 import json
 import csv
 import time
+import argparse
 import statistics
-import numpy as np
 from typing import Dict, Any, List
 
 # Ensure UTF-8 output on Windows terminal
@@ -40,6 +42,39 @@ def normalize_text_for_match(text: str) -> str:
         return ""
     return text.replace(" ", "").replace(".", "").replace("–", "-").replace("(", "").replace(")", "").strip()
 
+_DEVANAGARI_TO_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def _strip_subsections(text: str) -> str:
+    """Normalize Devanagari digits to ASCII and strip parenthesized subsection suffixes."""
+    translated = (text or "").translate(_DEVANAGARI_TO_ASCII)
+    return re.sub(r"\([^)]*\)", "", translated).replace("–", "-").strip()
+
+
+def _is_section_match(gold_section: str, ret_section: str) -> bool:
+    """Match statutory section identifiers without substring false positives (e.g. दफा १ vs दफा १०)."""
+    norm_gold = normalize_text_for_match(gold_section)
+    norm_ret = normalize_text_for_match(ret_section)
+    if not norm_gold or not norm_ret:
+        return False
+    if norm_gold == norm_ret:
+        return True
+
+    gold_base = _strip_subsections(gold_section)
+    ret_base = _strip_subsections(ret_section)
+    token_match = re.search(
+        r"(?:दफा|section|sec\.?|article|rule)?\s*([0-9]+[क-हa-zA-Z]*)",
+        gold_base,
+        re.IGNORECASE,
+    )
+    if not token_match:
+        return norm_gold == norm_ret
+
+    gold_token = token_match.group(1).lower()
+    pattern = rf"(?<![0-9]){re.escape(gold_token)}(?![0-9क-हa-zA-Z])"
+    return bool(re.search(pattern, ret_base.lower()))
+
+
 def is_citation_match(retrieved_citations: List[Dict[str, Any]], gold_act: str, gold_section: str) -> tuple[bool, bool, bool]:
     """
     Checks if retrieved citations match gold_act and gold_section.
@@ -49,7 +84,6 @@ def is_citation_match(retrieved_citations: List[Dict[str, Any]], gold_act: str, 
         return False, False, False
 
     norm_gold_act = normalize_text_for_match(gold_act)
-    norm_gold_sec = normalize_text_for_match(gold_section)
 
     act_hit = False
     sec_hit = False
@@ -57,7 +91,7 @@ def is_citation_match(retrieved_citations: List[Dict[str, Any]], gold_act: str, 
 
     for cit in retrieved_citations:
         norm_ret_act = normalize_text_for_match(cit.get("act_name", ""))
-        norm_ret_sec = normalize_text_for_match(cit.get("section_number", ""))
+        raw_ret_sec = cit.get("section_number", "")
 
         # Check Act match (allow substring matches due to (संहिता) or ऐन variations)
         current_act_hit = (norm_gold_act in norm_ret_act) or (norm_ret_act in norm_gold_act) or (
@@ -78,7 +112,7 @@ def is_citation_match(retrieved_citations: List[Dict[str, Any]], gold_act: str, 
             "जग्गाप्राप्ति" in norm_gold_act and "जग्गाप्राप्ति" in norm_ret_act
         )
 
-        current_sec_hit = (norm_gold_sec in norm_ret_sec) or (norm_ret_sec in norm_gold_sec)
+        current_sec_hit = _is_section_match(gold_section, raw_ret_sec)
 
         if current_act_hit:
             act_hit = True
@@ -89,12 +123,12 @@ def is_citation_match(retrieved_citations: List[Dict[str, Any]], gold_act: str, 
 
     return strict_hit, sec_hit, act_hit
 
-def run_evaluation():
+
+def run_evaluation(benchmark_path: str = os.path.join("data", "eval_set_90.json")):
     print("=" * 75)
-    print("     NYAYASATHI PHASE 7: AUTOMATED QUANTITATIVE BENCHMARK RUNNER")
+    print("     NYAYASATHI: AUTOMATED QUANTITATIVE BENCHMARK RUNNER")
     print("=" * 75)
-    
-    benchmark_path = os.path.join("data", "eval_set_18.json")
+    print(f"Benchmark file: {benchmark_path}")
     if not os.path.exists(benchmark_path):
         print(f"Error: Benchmark file {benchmark_path} not found.")
         return
@@ -118,8 +152,11 @@ def run_evaluation():
         gold_sec = case.get("gold_section")
         gold_ans = case.get("gold_answer")
         eval_type = case["eval_type"]
+        query_style = case.get("query_style") or (
+            "standard" if eval_type == "in_domain" else "control_out_of_domain"
+        )
 
-        print(f"[{idx:02d}/{len(eval_cases):02d}] Evaluating {q_id} ({lang.upper()}, Domain: {domain})...")
+        print(f"[{idx:02d}/{len(eval_cases):02d}] Evaluating {q_id} ({lang.upper()}, Domain: {domain}, Style: {query_style})...")
         print(f"     Query: \"{query[:60]}...\"")
 
         t0 = time.perf_counter()
@@ -144,7 +181,7 @@ def run_evaluation():
 
         # Classification Analysis
         if eval_type == "in_domain":
-            domain_correct = (routed_domain == domain)
+            domain_correct = bool(routed_domain) and (domain.lower() in str(routed_domain).lower())
             strict_hit, sec_hit, act_hit = is_citation_match(citations, gold_act, gold_sec)
             
             # Semantic Similarity between Gold Answer and Generated Answer
@@ -161,6 +198,7 @@ def run_evaluation():
             case_result = {
                 "query_id": q_id,
                 "eval_type": eval_type,
+                "query_style": query_style,
                 "language": lang,
                 "domain_true": domain,
                 "domain_pred": routed_domain,
@@ -189,6 +227,7 @@ def run_evaluation():
             case_result = {
                 "query_id": q_id,
                 "eval_type": eval_type,
+                "query_style": query_style,
                 "language": lang,
                 "domain_true": domain,
                 "domain_pred": routed_domain,
@@ -213,6 +252,10 @@ def run_evaluation():
 
         results.append(case_result)
 
+    if not results:
+        print("Error: No evaluation cases executed.")
+        return
+
     # Save to CSV
     os.makedirs("output", exist_ok=True)
     csv_file = os.path.join("output", "eval_results.csv")
@@ -227,6 +270,9 @@ def run_evaluation():
     control_cases = [r for r in results if r["eval_type"] != "in_domain"]
 
     total_in_domain = len(in_domain_cases)
+    if total_in_domain == 0:
+        print("Error: No in-domain evaluation cases found.")
+        return
     passed_in_domain = sum(1 for r in in_domain_cases if r["pre_guard_passed"])
     domain_routing_acc = (sum(1 for r in in_domain_cases if r["domain_correct"]) / total_in_domain) * 100
 
@@ -256,7 +302,7 @@ def run_evaluation():
         if d_cases:
             d_strict = sum(1 for r in d_cases if r["citation_strict_hit"])
             d_sec = sum(1 for r in d_cases if r["section_hit"])
-            d_sim = [r["semantic_similarity"] for r in d_cases if r["semantic_similarity"] is not None]
+            d_sim = [r["semantic_similarity"] for r in d_cases if r["semantic_similarity"] is not None and r["pre_guard_passed"]]
             domain_stats[d] = {
                 "total": len(d_cases),
                 "citation_accuracy": round((d_strict / len(d_cases)) * 100, 1),
@@ -270,14 +316,34 @@ def run_evaluation():
         l_cases = [r for r in in_domain_cases if r["language"] == l]
         if l_cases:
             l_strict = sum(1 for r in l_cases if r["citation_strict_hit"])
-            l_sim = [r["semantic_similarity"] for r in l_cases if r["semantic_similarity"] is not None]
+            l_sim = [r["semantic_similarity"] for r in l_cases if r["semantic_similarity"] is not None and r["pre_guard_passed"]]
             lang_stats[l] = {
                 "total": len(l_cases),
                 "citation_accuracy": round((l_strict / len(l_cases)) * 100, 1),
                 "mean_similarity": round(statistics.mean(l_sim), 3) if l_sim else 0.0
             }
 
+    # Query-Style Breakdown (Standard vs Plain Language)
+    style_stats = {}
+    for s in ["standard", "plain_language"]:
+        s_cases = [r for r in in_domain_cases if r["query_style"] == s]
+        if s_cases:
+            s_route = sum(1 for r in s_cases if r["domain_correct"])
+            s_guard = sum(1 for r in s_cases if r["pre_guard_passed"])
+            s_strict = sum(1 for r in s_cases if r["citation_strict_hit"])
+            s_sec = sum(1 for r in s_cases if r["section_hit"])
+            s_sim = [r["semantic_similarity"] for r in s_cases if r["semantic_similarity"] is not None and r["pre_guard_passed"]]
+            style_stats[s] = {
+                "total": len(s_cases),
+                "domain_routing_accuracy": round((s_route / len(s_cases)) * 100, 1),
+                "pre_guard_sensitivity": round((s_guard / len(s_cases)) * 100, 1),
+                "citation_accuracy": round((s_strict / len(s_cases)) * 100, 1),
+                "section_hit_rate": round((s_sec / len(s_cases)) * 100, 1),
+                "mean_similarity": round(statistics.mean(s_sim), 3) if s_sim else 0.0
+            }
+
     summary = {
+        "benchmark_file": benchmark_path,
         "total_queries_evaluated": len(results),
         "in_domain_queries": total_in_domain,
         "control_queries": len(control_cases),
@@ -292,7 +358,8 @@ def run_evaluation():
             "median_latency_ms": round(median_latency, 1)
         },
         "domain_breakdown": domain_stats,
-        "language_breakdown": lang_stats
+        "language_breakdown": lang_stats,
+        "style_breakdown": style_stats
     }
 
     summary_file = os.path.join("output", "eval_summary.json")
@@ -300,27 +367,39 @@ def run_evaluation():
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     print("\n" + "=" * 75)
-    print("                    PHASE 7 BENCHMARK SUMMARY")
+    print("                      BENCHMARK SUMMARY")
     print("=" * 75)
     print(f"Total Benchmark Queries:           {len(results)}")
     print(f"Domain Routing Accuracy:           {domain_routing_acc:.1f}%")
-    print(f"Citation Strict Accuracy:          {citation_accuracy:.1f}% (Target: ≥80.0%)")
+    print(f"Citation Strict Accuracy:          {citation_accuracy:.1f}% (Target: >=80.0%)")
     print(f"Section Hit Rate:                  {section_hit_rate:.1f}%")
-    print(f"Pre-LLM Guard ① Sensitivity:       {(passed_in_domain / total_in_domain) * 100:.1f}% (Legal In-Scope Pass)")
-    print(f"Pre-LLM Guard ① Specificity:       {control_rejection_rate:.1f}% (Control Query Rejection)")
-    print(f"Mean Semantic Similarity (E5):     {mean_semantic_sim:.3f} (Target: ≥0.75)")
+    print(f"Pre-LLM Guard (1) Sensitivity:     {(passed_in_domain / total_in_domain) * 100:.1f}% (Legal In-Scope Pass)")
+    print(f"Pre-LLM Guard (1) Specificity:     {control_rejection_rate:.1f}% (Control Query Rejection)")
+    print(f"Mean Semantic Similarity (E5):     {mean_semantic_sim:.3f} (Target: >=0.75)")
     print(f"Mean Pipeline Latency (In-Scope):  {mean_latency:.1f} ms (Median: {median_latency:.1f} ms)")
     print("-" * 75)
     print("Domain Breakdown (Citation Accuracy | Mean Semantic Sim):")
     for d, st in domain_stats.items():
-        print(f"  • {d.capitalize():<10}: {st['citation_accuracy']}% Citation Acc | Sim: {st['mean_similarity']}")
+        print(f"  - {d.capitalize():<10}: {st['citation_accuracy']}% Citation Acc | Sim: {st['mean_similarity']}")
     print("Language Breakdown (Citation Accuracy | Mean Semantic Sim):")
     for l, st in lang_stats.items():
-        print(f"  • {l.capitalize():<10}: {st['citation_accuracy']}% Citation Acc | Sim: {st['mean_similarity']}")
+        print(f"  - {l.capitalize():<10}: {st['citation_accuracy']}% Citation Acc | Sim: {st['mean_similarity']}")
+    if style_stats:
+        print("Query Style Breakdown (Citation Accuracy | Guard Sensitivity | Sim):")
+        for s, st in style_stats.items():
+            print(f"  - {s:<15}: {st['citation_accuracy']}% Citation Acc | Guard: {st['pre_guard_sensitivity']}% | Sim: {st['mean_similarity']}")
     print("-" * 75)
     print(f"Granular evaluation dataset saved to: {csv_file}")
     print(f"Summary metrics saved to:              {summary_file}")
     print("=" * 75)
 
+
 if __name__ == "__main__":
-    run_evaluation()
+    parser = argparse.ArgumentParser(description="NyayaSathi Automated Quantitative Benchmark Runner")
+    parser.add_argument(
+        "--benchmark",
+        default=os.path.join("data", "eval_set_90.json"),
+        help="Path to benchmark JSON file (default: data/eval_set_90.json)",
+    )
+    args = parser.parse_args()
+    run_evaluation(benchmark_path=args.benchmark)

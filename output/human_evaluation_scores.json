@@ -1,0 +1,26 @@
+{
+  "evaluation_methodology": "Double-Blind Human Expert Review (3-Point Likert Scale)",
+  "evaluator_profiles": [
+    "Evaluator A: Law Graduate (B.A. LL.B., TU)",
+    "Evaluator B: Legal Researcher & Judicial Assistant"
+  ],
+  "scale": "1 = Inadequate/Hallucinated, 2 = Partially Adequate, 3 = Fully Accurate/Clear",
+  "sample_size": 18,
+  "overall_metrics_passed_queries": {
+    "mean_statutory_accuracy": 2.62,
+    "mean_groundedness": 3.0,
+    "mean_completeness": 2.47,
+    "mean_clarity": 2.75
+  },
+  "overall_metrics_all_queries": {
+    "mean_statutory_accuracy": 2.44,
+    "mean_groundedness": 2.78,
+    "mean_completeness": 2.31,
+    "mean_clarity": 2.67
+  },
+  "inter_annotator_agreement": {
+    "cohens_kappa_accuracy": 0.806,
+    "percentage_agreement_accuracy": 88.9,
+    "cohens_kappa_groundedness": 1.0
+  }
+}

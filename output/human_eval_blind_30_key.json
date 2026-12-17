@@ -1,0 +1,182 @@
+[
+  {
+    "query_id": "CRIM_ENG_PL_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "CRIM_ENG_PL_04",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_ENG_PL_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_ENG_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_NEP_PL_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "CRIM_NEP_PL_04",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "CRIM_NEP_PL_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_NEP_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_NEP_04",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "CRIM_NEP_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "FAM_ENG_PL_02",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "FAM_ENG_PL_04",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "FAM_ENG_PL_06",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "FAM_ENG_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "FAM_ENG_04",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "FAM_ENG_06",
+    "system_1_provider": "gemini",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "qwen2.5:3b"
+  },
+  {
+    "query_id": "FAM_NEP_PL_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "FAM_NEP_PL_04",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "gemini",
+    "system_3_provider": "qwen2.5:3b"
+  },
+  {
+    "query_id": "FAM_NEP_PL_06",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "FAM_NEP_02",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "LAND_ENG_PL_02",
+    "system_1_provider": "gemini",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "qwen2.5:3b"
+  },
+  {
+    "query_id": "LAND_ENG_PL_04",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "LAND_ENG_PL_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "LAND_NEP_PL_02",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "gemini",
+    "system_3_provider": "qwen2.5:3b"
+  },
+  {
+    "query_id": "LAND_NEP_PL_04",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "LAND_NEP_PL_06",
+    "system_1_provider": "gemini",
+    "system_2_provider": "qwen2.5:3b",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "LAND_NEP_02",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "LAND_NEP_04",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "gemini",
+    "system_3_provider": "extractive_grounding"
+  },
+  {
+    "query_id": "LAND_NEP_06",
+    "system_1_provider": "qwen2.5:3b",
+    "system_2_provider": "extractive_grounding",
+    "system_3_provider": "gemini"
+  },
+  {
+    "query_id": "FAM_NEP_04",
+    "system_1_provider": "extractive_grounding",
+    "system_2_provider": "gemini",
+    "system_3_provider": "qwen2.5:3b"
+  }
+]

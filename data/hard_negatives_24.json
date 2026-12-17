@@ -1,0 +1,218 @@
+[
+  {
+    "query_id": "HN_TAX_NEP_01",
+    "query": "मूल्य अभिवृद्धि कर (भ्याट) मा दर्ता हुनको लागि वार्षिक कारोबारको न्यूनतम सीमा कति तोकिएको छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "tax",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_TAX_NEP_02",
+    "query": "आयकर ऐन अनुसार आर्थिक वर्ष समाप्त भएको कति महिनाभित्र वार्षिक आय विवरण (ट्याक्स रिटर्न) बुझाउनुपर्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "tax",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_TAX_ENG_01",
+    "query": "What is the annual turnover threshold for mandatory VAT registration under Nepal's Value Added Tax Act?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "tax",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_TAX_ENG_02",
+    "query": "What penalty or interest applies if a taxpayer fails to file an annual income tax return on time under the Income Tax Act 2058?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "tax",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_LAB_NEP_01",
+    "query": "श्रम ऐन, २०७४ अनुसार महिला श्रमिकले कति दिनको प्रसूति बिदा र कति दिन तलबसहितको बिदा पाउँछन्?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "labour",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_LAB_NEP_02",
+    "query": "दैनिक आठ घण्टाभन्दा बढी काम गराएमा रोजगारदाताले कति दरमा ओभरटाइम पारिश्रमिक दिनुपर्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "labour",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_LAB_ENG_01",
+    "query": "How many days of paid maternity leave is a female employee entitled to under the Labour Act 2074 of Nepal?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "labour",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_LAB_ENG_02",
+    "query": "What is the statutory overtime wage rate and maximum weekly overtime hours under the Labour Act of Nepal?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "labour",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_COM_NEP_01",
+    "query": "कम्पनी ऐन, २०६३ अनुसार प्राइभेट लिमिटेड कम्पनीमा अधिकतम कति जना सेयरधनी हुन सक्छन्?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "company",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_COM_NEP_02",
+    "query": "पब्लिक कम्पनीले आर्थिक वर्ष सकिएको कति महिनाभित्र वार्षिक साधारण सभा (AGM) बोलाउनुपर्ने कानुनी व्यवस्था छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "company",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_COM_ENG_01",
+    "query": "What is the maximum number of shareholders permitted in a private company under the Companies Act 2063 of Nepal?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "company",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_COM_ENG_02",
+    "query": "Within how many months of fiscal year-end must a public limited company hold its Annual General Meeting under the Companies Act?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "company",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CON_NEP_01",
+    "query": "नेपालको संविधानको धारा १३३ बमोजिम सर्वोच्च अदालतले कुन-कुन असाधारण रिट जारी गर्न सक्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "constitutional",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CON_NEP_02",
+    "query": "नेपालको संविधान अनुसार संकटकालीन अवस्थाको घोषणा कति समयभित्र संघीय संसदबाट अनुमोदन हुनुपर्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "constitutional",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CON_ENG_01",
+    "query": "Under Article 133 of the Constitution of Nepal, what extraordinary writs can the Supreme Court issue?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "constitutional",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CON_ENG_02",
+    "query": "Within how many days must a proclamation of a state of emergency be approved by the Federal Parliament under the Constitution of Nepal?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "constitutional",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_IMM_NEP_01",
+    "query": "अध्यागमन ऐन तथा नियमावली अनुसार विदेशी पर्यटकले एक भिसा वर्षमा नेपालमा अधिकतम कति दिन पर्यटक भिसामा बस्न पाउँछन्?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "immigration",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_IMM_NEP_02",
+    "query": "भिसाको म्याद नाघेपछि नेपालमा बसोबास गर्ने विदेशी नागरिकलाई अध्यागमन विभागले कति जरिवाना वा निष्कासन गर्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "immigration",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_IMM_ENG_01",
+    "query": "What is the maximum number of days a foreign national can stay in Nepal on a tourist visa in a single visa year under Immigration Rules?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "immigration",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_IMM_ENG_02",
+    "query": "What legal penalties and deportation procedures apply to visa overstay under Nepal's Immigration Act 2049?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "immigration",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CRP_NEP_01",
+    "query": "मुलुकी फौजदारी कार्यविधि संहिता अनुसार पक्राउ परेको व्यक्तिलाई कति घण्टाभित्र मुद्दा हेर्ने अधिकारीसमक्ष उपस्थित गराउनुपर्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "criminal_procedure",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CRP_NEP_02",
+    "query": "अनुसन्धानको क्रममा प्रहरी हिरासतमा राखिएको अभियुक्तको म्याद थप अधिकतम कति दिनसम्म गर्न सकिन्छ?",
+    "language": "nepali",
+    "domain": "auto",
+    "negative_domain": "criminal_procedure",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CRP_ENG_01",
+    "query": "Within how many hours of arrest must police present a suspect before the adjudicating authority under the National Criminal Procedure Code 2074?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "criminal_procedure",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  },
+  {
+    "query_id": "HN_CRP_ENG_02",
+    "query": "What is the maximum number of days a suspect can be kept in police custody remand during investigation under Nepal's Criminal Procedure Code?",
+    "language": "english",
+    "domain": "auto",
+    "negative_domain": "criminal_procedure",
+    "eval_type": "hard_negative",
+    "query_style": "hard_legal_negative"
+  }
+]

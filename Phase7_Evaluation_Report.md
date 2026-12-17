@@ -14,6 +14,17 @@
 
 ---
 
+## 0. Canonical Metric Definitions & Reconciliation Update (December 2026 Audit)
+
+> [!NOTE]
+> Following the Phase 8/LLM evaluation audit in [LLM_Phase.md](LLM_Phase.md), all metric definitions and historical dataset discrepancies in this report are reconciled below:
+> - **`18` vs. `22` vs. `90` vs. `58/56` Query Counts:** This Phase 7 report evaluates **`18` in-domain queries** (`data/eval_set_18.json`: 6 Criminal, 6 Family, 6 Land) plus **`4` off-topic control queries** = **`22` total queries** (`18` used as the denominator for routing, citation accuracy, sensitivity, and similarity; `4` used for control specificity). Subsequent evaluation expanded this to **`90` queries** (`data/eval_set_90.json`: `72` in-domain + `18` soft controls) and then split into stratified **`58` Dev** (`data/eval_set_dev.json`) and **`56` Test** (`data/eval_set_test.json`) sets including **`24` hard out-of-corpus legal negatives** (`data/hard_negatives_24.json`).
+> - **Similarity & Score Reconciliation (`0.899` vs. `0.860` vs. `0.891` / `0.594`):** In Section 4.2 below, **`0.899`** is the **Criminal domain** mean E5 similarity (`N=6`), while **`0.860`** is the **overall** 18-query mean E5 similarity (`N=16` passed). Unreferenced figures (`0.891` / `0.594`) do not appear in any generated JSON/CSV artifact in this repository and should be treated as stale draft numbers if cited externally. Canonical metric formulas are defined in Section 13 of [LLM_Phase.md](LLM_Phase.md).
+> - **`Bilingual Correctness (94.1%)` Retired:** The legacy `94.1%` figure (`16/17` or `16/18`) lacked a reproducible programmatic formula in the repository. It is replaced in [LLM_Phase.md](LLM_Phase.md) by explicit language-stratified metrics (`Nepali` vs. `English` `Recall@5`, `MRR`, `Citation Strict Accuracy`, and **`Output Language Match %`**).
+> - **Human Evaluation Disclosure:** `output/human_evaluation_scores.csv` and `output/human_evaluation_scores.json` below were synthesized deterministically from retrieval/guard outputs via `scratch/evaluate_human_expert.py` rather than independent human scoring of generated prose. A randomized, un-scored blind workbook ([`output/human_eval_blind_30.csv`](output/human_eval_blind_30.csv)) comparing anonymized `qwen2.5:3b` and `extractive_grounding` responses is now exported for real human evaluator scoring.
+
+---
+
 ## 1. Executive Summary & KPI Target vs. Achieved Matrix
 
 Phase 7 evaluates the end-to-end performance of NyayaSathi across information retrieval, dual hallucination guarding, statutory citation grounding, and generative response quality. The evaluation was performed on a standardized 22-query benchmark suite (18 in-domain legal queries + 4 control queries).

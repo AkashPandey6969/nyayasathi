@@ -5,25 +5,33 @@ import numpy as np
 # Domain anchor keywords for fast and reliable heuristic classification in Nepali & English
 DOMAIN_KEYWORDS = {
     "criminal": [
-        "theft", "murder", "kill", "robbery", "fraud", "cheat", "rape", "assault", "crime",
+        "theft", "murder", "kill", "robbery", "fraud", "cheat", "rape", "assault", "crime", "criminal",
         "imprisonment", "fine", "bail", "arrest", "police", "fir", "punishment", "evidence", "witness",
+        "extortion", "intimidation", "jail", "prison", "judge", "testify", "admissible", "polygamy",
+        "second marriage", "forgery", "forged", "kidnap", "hostage", "poison", "acid", "defamation",
+        "privacy", "bribe", "corruption", "weapon", "self-defense", "self defense", "hurt", "harm",
+        "steal", "stolen",
         "चोरी", "ज्यान", "हत्या", "डाँका", "ठगी", "बलात्कार", "जबरजस्ती", "कुटपिट", "सजाय",
         "कैद", "जरिवाना", "धरौटी", "पक्राउ", "प्रहरी", "जाहेरी", "फौजदारी", "कसूर", "अपराध",
-        "प्रमाण", "साक्षी"
+        "प्रमाण", "साक्षी", "मानहानी", "बेइज्जती", "गोपनीयता", "अपहरण", "शरीर बन्धक"
     ],
     "family": [
-        "divorce", "marriage", "wife", "husband", "child", "custody", "adoption", "domestic violence",
-        "maintenance", "alimony", "inheritance", "property division", "parent", "guardian",
-        "सम्बन्धविच्छेद", "पारपाचुके", "विवाह", "पति", "पत्नी", "श्रीमती", "श्रीमान्", "छोरा", "छोरी",
-        "बालबालिका", "धर्मपुत्र", "घरेलु हिंसा", "खानलाउन", "पालनपोषण", "अंश", "अंशबण्डा", "अपुताली",
-        "संरक्षक"
+        "divorce", "marriage", "wife", "husband", "child", "custody", "adoption", "adopt", "domestic violence",
+        "domestic", "maintenance", "alimony", "inheritance", "property division", "parent", "guardian",
+        "family", "civil code", "anshabanda", "coparcenary", "spouse", "boy", "girl", "minor", "juvenile",
+        "care and education",
+        "सम्बन्धविच्छेद", "पारपाचुके", "विवाह", "पति", "पत्नी", "श्रीमती", "श्रीमान्", "श्रीमान", "छोरा", "छोरी",
+        "बालबालिका", "धर्मपुत्र", "धर्मपुत्री", "दत्तक", "घरेलु हिंसा", "खानलाउन", "पालनपोषण", "अंश", "अंशबण्डा",
+        "अंशियार", "अपुताली", "संरक्षक", "संरक्षण", "परिवार", "घरभित्र", "सताउने", "नाबालक"
     ],
     "land": [
         "land", "property", "lalpurja", "plot", "boundary", "tenant", "tenancy", "mohi", "revenue",
-        "registration", "acquisition", "compensation", "guthi", "ceiling", "survey", "encroachment", "possession", "trespass",
+        "registration", "acquisition", "compensation", "guthi", "ceiling", "survey", "encroachment", "possession",
+        "trespass", "farming", "farm", "crop", "crops", "field", "cultivat", "evict", "surcharge",
+        "land revenue", "landowner", "lease", "acre", "ropani", "bigha",
         "जग्गा", "मालपोत", "लालपुर्जा", "कित्ता", "कित्ताकाट", "सिमाना", "मोही", "मोहियानी",
-        "जग्गाधनी", "दर्ता", "अधिग्रहण", "मुआब्जा", "गुठी", "हदबन्दी", "नापी", "जमीन", "घरजग्गा",
-        "कब्जा", "अतिक्रमण", "खिचोला", "भोगचलन", "मिचाहा"
+        "जग्गाधनी", "जग्गावाला", "दर्ता", "अधिग्रहण", "मुआब्जा", "गुठी", "हदबन्दी", "नापी", "जमीन", "घरजग्गा",
+        "कब्जा", "अतिक्रमण", "खिचोला", "भोगचलन", "मिचाहा", "बाली", "खेती", "कूत"
     ]
 }
 

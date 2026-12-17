@@ -11,7 +11,7 @@ from typing import Dict, Any, List, Optional
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 
 from embedding import get_embedding_model
 from langchain_chroma import Chroma
@@ -21,8 +21,8 @@ from backend.nepali_text_cleaner import clean_nepali_text
 
 PRE_LLM_GUARD_THRESHOLD = 0.6
 POST_LLM_GUARD_THRESHOLD = 0.5
-OLLAMA_URL = "http://localhost:11434/api/generate"
-DEFAULT_OLLAMA_MODEL = "llama3.1"
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
+DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
 import threading
 
@@ -95,12 +95,14 @@ def call_ollama(prompt: str, model_name: str = DEFAULT_OLLAMA_MODEL) -> Optional
             "prompt": prompt,
             "stream": False,
             "options": {
-                "temperature": 0.1
+                "temperature": 0.1,
+                "num_predict": 512
             }
         }
         res = requests.post(OLLAMA_URL, json=payload, timeout=60)
         if res.status_code == 200:
             return res.json().get("response", "").strip()
+        print(f"Ollama call returned status {res.status_code}: {res.text[:200]}")
     except Exception as e:
         print(f"Ollama call failed: {e}")
     return None
@@ -113,7 +115,7 @@ def call_gemini(prompt: str) -> Optional[str]:
     try:
         from google import genai
         client = genai.Client(api_key=api_key)
-        for m in ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.5-flash", "gemini-3.8-flash"]:
+        for m in ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-2.5-flash"]:
             try:
                 response = client.models.generate_content(
                     model=m,
@@ -124,8 +126,8 @@ def call_gemini(prompt: str) -> Optional[str]:
             except Exception as e:
                 err_str = str(e)
                 if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
-                    print("Gemini API daily quota reached. Falling back to grounded statute extraction.")
-                    return None
+                    print(f"Gemini quota/rate notice on {m}; trying fallback model if available.")
+                    continue
                 continue
     except Exception as e:
         print(f"Gemini call fallback notice: {e}")
@@ -137,20 +139,23 @@ def generate_llm_response(prompt: str, context: str, preferred_provider: str = "
     If both are offline/quota-limited, extracts and formats directly from the retrieved legal context.
     Returns (answer_text, provider_used).
     """
-    if preferred_provider == "gemini":
+    if preferred_provider == "extractive":
+        pass
+    elif preferred_provider == "gemini":
         gemini_ans = call_gemini(prompt)
         if gemini_ans:
             return gemini_ans, "gemini"
+    else:
+        # Default / ollama: Try local Ollama first
+        ollama_ans = call_ollama(prompt)
+        if ollama_ans:
+            return ollama_ans, "ollama"
 
-    # Default: Try local Ollama first
-    ollama_ans = call_ollama(prompt)
-    if ollama_ans:
-        return ollama_ans, "ollama"
-
-    # Fallback to Gemini if Ollama is not running
-    gemini_ans = call_gemini(prompt)
-    if gemini_ans:
-        return gemini_ans, "gemini"
+        if preferred_provider != "ollama":
+            # Fallback to Gemini if Ollama is not running
+            gemini_ans = call_gemini(prompt)
+            if gemini_ans:
+                return gemini_ans, "gemini"
 
     # Robust fallback: Provide direct grounded text from retrieved legal statutes
     # Clean and combine all unique retrieved statutory context passages
@@ -265,30 +270,52 @@ def query_rag_pipeline(
     query: str,
     requested_domain: Optional[str] = "auto",
     provider: Optional[str] = "auto",
-    top_k: int = 2
+    top_k: int = 5,
+    retrieval_mode: str = "hybrid_federated",
+    pre_guard_threshold: float = PRE_LLM_GUARD_THRESHOLD
 ) -> Dict[str, Any]:
     """
     Executes the Hard-Grounded Hybrid RAG Pipeline (BM25 + Dense E5 with RRF)
     with Dual Hallucination Guard and Actionable Procedural Guidance.
+    Supported retrieval_mode values:
+      - 'dense_only': single-domain dense vector search
+      - 'bm25_only': single-domain Okapi BM25 lexical search
+      - 'hybrid_rrf': single-domain Dense + BM25 RRF fusion
+      - 'hybrid_federated': multi-domain federated Dense + BM25 RRF (default)
     """
     start_time = time.time()
     embeddings = get_cached_embeddings()
     
-    # 1. Multi-Domain Federated Routing
-    active_domains = route_domains(query, requested_domain, embeddings)
+    # 1. Domain Routing (single-domain vs. Multi-Domain Federated)
+    if retrieval_mode in {"dense_only", "bm25_only", "hybrid_rrf"}:
+        active_domains = [route_domain(query, requested_domain, embeddings)]
+    else:
+        active_domains = route_domains(query, requested_domain, embeddings)
     is_federated = len(active_domains) > 1
     display_domain = " + ".join([d.capitalize() for d in active_domains]) if is_federated else active_domains[0]
     
-    # 2. Retrieval across active domains (Dense + BM25 Hybrid with Federation)
+    # 2. Retrieval across active domains
     all_fused_texts = []
     all_fused_metas = []
     all_distances = []
     best_stored_embedding = None
-    per_domain_k = max(2, top_k // len(active_domains)) if is_federated else top_k
+    per_domain_k = max(2, (top_k + len(active_domains) - 1) // len(active_domains)) if is_federated else top_k
 
     for d in active_domains:
         vectorstore = get_chroma_collection(d)
         q_vec = embeddings.embed_query(query)
+
+        if retrieval_mode == "bm25_only":
+            bm25_items = get_domain_bm25_results(d, query, top_k=per_domain_k)
+            fused = bm25_items[:per_domain_k]
+            if fused:
+                top_bm25_vec = embeddings.embed_documents([fused[0]["text"]])[0]
+                top_sim = cosine_similarity(q_vec, top_bm25_vec)
+                all_distances.append(max(0.0, 1.0 - top_sim))
+            for item in fused:
+                all_fused_texts.append(item["text"])
+                all_fused_metas.append(item.get("metadata", {}))
+            continue
 
         try:
             col_res = vectorstore._collection.query(
@@ -296,6 +323,8 @@ def query_rag_pipeline(
                 n_results=max(per_domain_k * 2, 4),
                 include=["documents", "metadatas", "distances", "embeddings"]
             )
+            if not isinstance(col_res, dict) or not isinstance(col_res.get("distances"), list):
+                raise TypeError("Invalid Chroma _collection.query result; using fallback")
             d_texts = col_res.get("documents", [[]])[0]
             d_metas = col_res.get("metadatas", [[]])[0]
             d_distances = col_res.get("distances", [[]])[0]
@@ -316,12 +345,15 @@ def query_rag_pipeline(
                 "embedding": d_embeddings[i] if d_embeddings is not None and i < len(d_embeddings) else None
             })
 
-        # BM25 for domain d
-        bm25_items = get_domain_bm25_results(d, query, top_k=max(per_domain_k * 2, 4))
-        if bm25_items:
-            fused = reciprocal_rank_fusion(dense_items, bm25_items, rrf_k=60, top_k=per_domain_k)
-        else:
+        if retrieval_mode == "dense_only":
             fused = dense_items[:per_domain_k]
+        else:
+            # BM25 for domain d + RRF fusion
+            bm25_items = get_domain_bm25_results(d, query, top_k=max(per_domain_k * 2, 4))
+            if bm25_items:
+                fused = reciprocal_rank_fusion(dense_items, bm25_items, rrf_k=60, top_k=per_domain_k)
+            else:
+                fused = dense_items[:per_domain_k]
 
         for item in fused:
             all_fused_texts.append(item["text"])
@@ -334,6 +366,16 @@ def query_rag_pipeline(
 
     doc_texts = all_fused_texts
     doc_metas = all_fused_metas
+    raw_citations = []
+    for m in doc_metas:
+        act = re.sub(r'^\d+\.', '', m.get("act_name", "Unknown Act")).strip()
+        act = re.sub(r'\_[a-zA-Z0-9]+$', '', act).strip()
+        raw_citations.append({
+            "domain": m.get("domain", active_domains[0]),
+            "act_name": act,
+            "chapter": m.get("chapter", "Unknown Chapter"),
+            "section_number": m.get("section_number", "Unknown Section"),
+        })
 
     if not doc_texts:
         latency = int((time.time() - start_time) * 1000)
@@ -342,7 +384,10 @@ def query_rag_pipeline(
             "domain": display_domain,
             "answer": "कुनै पनि सम्बन्धित कानुनी व्यवस्था फेला परेन। (No relevant legal context found in the database.)",
             "citations": [],
+            "raw_citations": [],
             "procedural_guide": None,
+            "provider": "none",
+            "retrieved_context": "",
             "warning_status": True,
             "warning_message": "No documents returned from federated hybrid search.",
             "relevance_score": 0.0,
@@ -355,17 +400,20 @@ def query_rag_pipeline(
     # In Chroma with cosine space: Cosine Similarity = 1.0 - Cosine Distance
     relevance_score = max(0.0, min(1.0, 1.0 - float(best_distance)))
     
-    # 3. Pre-LLM Guard ①: Cosine threshold check (relevance_score >= 0.60)
-    if relevance_score < PRE_LLM_GUARD_THRESHOLD:
+    # 3. Pre-LLM Guard ①: Cosine threshold check (relevance_score >= pre_guard_threshold)
+    if relevance_score < pre_guard_threshold:
         latency = int((time.time() - start_time) * 1000)
         return {
             "query": query,
             "domain": display_domain,
             "answer": "माफ गर्नुहोस्, तपाईँको प्रश्नसँग मिल्दो भरपर्दो कानुनी दफा फेला परेन। (Could not find a sufficiently relevant legal section for this query.)",
             "citations": [],
+            "raw_citations": raw_citations,
             "procedural_guide": None,
+            "provider": "none",
+            "retrieved_context": "",
             "warning_status": True,
-            "warning_message": f"Pre-LLM Guard rejected retrieval: relevance score {relevance_score:.3f} < threshold {PRE_LLM_GUARD_THRESHOLD}",
+            "warning_message": f"Pre-LLM Guard rejected retrieval: relevance score {relevance_score:.3f} < threshold {pre_guard_threshold}",
             "relevance_score": relevance_score,
             "post_similarity_score": None,
             "latency_ms": latency
@@ -449,6 +497,9 @@ def query_rag_pipeline(
         "citations": citations,
         "procedural_guide": procedural_guide,
         "provider": provider_used,
+        "retrieved_context": combined_context,
+        "retrieved_chunks": doc_texts,
+        "raw_citations": raw_citations,
         "warning_status": warning_flag,
         "warning_message": warning_msg,
         "relevance_score": float(relevance_score),

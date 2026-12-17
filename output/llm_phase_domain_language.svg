@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<rect width="960" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="28" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">2. Citation Strict Accuracy (%) by Legal Domain, Language & Query Style</text>
+<text x="28" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Showing biggest gains in Land (+20.8 pp), Nepali (+19.5 pp), Plain Language (+19.4 pp), and English (+11.1 pp)</text>
+<rect x="28" y="71" width="13" height="13" rx="3" fill="#64748b"/>
+<text x="47" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Gemini Baseline (k=2)</text>
+<rect x="219.20000000000002" y="71" width="13" height="13" rx="3" fill="#f59e0b"/>
+<text x="238.20000000000002" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">qwen2.5:3b (k=2)</text>
+<rect x="374.4" y="71" width="13" height="13" rx="3" fill="#2563eb"/>
+<text x="393.4" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">qwen2.5:3b (k=5 + Tuned)</text>
+<line x1="60" y1="355.0" x2="930" y2="355.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="359.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">0%</text>
+<line x1="60" y1="306.0" x2="930" y2="306.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="310.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">20%</text>
+<line x1="60" y1="257.0" x2="930" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="261.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">40%</text>
+<line x1="60" y1="208.0" x2="930" y2="208.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="212.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">60%</text>
+<line x1="60" y1="159.0" x2="930" y2="159.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="163.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">80%</text>
+<line x1="60" y1="110.0" x2="930" y2="110.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="114.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">100%</text>
+<line x1="60" y1="355" x2="930" y2="355" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="73.7" y="191.6" width="29.0" height="163.4" rx="4" fill="#64748b"/>
+<text x="88.2" y="186.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">66.7%</text>
+<rect x="107.7" y="181.5" width="29.0" height="173.5" rx="4" fill="#f59e0b"/>
+<text x="122.1" y="176.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">70.8%</text>
+<rect x="141.6" y="171.2" width="29.0" height="183.8" rx="4" fill="#2563eb"/>
+<text x="156.1" y="166.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">75.0%</text>
+<text x="122.1" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Criminal</text>
+<text x="122.1" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=24)</text>
+<rect x="198.0" y="252.8" width="29.0" height="102.2" rx="4" fill="#64748b"/>
+<text x="212.4" y="247.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">41.7%</text>
+<rect x="231.9" y="252.8" width="29.0" height="102.2" rx="4" fill="#f59e0b"/>
+<text x="246.4" y="247.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">41.7%</text>
+<rect x="265.9" y="212.2" width="29.0" height="142.8" rx="4" fill="#2563eb"/>
+<text x="280.4" y="207.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">58.3%</text>
+<text x="246.4" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Family</text>
+<text x="246.4" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=24)</text>
+<rect x="322.2" y="263.1" width="29.0" height="91.9" rx="4" fill="#64748b"/>
+<text x="336.7" y="258.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">37.5%</text>
+<rect x="356.2" y="263.1" width="29.0" height="91.9" rx="4" fill="#f59e0b"/>
+<text x="370.7" y="258.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">37.5%</text>
+<rect x="390.2" y="212.2" width="29.0" height="142.8" rx="4" fill="#2563eb"/>
+<text x="404.7" y="207.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">58.3%</text>
+<text x="370.7" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Land</text>
+<text x="370.7" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=24)</text>
+<rect x="446.5" y="212.2" width="29.0" height="142.8" rx="4" fill="#64748b"/>
+<text x="461.0" y="207.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">58.3%</text>
+<rect x="480.5" y="212.2" width="29.0" height="142.8" rx="4" fill="#f59e0b"/>
+<text x="495.0" y="207.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">58.3%</text>
+<rect x="514.5" y="164.4" width="29.0" height="190.6" rx="4" fill="#2563eb"/>
+<text x="529.0" y="159.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">77.8%</text>
+<text x="495.0" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Nepali</text>
+<text x="495.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=36)</text>
+<rect x="570.8" y="259.7" width="29.0" height="95.3" rx="4" fill="#64748b"/>
+<text x="585.3" y="254.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">38.9%</text>
+<rect x="604.8" y="252.8" width="29.0" height="102.2" rx="4" fill="#f59e0b"/>
+<text x="619.3" y="247.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">41.7%</text>
+<rect x="638.8" y="232.5" width="29.0" height="122.5" rx="4" fill="#2563eb"/>
+<text x="653.3" y="227.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">50.0%</text>
+<text x="619.3" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">English</text>
+<text x="619.3" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=36)</text>
+<rect x="695.1" y="239.4" width="29.0" height="115.6" rx="4" fill="#64748b"/>
+<text x="709.6" y="234.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">47.2%</text>
+<rect x="729.1" y="239.4" width="29.0" height="115.6" rx="4" fill="#f59e0b"/>
+<text x="743.6" y="234.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">47.2%</text>
+<rect x="763.1" y="212.2" width="29.0" height="142.8" rx="4" fill="#2563eb"/>
+<text x="777.6" y="207.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">58.3%</text>
+<text x="743.6" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Standard</text>
+<text x="743.6" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=36)</text>
+<rect x="819.4" y="232.5" width="29.0" height="122.5" rx="4" fill="#64748b"/>
+<text x="833.9" y="227.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">50.0%</text>
+<rect x="853.4" y="225.6" width="29.0" height="129.4" rx="4" fill="#f59e0b"/>
+<text x="867.9" y="220.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">52.8%</text>
+<rect x="887.3" y="185.0" width="29.0" height="170.0" rx="4" fill="#2563eb"/>
+<text x="901.8" y="180.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">69.4%</text>
+<text x="867.9" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Plain Lang.</text>
+<text x="867.9" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">(N=36)</text>
+</svg>

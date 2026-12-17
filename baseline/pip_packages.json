@@ -1,0 +1,590 @@
+[
+  {
+    "name": "aiohappyeyeballs",
+    "version": "2.7.1"
+  },
+  {
+    "name": "aiohttp",
+    "version": "3.14.5"
+  },
+  {
+    "name": "aiohttp-retry",
+    "version": "2.9.1"
+  },
+  {
+    "name": "aiosignal",
+    "version": "1.4.0"
+  },
+  {
+    "name": "annotated-doc",
+    "version": "0.0.7"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0"
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0"
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0"
+  },
+  {
+    "name": "bcrypt",
+    "version": "5.1.0"
+  },
+  {
+    "name": "build",
+    "version": "1.6.1"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3"
+  },
+  {
+    "name": "chromadb",
+    "version": "1.5.9"
+  },
+  {
+    "name": "click",
+    "version": "8.5.1"
+  },
+  {
+    "name": "cloudpickle",
+    "version": "3.1.3"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6"
+  },
+  {
+    "name": "cryptography",
+    "version": "51.0.1"
+  },
+  {
+    "name": "distro",
+    "version": "1.9.0"
+  },
+  {
+    "name": "durationpy",
+    "version": "0.12"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.168.1"
+  },
+  {
+    "name": "filelock",
+    "version": "4.6.1"
+  },
+  {
+    "name": "flatbuffers",
+    "version": "26.12.11"
+  },
+  {
+    "name": "frozenlist",
+    "version": "1.8.0"
+  },
+  {
+    "name": "fsspec",
+    "version": "2026.9.0"
+  },
+  {
+    "name": "google-ai-generativelanguage",
+    "version": "0.6.15"
+  },
+  {
+    "name": "google-api-core",
+    "version": "2.33.0"
+  },
+  {
+    "name": "google-api-python-client",
+    "version": "2.204.1"
+  },
+  {
+    "name": "google-auth",
+    "version": "2.63.7"
+  },
+  {
+    "name": "google-auth-httplib2",
+    "version": "0.4.4"
+  },
+  {
+    "name": "google-genai",
+    "version": "3.11.1"
+  },
+  {
+    "name": "google-generativeai",
+    "version": "0.8.6"
+  },
+  {
+    "name": "googleapis-common-protos",
+    "version": "1.75.0"
+  },
+  {
+    "name": "grpcio",
+    "version": "1.86.1"
+  },
+  {
+    "name": "grpcio-status",
+    "version": "1.71.2"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0"
+  },
+  {
+    "name": "hf-xet",
+    "version": "1.8.2"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.18.1"
+  },
+  {
+    "name": "httplib2",
+    "version": "0.32.1"
+  },
+  {
+    "name": "httptools",
+    "version": "0.9.0"
+  },
+  {
+    "name": "httpx",
+    "version": "0.29.0"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.18.1"
+  },
+  {
+    "name": "huggingface_hub",
+    "version": "2.7.0"
+  },
+  {
+    "name": "idna",
+    "version": "3.22"
+  },
+  {
+    "name": "importlib_resources",
+    "version": "7.1.0"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1"
+  },
+  {
+    "name": "Jinja2",
+    "version": "3.1.6"
+  },
+  {
+    "name": "joblib",
+    "version": "1.6.0"
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.49"
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.12"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1"
+  },
+  {
+    "name": "kernels",
+    "version": "0.19.3"
+  },
+  {
+    "name": "kubernetes",
+    "version": "37.0.3"
+  },
+  {
+    "name": "langchain",
+    "version": "1.7.0"
+  },
+  {
+    "name": "langchain-chroma",
+    "version": "1.2.0"
+  },
+  {
+    "name": "langchain-core",
+    "version": "1.9.5"
+  },
+  {
+    "name": "langchain-huggingface",
+    "version": "1.3.0"
+  },
+  {
+    "name": "langchain-protocol",
+    "version": "0.0.22"
+  },
+  {
+    "name": "langgraph",
+    "version": "1.3.4"
+  },
+  {
+    "name": "langgraph-checkpoint",
+    "version": "4.4.1"
+  },
+  {
+    "name": "langgraph-prebuilt",
+    "version": "1.1.3"
+  },
+  {
+    "name": "langgraph-sdk",
+    "version": "0.4.17"
+  },
+  {
+    "name": "langsmith",
+    "version": "0.17.0"
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "4.4.0"
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.3"
+  },
+  {
+    "name": "mdurl",
+    "version": "0.1.2"
+  },
+  {
+    "name": "meteorjson",
+    "version": "3.13.0"
+  },
+  {
+    "name": "mmh3",
+    "version": "5.3.2"
+  },
+  {
+    "name": "mpmath",
+    "version": "1.3.0"
+  },
+  {
+    "name": "multidict",
+    "version": "7.3.0"
+  },
+  {
+    "name": "narwhals",
+    "version": "2.31.0"
+  },
+  {
+    "name": "networkx",
+    "version": "3.6.1"
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6"
+  },
+  {
+    "name": "oauthlib",
+    "version": "4.0.1"
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.32.0"
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.46.1"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-common",
+    "version": "0.67b1"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-common",
+    "version": "1.46.1"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-grpc",
+    "version": "1.46.1"
+  },
+  {
+    "name": "opentelemetry-proto",
+    "version": "1.46.1"
+  },
+  {
+    "name": "opentelemetry-sdk",
+    "version": "1.46.1"
+  },
+  {
+    "name": "opentelemetry-semantic-conventions",
+    "version": "0.67b1"
+  },
+  {
+    "name": "orjson",
+    "version": "3.13.0"
+  },
+  {
+    "name": "ormsgpack",
+    "version": "1.13.1"
+  },
+  {
+    "name": "overrides",
+    "version": "7.7.0"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4"
+  },
+  {
+    "name": "pip",
+    "version": "24.0"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0"
+  },
+  {
+    "name": "propcache",
+    "version": "0.5.4"
+  },
+  {
+    "name": "proto-plus",
+    "version": "1.28.2"
+  },
+  {
+    "name": "protobuf",
+    "version": "5.29.6"
+  },
+  {
+    "name": "pyasn1",
+    "version": "0.6.5"
+  },
+  {
+    "name": "pyasn1_modules",
+    "version": "0.4.2"
+  },
+  {
+    "name": "pybase64",
+    "version": "1.5.3"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5"
+  },
+  {
+    "name": "pydantic-settings",
+    "version": "2.16.4"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0"
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.3.4"
+  },
+  {
+    "name": "PyPika",
+    "version": "0.51.1"
+  },
+  {
+    "name": "pyproject_hooks",
+    "version": "1.3.3"
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0"
+  },
+  {
+    "name": "pytest-asyncio",
+    "version": "1.5.0"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "4.0.0"
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.2.4"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.5"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0"
+  },
+  {
+    "name": "regex",
+    "version": "2026.12.10"
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2"
+  },
+  {
+    "name": "requests-oauthlib",
+    "version": "2.0.0"
+  },
+  {
+    "name": "requests-toolbelt",
+    "version": "1.0.0"
+  },
+  {
+    "name": "rich",
+    "version": "15.0.0"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1"
+  },
+  {
+    "name": "safetensors",
+    "version": "0.8.0"
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.9.1"
+  },
+  {
+    "name": "scipy",
+    "version": "1.17.1"
+  },
+  {
+    "name": "sentence-transformers",
+    "version": "6.3.0"
+  },
+  {
+    "name": "setuptools",
+    "version": "78.1.0"
+  },
+  {
+    "name": "shellingham",
+    "version": "1.5.4"
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1"
+  },
+  {
+    "name": "starlette",
+    "version": "1.10.0"
+  },
+  {
+    "name": "sympy",
+    "version": "1.14.0"
+  },
+  {
+    "name": "tenacity",
+    "version": "9.1.4"
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.8.0"
+  },
+  {
+    "name": "tokenizers",
+    "version": "0.23.3"
+  },
+  {
+    "name": "tomlkit",
+    "version": "0.15.3"
+  },
+  {
+    "name": "torch",
+    "version": "2.14.1+cu130"
+  },
+  {
+    "name": "tqdm",
+    "version": "4.70.2"
+  },
+  {
+    "name": "transformers",
+    "version": "5.27.1"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5"
+  },
+  {
+    "name": "typer",
+    "version": "0.29.4"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6"
+  },
+  {
+    "name": "uritemplate",
+    "version": "4.2.0"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.1"
+  },
+  {
+    "name": "uuid_utils",
+    "version": "0.20.0"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.58.0"
+  },
+  {
+    "name": "watchfiles",
+    "version": "1.3.0"
+  },
+  {
+    "name": "websocket-client",
+    "version": "1.9.2"
+  },
+  {
+    "name": "websockets",
+    "version": "17.4"
+  },
+  {
+    "name": "xxhash",
+    "version": "4.1.0"
+  },
+  {
+    "name": "yarl",
+    "version": "1.25.1"
+  },
+  {
+    "name": "zstandard",
+    "version": "0.26.0"
+  }
+]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="420" fill="#FFFFFF" rx="8"/>
+  <rect x="0.5" y="0.5" width="859" height="419" fill="none" stroke="#E2E8F0" rx="8"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0F172A">End-to-End Generation Latency by Model (180 Frozen Prompts)</text>
+  <text x="28" y="54" font-size="12" fill="#64748B">Wall time per query in seconds (excluding cold model load); temperature=0.1, num_ctx=6144, num_predict=512</text>
+  <rect x="68" y="64" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="85" y="74" font-size="11.5" fill="#334155">Median (P50)</text>
+  <rect x="258" y="64" width="12" height="12" fill="#2563EB" rx="2"/>
+  <text x="275" y="74" font-size="11.5" fill="#334155">Mean</text>
+  <rect x="448" y="64" width="12" height="12" fill="#D97706" rx="2"/>
+  <text x="465" y="74" font-size="11.5" fill="#334155">P95</text>
+  <line x1="68" y1="354.0" x2="832" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="358.0" text-anchor="end" font-size="11" fill="#64748B">0.0s</text>
+  <line x1="68" y1="301.6" x2="832" y2="301.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="305.6" text-anchor="end" font-size="11" fill="#64748B">18.1s</text>
+  <line x1="68" y1="249.2" x2="832" y2="249.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="253.2" text-anchor="end" font-size="11" fill="#64748B">36.3s</text>
+  <line x1="68" y1="196.8" x2="832" y2="196.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="200.8" text-anchor="end" font-size="11" fill="#64748B">54.4s</text>
+  <line x1="68" y1="144.4" x2="832" y2="144.4" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="148.4" text-anchor="end" font-size="11" fill="#64748B">72.5s</text>
+  <line x1="68" y1="92.0" x2="832" y2="92.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="96.0" text-anchor="end" font-size="11" fill="#64748B">90.7s</text>
+  <line x1="68" y1="354" x2="832" y2="354" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="91.9" y="343.3" width="46.4" height="10.7" fill="#059669" rx="2"/>
+  <text x="115.1" y="339.3" text-anchor="middle" font-size="9.5" fill="#334155">3.7s</text>
+  <rect x="140.3" y="341.4" width="46.4" height="12.6" fill="#2563EB" rx="2"/>
+  <text x="163.5" y="337.4" text-anchor="middle" font-size="9.5" fill="#334155">4.4s</text>
+  <rect x="188.7" y="331.7" width="46.4" height="22.3" fill="#D97706" rx="2"/>
+  <text x="211.9" y="327.7" text-anchor="middle" font-size="9.5" fill="#334155">7.7s</text>
+  <text x="163.5" y="374" text-anchor="middle" font-size="12" fill="#1E293B" font-weight="600">qwen2.5:3b</text>
+  <rect x="282.9" y="349.7" width="46.4" height="4.3" fill="#059669" rx="2"/>
+  <text x="306.1" y="345.7" text-anchor="middle" font-size="9.5" fill="#334155">1.5s</text>
+  <rect x="331.3" y="348.4" width="46.4" height="5.6" fill="#2563EB" rx="2"/>
+  <text x="354.5" y="344.4" text-anchor="middle" font-size="9.5" fill="#334155">1.9s</text>
+  <rect x="379.7" y="340.6" width="46.4" height="13.4" fill="#D97706" rx="2"/>
+  <text x="402.9" y="336.6" text-anchor="middle" font-size="9.5" fill="#334155">4.6s</text>
+  <text x="354.5" y="374" text-anchor="middle" font-size="12" fill="#1E293B" font-weight="600">gemma4:e4b-it-qat</text>
+  <rect x="473.9" y="345.6" width="46.4" height="8.4" fill="#059669" rx="2"/>
+  <text x="497.1" y="341.6" text-anchor="middle" font-size="9.5" fill="#334155">2.9s</text>
+  <rect x="522.3" y="343.3" width="46.4" height="10.7" fill="#2563EB" rx="2"/>
+  <text x="545.5" y="339.3" text-anchor="middle" font-size="9.5" fill="#334155">3.7s</text>
+  <rect x="570.7" y="328.1" width="46.4" height="25.9" fill="#D97706" rx="2"/>
+  <text x="593.9" y="324.1" text-anchor="middle" font-size="9.5" fill="#334155">8.9s</text>
+  <text x="545.5" y="374" text-anchor="middle" font-size="12" fill="#1E293B" font-weight="600">qwen3.5:4b</text>
+  <rect x="664.9" y="277.1" width="46.4" height="76.9" fill="#059669" rx="2"/>
+  <text x="688.1" y="273.1" text-anchor="middle" font-size="9.5" fill="#334155">26.6s</text>
+  <rect x="713.3" y="258.0" width="46.4" height="96.0" fill="#2563EB" rx="2"/>
+  <text x="736.5" y="254.0" text-anchor="middle" font-size="9.5" fill="#334155">33.2s</text>
+  <rect x="761.7" y="126.2" width="46.4" height="227.8" fill="#D97706" rx="2"/>
+  <text x="784.9" y="122.2" text-anchor="middle" font-size="9.5" fill="#334155">78.8s</text>
+  <text x="736.5" y="374" text-anchor="middle" font-size="12" fill="#1E293B" font-weight="600">qwen3.5:9b</text>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "criminal": {
+    "प्रमाण ऐन, २०३१": {
+      "chunk_count": 161,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 27,
+      "truncated_tail": 4,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 6,
+      "preamble_mislabeled_as_section": 0
+    },
+    "मुलुकी अपराध संहिता ऐन, २०७४": {
+      "chunk_count": 341,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 10,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 10,
+      "preamble_mislabeled_as_section": 0
+    }
+  },
+  "family": {
+    "घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६": {
+      "chunk_count": 78,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 15,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 78,
+      "preamble_mislabeled_as_section": 0
+    },
+    "बालबालिका सम्बन्धी ऐन, २०७५": {
+      "chunk_count": 411,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 116,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 1,
+      "preamble_mislabeled_as_section": 0
+    },
+    "मुलुकी देवानी संहिता ऐन, २०७४": {
+      "chunk_count": 755,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 11,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 4,
+      "preamble_mislabeled_as_section": 1
+    }
+  },
+  "land": {
+    "भूमिसम्बन्धी ऐन, २०२१": {
+      "chunk_count": 282,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 35,
+      "truncated_tail": 9,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 8,
+      "preamble_mislabeled_as_section": 0
+    },
+    "जग्गा प्राप्ति ऐन, २०३४": {
+      "chunk_count": 90,
+      "mean_dev_ratio": 0.817,
+      "short_stubs_lt100": 7,
+      "truncated_tail": 0,
+      "mojibake_chunks": 33,
+      "missing_chapter_meta": 90,
+      "preamble_mislabeled_as_section": 0
+    },
+    "मालपोत ऐन, २०३४": {
+      "chunk_count": 119,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 11,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 7,
+      "preamble_mislabeled_as_section": 0
+    },
+    "मुलुकी देवानी संहिता ऐन, २०७४": {
+      "chunk_count": 45,
+      "mean_dev_ratio": 1.0,
+      "short_stubs_lt100": 0,
+      "truncated_tail": 0,
+      "mojibake_chunks": 0,
+      "missing_chapter_meta": 0,
+      "preamble_mislabeled_as_section": 0
+    }
+  }
+}

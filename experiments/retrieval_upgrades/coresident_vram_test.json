@@ -1,0 +1,44 @@
+{
+  "idle_before": {
+    "total_mib": 6141,
+    "used_mib": 0,
+    "free_mib": 5921
+  },
+  "tests": [
+    {
+      "num_ctx": 4096,
+      "ok": true,
+      "wall_ms": 11037.5,
+      "ollama_size_gib": 2.92,
+      "ollama_vram_gib": 2.92,
+      "ollama_cpu_gib": 0.0,
+      "ollama_vram_pct": 100.0,
+      "nvidia_smi": {
+        "total_mib": 6141,
+        "used_mib": 5848,
+        "free_mib": 74
+      },
+      "answer_preview": "म एक ठूलो भाषा मोडेल हुँ र म कानूनी सल्लाह दिन सक्दिन। नेपालको कानुन जटिल छ र चोरीको सजाय विभिन्न कारकहरूमा निर्भर गर्दछ"
+    },
+    {
+      "num_ctx": 6144,
+      "ok": true,
+      "wall_ms": 10282.3,
+      "ollama_size_gib": 2.92,
+      "ollama_vram_gib": 2.92,
+      "ollama_cpu_gib": 0.0,
+      "ollama_vram_pct": 100.0,
+      "nvidia_smi": {
+        "total_mib": 6141,
+        "used_mib": 5862,
+        "free_mib": 60
+      },
+      "answer_preview": "म एउटा ठूलो भाषा मोडेल हुँ र म कानूनी सल्लाह दिन सक्दिन। नेपालको कानुन जटिल छ र चोरीको सजाय विभिन्न कारकहरूमा निर्भर गर्"
+    }
+  ],
+  "after_e5_loaded": {
+    "total_mib": 6141,
+    "used_mib": 2271,
+    "free_mib": 3651
+  }
+}

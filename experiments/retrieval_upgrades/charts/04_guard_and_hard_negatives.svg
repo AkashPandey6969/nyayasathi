@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="430" fill="#FFFFFF" rx="8"/>
+  <rect x="0.5" y="0.5" width="919" height="429" fill="none" stroke="#E2E8F0" rx="8"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0F172A">In-Domain vs. Hard-Negative Separation (eval_set_180 + hard_negatives_24)</text>
+  <text x="28" y="54" font-size="12" fill="#64748B">E5 Guard① = 0.60 pass/specificity vs. ROC-AUC (reranker AUC shown where enabled)</text>
+  <rect x="68" y="64" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="85" y="74" font-size="11.5" fill="#334155">Guard① Pass (ID)</text>
+  <rect x="263" y="64" width="12" height="12" fill="#DC2626" rx="2"/>
+  <text x="280" y="74" font-size="11.5" fill="#334155">HN Spec @0.60 (E5)</text>
+  <rect x="458" y="64" width="12" height="12" fill="#64748B" rx="2"/>
+  <text x="475" y="74" font-size="11.5" fill="#334155">ROC-AUC (E5)</text>
+  <rect x="653" y="64" width="12" height="12" fill="#2563EB" rx="2"/>
+  <text x="670" y="74" font-size="11.5" fill="#334155">ROC-AUC (Reranker)</text>
+  <line x1="68" y1="364.0" x2="892" y2="364.0" stroke="#E2E8F0"/>
+  <text x="60" y="368.0" text-anchor="end" font-size="11" fill="#64748B">0%</text>
+  <line x1="68" y1="310.4" x2="892" y2="310.4" stroke="#E2E8F0"/>
+  <text x="60" y="314.4" text-anchor="end" font-size="11" fill="#64748B">20%</text>
+  <line x1="68" y1="256.8" x2="892" y2="256.8" stroke="#E2E8F0"/>
+  <text x="60" y="260.8" text-anchor="end" font-size="11" fill="#64748B">40%</text>
+  <line x1="68" y1="203.2" x2="892" y2="203.2" stroke="#E2E8F0"/>
+  <text x="60" y="207.2" text-anchor="end" font-size="11" fill="#64748B">60%</text>
+  <line x1="68" y1="149.6" x2="892" y2="149.6" stroke="#E2E8F0"/>
+  <text x="60" y="153.6" text-anchor="end" font-size="11" fill="#64748B">80%</text>
+  <line x1="68" y1="96.0" x2="892" y2="96.0" stroke="#E2E8F0"/>
+  <text x="60" y="100.0" text-anchor="end" font-size="11" fill="#64748B">100%</text>
+  <line x1="68" y1="364" x2="892" y2="364" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="81.9" y="119.8" width="21.0" height="244.2" fill="#059669" rx="2"/>
+  <text x="92.4" y="115.8" text-anchor="middle" font-size="9" fill="#334155">91%</text>
+  <rect x="104.9" y="297.0" width="21.0" height="67.0" fill="#DC2626" rx="2"/>
+  <text x="115.4" y="293.0" text-anchor="middle" font-size="9" fill="#334155">25%</text>
+  <rect x="127.9" y="164.7" width="21.0" height="199.3" fill="#64748B" rx="2"/>
+  <text x="138.3" y="160.7" text-anchor="middle" font-size="9" fill="#334155">74%</text>
+  <rect x="150.8" y="364.0" width="21.0" height="0.0" fill="#2563EB" rx="2"/>
+  <text x="161.3" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <text x="126.9" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">A: Baseline</text>
+  <rect x="199.7" y="97.5" width="21.0" height="266.5" fill="#059669" rx="2"/>
+  <text x="210.1" y="93.5" text-anchor="middle" font-size="9" fill="#334155">99%</text>
+  <rect x="222.6" y="352.8" width="21.0" height="11.2" fill="#DC2626" rx="2"/>
+  <text x="233.1" y="348.8" text-anchor="middle" font-size="9" fill="#334155">4%</text>
+  <rect x="245.6" y="161.9" width="21.0" height="202.1" fill="#64748B" rx="2"/>
+  <text x="256.0" y="157.9" text-anchor="middle" font-size="9" fill="#334155">75%</text>
+  <rect x="268.5" y="364.0" width="21.0" height="0.0" fill="#2563EB" rx="2"/>
+  <text x="279.0" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <text x="244.6" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">B: EN→NE</text>
+  <rect x="317.4" y="97.5" width="21.0" height="266.5" fill="#059669" rx="2"/>
+  <text x="327.9" y="93.5" text-anchor="middle" font-size="9" fill="#334155">99%</text>
+  <rect x="340.3" y="352.8" width="21.0" height="11.2" fill="#DC2626" rx="2"/>
+  <text x="350.8" y="348.8" text-anchor="middle" font-size="9" fill="#334155">4%</text>
+  <rect x="363.3" y="157.3" width="21.0" height="206.7" fill="#64748B" rx="2"/>
+  <text x="373.8" y="153.3" text-anchor="middle" font-size="9" fill="#334155">77%</text>
+  <rect x="386.2" y="364.0" width="21.0" height="0.0" fill="#2563EB" rx="2"/>
+  <text x="396.7" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <text x="362.3" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">C: Dual RRF</text>
+  <rect x="435.1" y="119.8" width="21.0" height="244.2" fill="#059669" rx="2"/>
+  <text x="445.6" y="115.8" text-anchor="middle" font-size="9" fill="#334155">91%</text>
+  <rect x="458.0" y="297.0" width="21.0" height="67.0" fill="#DC2626" rx="2"/>
+  <text x="468.5" y="293.0" text-anchor="middle" font-size="9" fill="#334155">25%</text>
+  <rect x="481.0" y="164.7" width="21.0" height="199.3" fill="#64748B" rx="2"/>
+  <text x="491.5" y="160.7" text-anchor="middle" font-size="9" fill="#334155">74%</text>
+  <rect x="504.0" y="121.6" width="21.0" height="242.4" fill="#2563EB" rx="2"/>
+  <text x="514.4" y="117.6" text-anchor="middle" font-size="9" fill="#334155">90%</text>
+  <text x="480.0" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">D: +Rerank</text>
+  <rect x="552.8" y="97.5" width="21.0" height="266.5" fill="#059669" rx="2"/>
+  <text x="563.3" y="93.5" text-anchor="middle" font-size="9" fill="#334155">99%</text>
+  <rect x="575.8" y="352.8" width="21.0" height="11.2" fill="#DC2626" rx="2"/>
+  <text x="586.2" y="348.8" text-anchor="middle" font-size="9" fill="#334155">4%</text>
+  <rect x="598.7" y="161.9" width="21.0" height="202.1" fill="#64748B" rx="2"/>
+  <text x="609.2" y="157.9" text-anchor="middle" font-size="9" fill="#334155">75%</text>
+  <rect x="621.7" y="111.8" width="21.0" height="252.2" fill="#2563EB" rx="2"/>
+  <text x="632.1" y="107.8" text-anchor="middle" font-size="9" fill="#334155">94%</text>
+  <text x="597.7" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">E: EN→NE+RR</text>
+  <rect x="670.5" y="97.5" width="21.0" height="266.5" fill="#059669" rx="2"/>
+  <text x="681.0" y="93.5" text-anchor="middle" font-size="9" fill="#334155">99%</text>
+  <rect x="693.5" y="352.8" width="21.0" height="11.2" fill="#DC2626" rx="2"/>
+  <text x="704.0" y="348.8" text-anchor="middle" font-size="9" fill="#334155">4%</text>
+  <rect x="716.4" y="157.3" width="21.0" height="206.7" fill="#64748B" rx="2"/>
+  <text x="726.9" y="153.3" text-anchor="middle" font-size="9" fill="#334155">77%</text>
+  <rect x="739.4" y="110.9" width="21.0" height="253.1" fill="#2563EB" rx="2"/>
+  <text x="749.9" y="106.9" text-anchor="middle" font-size="9" fill="#334155">94%</text>
+  <text x="715.4" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">F: Dual+RR</text>
+  <rect x="788.2" y="97.5" width="21.0" height="266.5" fill="#059669" rx="2"/>
+  <text x="798.7" y="93.5" text-anchor="middle" font-size="9" fill="#334155">99%</text>
+  <rect x="811.2" y="352.8" width="21.0" height="11.2" fill="#DC2626" rx="2"/>
+  <text x="821.7" y="348.8" text-anchor="middle" font-size="9" fill="#334155">4%</text>
+  <rect x="834.1" y="157.3" width="21.0" height="206.7" fill="#64748B" rx="2"/>
+  <text x="844.6" y="153.3" text-anchor="middle" font-size="9" fill="#334155">77%</text>
+  <rect x="857.1" y="110.9" width="21.0" height="253.1" fill="#2563EB" rx="2"/>
+  <text x="867.6" y="106.9" text-anchor="middle" font-size="9" fill="#334155">94%</text>
+  <text x="833.1" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">G: Best-Clean</text>
+</svg>

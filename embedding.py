@@ -1,3 +1,4 @@
+import os
 from langchain_huggingface import HuggingFaceEmbeddings
 import torch
 
@@ -18,7 +19,8 @@ def get_embedding_model():
     Initializes and returns the multilingual-e5-large embedding model.
     """
     model_name = "intfloat/multilingual-e5-large"
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    env_device = os.getenv("EMBEDDING_DEVICE", "").strip().lower()
+    device = env_device if env_device in ("cpu", "cuda") else ("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Loading embedding model: {model_name} on {device.upper()}...")
     
     model_kwargs = {'device': device, 'local_files_only': True}

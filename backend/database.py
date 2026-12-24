@@ -52,6 +52,22 @@ def init_db():
         FOREIGN KEY (query_id) REFERENCES query_logs (id)
     )
     """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS domain_override_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        query_id INTEGER,
+        session_id TEXT NOT NULL,
+        query TEXT NOT NULL,
+        manual_domain TEXT NOT NULL,
+        router_predicted_domain TEXT,
+        router_confidence REAL,
+        router_method TEXT,
+        disagreed INTEGER NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (query_id) REFERENCES query_logs (id)
+    )
+    """)
     
     conn.commit()
     conn.close()
@@ -135,6 +151,43 @@ def get_session_history(session_id: str) -> List[Dict[str, Any]]:
     conn.close()
     return history
 
+def log_domain_override(
+    query_id: Optional[int],
+    session_id: str,
+    query: str,
+    manual_domain: str,
+    router_predicted_domain: Optional[str],
+    router_confidence: Optional[float],
+    router_method: Optional[str],
+    disagreed: bool,
+) -> int:
+    """Logs every manual domain selection alongside the router's prediction."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("INSERT OR IGNORE INTO sessions (session_id) VALUES (?)", (session_id,))
+    cursor.execute(
+        """
+        INSERT INTO domain_override_logs (
+            query_id, session_id, query, manual_domain,
+            router_predicted_domain, router_confidence, router_method, disagreed
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            query_id,
+            session_id,
+            query,
+            manual_domain,
+            router_predicted_domain,
+            router_confidence,
+            router_method,
+            1 if disagreed else 0,
+        ),
+    )
+    row_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return row_id
+
 def get_stats() -> Dict[str, Any]:
     """Returns database summary statistics for admin/health checks."""
     conn = get_connection()
@@ -147,12 +200,21 @@ def get_stats() -> Dict[str, Any]:
     
     cursor.execute("SELECT COUNT(*) FROM feedback WHERE rating = -1")
     negative_feedback = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM domain_override_logs")
+    manual_overrides = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM domain_override_logs WHERE disagreed = 1")
+    manual_disagreements = cursor.fetchone()[0]
     
     conn.close()
     return {
         "total_queries": total_queries,
         "positive_feedback": positive_feedback,
-        "negative_feedback": negative_feedback
+        "negative_feedback": negative_feedback,
+        "manual_overrides": manual_overrides,
+        "manual_disagreements": manual_disagreements,
+        "manual_disagreement_rate": round(manual_disagreements / manual_overrides, 4) if manual_overrides else 0.0,
     }
 
 # Initialize on import

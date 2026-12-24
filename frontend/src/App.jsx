@@ -25,7 +25,9 @@ import {
   Clock,
   Compass,
   Printer,
-  X
+  X,
+  Volume2,
+  Square
 } from 'lucide-react';
 
 const TRANSLATIONS = {
@@ -77,6 +79,10 @@ const TRANSLATIONS = {
     copyDraft: "ढाँचा कपी गर्नुहोस्",
     printDraft: "प्रिन्ट / डाउनलोड",
     closeModal: "बन्द गर्नुहोस्",
+    domainMismatchTitle: "तपाईँले अर्को क्षेत्र छान्नुभएको छ:",
+    domainMismatchBody: "यो प्रश्न सम्भवतः फरक कानुनी क्षेत्रसँग सम्बन्धित देखिन्छ।",
+    switchToDomain: "क्षेत्रमा सरेर पुनः सोध्नुहोस्",
+    tryAutoRetry: "स्वतः पहिचान (Auto) बाट पुनः प्रयास गर्नुहोस्",
     disclaimer: "न्यायसाथी नेपालको आधिकारिक ऐन र दफामा आधारित छ। यो कानुन व्यवसायीको औपचारिक सल्लाहको विकल्प होइन।",
     errorConnecting: "ब्याकइन्ड सर्भरसँग सम्पर्क हुन सकेन। कृपया 'python -m uvicorn backend.app:app' चालु रहेको सुनिश्चित गर्नुहोस्।"
   },
@@ -128,6 +134,10 @@ const TRANSLATIONS = {
     copyDraft: "Copy Draft",
     printDraft: "Print / Save PDF",
     closeModal: "Close",
+    domainMismatchTitle: "Suggested domain:",
+    domainMismatchBody: "This question appears to belong to a different legal domain than the one you selected.",
+    switchToDomain: "Switch & Re-ask",
+    tryAutoRetry: "Retry with Auto Detect",
     disclaimer: "NyayaSathi is grounded in official Nepalese statutes. Not a substitute for formal advice from an advocate.",
     errorConnecting: "Could not connect to backend server. Make sure FastAPI is running on port 8000."
   }
@@ -145,6 +155,8 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [copiedId, setCopiedId] = useState(null);
+  const [translatingIds, setTranslatingIds] = useState({});
+  const [speakingId, setSpeakingId] = useState(null);
   
   // Phase 8: Voice Input state
   const [isListening, setIsListening] = useState(false);
@@ -429,8 +441,102 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const handleSend = async (queryOverride) => {
+  const detectTextLang = (text) => {
+    const s = text || '';
+    const hasDev = /[\u0900-\u097F]/.test(s);
+    const hasLat = /[a-zA-Z]/.test(s);
+    return hasLat && !hasDev ? 'en' : 'ne';
+  };
+
+  const detectTranslateFollowup = (rawText) => {
+    const q = (rawText || '').trim().toLowerCase();
+    if (!q || q.length > 90) return null;
+    const toNe = [
+      /\b(?:translate|convert|say|explain|rewrite|put|write|give)\b.*\b(?:nepali|nepal|devanagari)\b/,
+      /^(?:in\s+)?nepali(?:\s+please|\s+ma|\s+language)?[.?!]*$/,
+      /\bnepali\s*ma\b/,
+      /नेपाली(?:मा)?\s*(?:अनुवाद|भन|भन्नुहोस्|लेख|दिनुहोस्|उल्था)/,
+      /^नेपालीमा[.?!।]*$/,
+    ];
+    if (toNe.some((re) => re.test(q))) return 'ne';
+    const toEn = [
+      /\b(?:translate|convert|say|explain|rewrite|put|write|give)\b.*\benglish\b/,
+      /^(?:in\s+)?english(?:\s+please|\s+ma|\s+language)?[.?!]*$/,
+      /\benglish\s*ma\b/,
+      /अंग्रेजी(?:मा)?\s*(?:अनुवाद|भन|भन्नुहोस्|लेख|दिनुहोस्|उल्था)/,
+      /अङ्ग्रेजी(?:मा)?\s*(?:अनुवाद|भन|भन्नुहोस्|लेख|दिनुहोस्|उल्था)/,
+      /^(?:अंग्रेजी|अङ्ग्रेजी)मा[.?!।]*$/,
+    ];
+    if (toEn.some((re) => re.test(q))) return 'en';
+    return null;
+  };
+
+  const handleSpeakMessage = (msg) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const textToSpeak = msg.showingTranslated && msg.translatedContent ? msg.translatedContent : msg.content;
+    if (!textToSpeak) return;
+
+    if (speakingId === msg.id) {
+      window.speechSynthesis.cancel();
+      setSpeakingId(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    const textLang = detectTextLang(textToSpeak);
+    utterance.lang = textLang === 'ne' ? 'ne-NP' : 'en-US';
+    utterance.rate = 0.95;
+    utterance.onend = () => setSpeakingId(null);
+    utterance.onerror = () => setSpeakingId(null);
+    setSpeakingId(msg.id);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleTranslateMessage = async (msg) => {
+    if (!msg || !msg.content || translatingIds[msg.id]) return;
+    // Instant toggle if already translated
+    if (msg.translatedContent) {
+      setMessages(prev => prev.map(m =>
+        m.id === msg.id ? { ...m, showingTranslated: !m.showingTranslated } : m
+      ));
+      return;
+    }
+    const srcLang = detectTextLang(msg.content);
+    const targetLang = srcLang === 'en' ? 'ne' : 'en';
+    setTranslatingIds(prev => ({ ...prev, [msg.id]: true }));
+    try {
+      const res = await fetch(`${API_BASE}/api/translate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: msg.content, target_lang: targetLang })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      setMessages(prev => prev.map(m =>
+        m.id === msg.id
+          ? {
+              ...m,
+              translatedContent: data.translated_text,
+              translatedLang: data.target_lang,
+              showingTranslated: true
+            }
+          : m
+      ));
+    } catch (err) {
+      console.error('Translation error:', err);
+    } finally {
+      setTranslatingIds(prev => {
+        const next = { ...prev };
+        delete next[msg.id];
+        return next;
+      });
+    }
+  };
+
+  const handleSend = async (queryOverride, domainOverride) => {
     const queryToSend = queryOverride || inputQuery;
+    const domainToSend = domainOverride || selectedDomain;
     if (!queryToSend.trim() || isLoading) return;
 
     const userMessage = {
@@ -439,9 +545,60 @@ export default function App() {
       content: queryToSend.trim()
     };
 
+    // Detect follow-up translation request targeting the previous non-abstention assistant answer
+    const targetTranslateLang = !queryOverride ? detectTranslateFollowup(queryToSend) : null;
+    const prevBotMsg = targetTranslateLang
+      ? [...messages].reverse().find(m => m.role === 'assistant' && !m.isError && !m.isAbstention && !m.degenerationFlagged && m.content)
+      : null;
+
     setMessages(prev => [...prev, userMessage]);
     setInputQuery('');
     setIsLoading(true);
+
+    if (targetTranslateLang && prevBotMsg) {
+      try {
+        const res = await fetch(`${API_BASE}/api/translate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: prevBotMsg.content, target_lang: targetTranslateLang })
+        });
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+        const data = await res.json();
+        setMessages(prev => [
+          ...prev,
+          {
+            id: Date.now() + 1,
+            role: 'assistant',
+            content: data.translated_text,
+            citations: prevBotMsg.citations || [],
+            proceduralGuide: prevBotMsg.proceduralGuide,
+            domain: prevBotMsg.domain,
+            relevanceScore: prevBotMsg.relevanceScore,
+            isAbstention: false,
+            degenerationFlagged: false,
+            allowDraft: prevBotMsg.allowDraft,
+            userQuery: prevBotMsg.userQuery,
+            translatedFromId: prevBotMsg.id
+          }
+        ]);
+      } catch (err) {
+        console.error('Follow-up translation error:', err);
+        setMessages(prev => [
+          ...prev,
+          {
+            id: Date.now() + 1,
+            role: 'assistant',
+            content: targetTranslateLang === 'ne'
+              ? 'अनुवाद गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।'
+              : 'Could not translate the previous answer. Please try again.',
+            isError: true
+          }
+        ]);
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
 
     // Save session in sidebar
     setSessions(prev => {
@@ -458,7 +615,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: queryToSend.trim(),
-          domain: selectedDomain,
+          domain: domainToSend,
           session_id: currentSessionId,
           provider: 'auto'
         })
@@ -478,6 +635,13 @@ export default function App() {
         warningStatus: data.warning_status,
         warningMessage: data.warning_message,
         relevanceScore: data.relevance_score,
+        isAbstention: Boolean(data.is_abstention),
+        degenerationFlagged: Boolean(data.degeneration_flagged),
+        allowDraft: data.allow_draft !== false && !data.is_abstention && !data.degeneration_flagged,
+        requestedDomain: data.requested_domain || domainToSend,
+        routerPredictedDomain: data.router_predicted_domain,
+        domainMismatch: Boolean(data.domain_mismatch),
+        suggestedDomain: data.suggested_domain,
         queryId: data.query_id,
         userQuery: queryToSend.trim()
       };
@@ -665,19 +829,60 @@ export default function App() {
                     {msg.role === 'user' ? (
                       <div className="user-bubble">{msg.content}</div>
                     ) : (
-                      <div className="assistant-card">
-                        <div className="answer-body">{msg.content}</div>
+                      <div className={`assistant-card ${msg.isAbstention || msg.degenerationFlagged ? 'refusal-card' : ''}`}>
+                        <div className="answer-body">
+                          {msg.showingTranslated && msg.translatedContent ? msg.translatedContent : msg.content}
+                        </div>
 
-                        {/* Guard Warning Banner */}
-                        {msg.warningStatus && msg.warningMessage && (
+                        {/* Domain mismatch suggestion banner (never silently overrides user selection) */}
+                        {msg.domainMismatch && msg.suggestedDomain && (
+                          <div className="domain-switch-banner">
+                            <div className="domain-switch-text">
+                              <AlertTriangle size={15} style={{ flexShrink: 0 }} />
+                              <span>
+                                {t.domainMismatchBody}{' '}
+                                <strong>{t.domainMismatchTitle} {t.domains[msg.suggestedDomain] || msg.suggestedDomain}</strong>
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              className="domain-switch-btn"
+                              onClick={() => {
+                                setSelectedDomain(msg.suggestedDomain);
+                                handleSend(msg.userQuery, msg.suggestedDomain);
+                              }}
+                            >
+                              {t.switchToDomain} ({t.domains[msg.suggestedDomain] || msg.suggestedDomain})
+                            </button>
+                          </div>
+                        )}
+
+                        {/* Guard Warning Banner (only non-abstention warnings) */}
+                        {msg.warningStatus && msg.warningMessage && !msg.isAbstention && !msg.degenerationFlagged && (
                           <div className="guard-banner warning">
                             <AlertTriangle size={15} />
                             <span>{msg.warningMessage}</span>
                           </div>
                         )}
 
-                        {/* Strict Grounded Citations Panel */}
-                        {msg.citations && msg.citations.length > 0 && (
+                        {/* Abstention quick Auto-retry action */}
+                        {(msg.isAbstention || msg.degenerationFlagged) && msg.requestedDomain && msg.requestedDomain !== 'auto' && !msg.domainMismatch && (
+                          <div style={{ marginTop: 10 }}>
+                            <button
+                              type="button"
+                              className="domain-switch-btn"
+                              onClick={() => {
+                                setSelectedDomain('auto');
+                                handleSend(msg.userQuery, 'auto');
+                              }}
+                            >
+                              {t.tryAutoRetry}
+                            </button>
+                          </div>
+                        )}
+
+                        {/* Strict Grounded Citations Panel (HIDDEN on abstention / degeneration) */}
+                        {!msg.isAbstention && !msg.degenerationFlagged && msg.citations && msg.citations.length > 0 && (
                           <div className="citations-panel">
                             <div className="citations-label">
                               <div className="citations-label-title">
@@ -705,8 +910,8 @@ export default function App() {
                           </div>
                         )}
 
-                        {/* Phase 8: Actionable Procedural Guidance & Limitation Card */}
-                        {msg.proceduralGuide && (
+                        {/* Phase 8: Actionable Procedural Guidance & Limitation Card (HIDDEN on abstention / degeneration) */}
+                        {!msg.isAbstention && !msg.degenerationFlagged && msg.proceduralGuide && (
                           <div className="procedural-card">
                             <div className="procedural-header">
                               <div className="procedural-header-title">
@@ -752,25 +957,80 @@ export default function App() {
                           </div>
                         )}
 
+                        {/* Official Nepal Emergency Helplines Strip (visible on all replies including refusals) */}
+                        <div className="emergency-helpline-strip" role="note" aria-label="Emergency Helplines">
+                          <span className="helpline-label">
+                            {lang === 'ne' ? 'आपतकालीन नम्बर:' : 'Emergency Helplines:'}
+                          </span>
+                          <a href="tel:100" className="helpline-link">
+                            {lang === 'ne' ? 'प्रहरी: 100' : 'Police: 100'}
+                          </a>
+                          <span className="helpline-dot">•</span>
+                          <a href="tel:1145" className="helpline-link">
+                            {lang === 'ne' ? 'महिला हेल्पलाइन: 1145' : 'Women Helpline: 1145'}
+                          </a>
+                          <span className="helpline-dot">•</span>
+                          <a href="tel:1098" className="helpline-link">
+                            {lang === 'ne' ? 'बाल हेल्पलाइन: 1098' : 'Child Helpline: 1098'}
+                          </a>
+                        </div>
+
                         {/* Response Action Toolbar */}
                         <div className="response-toolbar">
                           <span style={{ fontSize: '0.72rem' }}>
                             Domain: <strong>{msg.domain || 'General'}</strong>
                           </span>
                           <div className="toolbar-actions">
-                            {/* Phase 8: Petition Draft Button */}
-                            <button 
-                              className="tool-btn draft-trigger-btn"
-                              onClick={() => handleOpenDraftModal(msg)}
-                              title="Generate standard legal petition or FIR draft"
-                            >
-                              <FileText size={13} />
-                              <span>{t.generateDraft}</span>
-                            </button>
+                            {/* Browser-Native Listen / Read Aloud Button */}
+                            {!msg.isAbstention && !msg.degenerationFlagged && msg.content && (
+                              <button
+                                className={`tool-btn ${speakingId === msg.id ? 'active-speaking' : ''}`}
+                                onClick={() => handleSpeakMessage(msg)}
+                                title={speakingId === msg.id ? 'Stop reading' : 'Read answer aloud'}
+                              >
+                                {speakingId === msg.id ? <Square size={12} /> : <Volume2 size={13} />}
+                                <span>
+                                  {speakingId === msg.id
+                                    ? (lang === 'ne' ? 'रोक्नुहोस्' : 'Stop')
+                                    : (lang === 'ne' ? 'सुन्नुहोस्' : 'Listen')}
+                                </span>
+                              </button>
+                            )}
+
+                            {/* Phase 8: Petition Draft Button (HIDDEN on abstention / degeneration) */}
+                            {!msg.isAbstention && !msg.degenerationFlagged && msg.allowDraft !== false && (
+                              <button 
+                                className="tool-btn draft-trigger-btn"
+                                onClick={() => handleOpenDraftModal(msg)}
+                                title="Generate standard legal petition or FIR draft"
+                              >
+                                <FileText size={13} />
+                                <span>{t.generateDraft}</span>
+                              </button>
+                            )}
+
+                            {/* 1-Click EN <-> NE Translation Toggle (HIDDEN on abstention / degeneration) */}
+                            {!msg.isAbstention && !msg.degenerationFlagged && msg.content && (
+                              <button
+                                className="tool-btn"
+                                onClick={() => handleTranslateMessage(msg)}
+                                disabled={Boolean(translatingIds[msg.id])}
+                                title="Translate this exact answer between English and Nepali"
+                              >
+                                <Globe size={13} />
+                                <span>
+                                  {translatingIds[msg.id]
+                                    ? (detectTextLang(msg.content) === 'en' ? 'अनुवाद हुँदै...' : 'Translating...')
+                                    : msg.showingTranslated
+                                      ? (detectTextLang(msg.content) === 'en' ? 'Show English' : 'नेपाली हेर्नुहोस्')
+                                      : (detectTextLang(msg.content) === 'en' ? 'नेपालीमा अनुवाद' : 'Translate to English')}
+                                </span>
+                              </button>
+                            )}
 
                             <button 
                               className="tool-btn"
-                              onClick={() => handleCopy(msg.content, msg.id)}
+                              onClick={() => handleCopy(msg.showingTranslated && msg.translatedContent ? msg.translatedContent : msg.content, msg.id)}
                             >
                               {copiedId === msg.id ? (
                                 <>

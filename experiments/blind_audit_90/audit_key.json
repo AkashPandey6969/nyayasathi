@@ -1,0 +1,867 @@
+{
+  "seed": 20261222,
+  "models": [
+    "gemma4:e4b-it-qat",
+    "qwen3.5:4b",
+    "qwen3.5:9b"
+  ],
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "strata_counts": {
+    "total": 30,
+    "by_domain": {
+      "criminal": 10,
+      "family": 10,
+      "land": 10
+    },
+    "by_language": {
+      "nepali": 15,
+      "english": 15
+    },
+    "by_query_style": {
+      "standard": 15,
+      "plain_language": 15
+    },
+    "by_retrieval_hit_raw": {
+      "hit": 20,
+      "miss": 10
+    },
+    "num_or_negation_count": 28,
+    "by_domain_hit_lang": {
+      "criminal|miss|english": 2,
+      "criminal|miss|nepali": 1,
+      "criminal|hit|english": 3,
+      "criminal|hit|nepali": 4,
+      "family|miss|english": 3,
+      "family|miss|nepali": 1,
+      "family|hit|english": 2,
+      "family|hit|nepali": 4,
+      "land|miss|english": 2,
+      "land|miss|nepali": 1,
+      "land|hit|english": 3,
+      "land|hit|nepali": 4
+    },
+    "seed": 20261222
+  },
+  "selected_query_ids": [
+    "CRIM_180_03",
+    "CRIM_180_04",
+    "CRIM_180_05",
+    "CRIM_180_06",
+    "CRIM_180_40",
+    "CRIM_180_49",
+    "CRIM_180_51",
+    "CRIM_180_53",
+    "CRIM_180_54",
+    "CRIM_180_59",
+    "FAM_180_02",
+    "FAM_180_05",
+    "FAM_180_10",
+    "FAM_180_47",
+    "FAM_180_48",
+    "FAM_180_50",
+    "FAM_180_53",
+    "FAM_180_55",
+    "FAM_180_56",
+    "FAM_180_59",
+    "LAND_180_04",
+    "LAND_180_05",
+    "LAND_180_07",
+    "LAND_180_08",
+    "LAND_180_12",
+    "LAND_180_14",
+    "LAND_180_16",
+    "LAND_180_25",
+    "LAND_180_49",
+    "LAND_180_50"
+  ],
+  "reviewer_A_question_order": [
+    "Q19",
+    "Q28",
+    "Q02",
+    "Q07",
+    "Q11",
+    "Q25",
+    "Q21",
+    "Q16",
+    "Q22",
+    "Q15",
+    "Q23",
+    "Q04",
+    "Q30",
+    "Q29",
+    "Q24",
+    "Q09",
+    "Q18",
+    "Q05",
+    "Q08",
+    "Q10",
+    "Q27",
+    "Q12",
+    "Q03",
+    "Q20",
+    "Q13",
+    "Q26",
+    "Q17",
+    "Q01",
+    "Q14",
+    "Q06"
+  ],
+  "reviewer_B_question_order": [
+    "Q27",
+    "Q04",
+    "Q17",
+    "Q24",
+    "Q23",
+    "Q21",
+    "Q15",
+    "Q30",
+    "Q12",
+    "Q13",
+    "Q08",
+    "Q07",
+    "Q14",
+    "Q05",
+    "Q11",
+    "Q22",
+    "Q01",
+    "Q16",
+    "Q02",
+    "Q28",
+    "Q09",
+    "Q26",
+    "Q25",
+    "Q06",
+    "Q19",
+    "Q29",
+    "Q20",
+    "Q03",
+    "Q18",
+    "Q10"
+  ],
+  "items": {
+    "Q19-A": {
+      "item_id": "Q19-A",
+      "q_code": "Q19",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_56",
+      "answer_sha256": "0eab3d16d1a7de567c34631b5f769bb941b7abae189d58794354d2562ec1147e"
+    },
+    "Q19-B": {
+      "item_id": "Q19-B",
+      "q_code": "Q19",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_56",
+      "answer_sha256": "ba861aa998b22d1741aa7f4c35b4d969e58d2b64f2babe61aae04591ffe2d120"
+    },
+    "Q19-C": {
+      "item_id": "Q19-C",
+      "q_code": "Q19",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_56",
+      "answer_sha256": "4bc218d79854c570dab1990b6628b184dffd5608466510d30cdfc97953f9de4d"
+    },
+    "Q28-A": {
+      "item_id": "Q28-A",
+      "q_code": "Q28",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_25",
+      "answer_sha256": "ac44aab6bcfb46397a838e54d937c1a607ea0babe3bb6cb1707bd3590df23643"
+    },
+    "Q28-B": {
+      "item_id": "Q28-B",
+      "q_code": "Q28",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_25",
+      "answer_sha256": "837cbfc967382cd2742c8c22730b0e3dc1c30839417bdabdc8cf2030ec36f73a"
+    },
+    "Q28-C": {
+      "item_id": "Q28-C",
+      "q_code": "Q28",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_25",
+      "answer_sha256": "1672eb2f067c22193adc7b08adf5dd631cdee54b886dd1f9dcbc17d947050955"
+    },
+    "Q02-A": {
+      "item_id": "Q02-A",
+      "q_code": "Q02",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_04",
+      "answer_sha256": "27c8a526d9c9eb6cb653599693e4c4e8adbb414acefd2a20d619473e1e91cc7b"
+    },
+    "Q02-B": {
+      "item_id": "Q02-B",
+      "q_code": "Q02",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_04",
+      "answer_sha256": "90cadb7290b52eb86fecc8b5b0f3713f14408d15fb10239257b92b59988181e2"
+    },
+    "Q02-C": {
+      "item_id": "Q02-C",
+      "q_code": "Q02",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_04",
+      "answer_sha256": "7c6ecc0d62c978953255bd3cc3f25a29c259b784a8f478a11c05050728a1c383"
+    },
+    "Q07-A": {
+      "item_id": "Q07-A",
+      "q_code": "Q07",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_51",
+      "answer_sha256": "4020cc98f76fd93b50161a1d1db358c79e200a37eef8387323896ceb05b112a4"
+    },
+    "Q07-B": {
+      "item_id": "Q07-B",
+      "q_code": "Q07",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_51",
+      "answer_sha256": "491eb851b76414b41d53939a78d47bd41b305995cac000e266c5dce7d9d596a8"
+    },
+    "Q07-C": {
+      "item_id": "Q07-C",
+      "q_code": "Q07",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_51",
+      "answer_sha256": "fda476749e13b1c59e34fbd08b3235be4790e2074f5218bae99988a9bbf49efd"
+    },
+    "Q11-A": {
+      "item_id": "Q11-A",
+      "q_code": "Q11",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_02",
+      "answer_sha256": "4894355414106dfee4c5f89ebeb1a86e914833880ba3575530c1bd282fac641c"
+    },
+    "Q11-B": {
+      "item_id": "Q11-B",
+      "q_code": "Q11",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_02",
+      "answer_sha256": "59d4bc563586a6778378db605540e4961f964c1927467189fe6c2e99f5170a02"
+    },
+    "Q11-C": {
+      "item_id": "Q11-C",
+      "q_code": "Q11",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_02",
+      "answer_sha256": "6e504bd1b38492bc061f097418c3ea1a251f933a9b08f833bf9f1280455c97a6"
+    },
+    "Q25-A": {
+      "item_id": "Q25-A",
+      "q_code": "Q25",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_12",
+      "answer_sha256": "ce38f0b472851803172d6107462b6250c47b8a394f7bad3d9db63dc0a528094d"
+    },
+    "Q25-B": {
+      "item_id": "Q25-B",
+      "q_code": "Q25",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_12",
+      "answer_sha256": "99178e6ac1da2b66568bf16be52e4c60b93e0c1f7553a2fdaab8b1a8360def99"
+    },
+    "Q25-C": {
+      "item_id": "Q25-C",
+      "q_code": "Q25",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_12",
+      "answer_sha256": "77eb0f4ce97d704a999d423249417cb5045cc44c069077668a170776415cbacf"
+    },
+    "Q21-A": {
+      "item_id": "Q21-A",
+      "q_code": "Q21",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_04",
+      "answer_sha256": "fe27aaf9e902779e80161e126b43d69ccea28feba2915636c2e293e113b140f0"
+    },
+    "Q21-B": {
+      "item_id": "Q21-B",
+      "q_code": "Q21",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_04",
+      "answer_sha256": "52ea313dc77b2261959c8087f24f5ff6a629b1a3442793ac4845c5518853eea7"
+    },
+    "Q21-C": {
+      "item_id": "Q21-C",
+      "q_code": "Q21",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_04",
+      "answer_sha256": "a70f0caf846cc5057a1da0724b77a3b2a05d07183cff7e238f3cea74a62d413a"
+    },
+    "Q16-A": {
+      "item_id": "Q16-A",
+      "q_code": "Q16",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_50",
+      "answer_sha256": "78413ce6418db7b34600b06319a1bde95a3ad140c855966748cae4dfef68aa06"
+    },
+    "Q16-B": {
+      "item_id": "Q16-B",
+      "q_code": "Q16",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_50",
+      "answer_sha256": "d9d288c1d81d8ba83acc0fb13a66285385edf0e89601f8356dc5fab2cb002860"
+    },
+    "Q16-C": {
+      "item_id": "Q16-C",
+      "q_code": "Q16",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_50",
+      "answer_sha256": "95eb7831c8f0de9ec516427600ca3b8b8485fac07c21bf46137599848fd7ca8c"
+    },
+    "Q22-A": {
+      "item_id": "Q22-A",
+      "q_code": "Q22",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_05",
+      "answer_sha256": "201157e3ece4dae4f969674dc7e11dbaf26f9325be3fcd541eebac6fa52c1510"
+    },
+    "Q22-B": {
+      "item_id": "Q22-B",
+      "q_code": "Q22",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_05",
+      "answer_sha256": "ce9004abe05d65cf3dbf8d2f0ddd55f97312c61cd936e2b4c8425f7cd830efae"
+    },
+    "Q22-C": {
+      "item_id": "Q22-C",
+      "q_code": "Q22",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_05",
+      "answer_sha256": "ddb3130dc18c6f07ba01c3fe6a8b684632afd6ce44a210a2d954d8703c717be1"
+    },
+    "Q15-A": {
+      "item_id": "Q15-A",
+      "q_code": "Q15",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_48",
+      "answer_sha256": "bb04dbdd9876570f1d4a2e1d83a8af88bc79e79243ce7ae946f8f67e8ab73520"
+    },
+    "Q15-B": {
+      "item_id": "Q15-B",
+      "q_code": "Q15",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_48",
+      "answer_sha256": "4c9f1d176951232098c5d992ad134f460859627ac038cabad17727c9bdc177e1"
+    },
+    "Q15-C": {
+      "item_id": "Q15-C",
+      "q_code": "Q15",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_48",
+      "answer_sha256": "07f37b8982ba5019ae30437f05fd973714e2f49ef303ca39ca56c1f751ebfa52"
+    },
+    "Q23-A": {
+      "item_id": "Q23-A",
+      "q_code": "Q23",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_07",
+      "answer_sha256": "cbc78ba024354a0969baba9bfe12384634b3475a3f8933d02d04b43738e5c86a"
+    },
+    "Q23-B": {
+      "item_id": "Q23-B",
+      "q_code": "Q23",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_07",
+      "answer_sha256": "89b939ccaf205468465b63313ba408971a2405a75d76eed2b331ca776efb43e1"
+    },
+    "Q23-C": {
+      "item_id": "Q23-C",
+      "q_code": "Q23",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_07",
+      "answer_sha256": "2a4458365ff6d6e02223906900b5f3107affd4d58b0aeecb6db41eedea5c4d34"
+    },
+    "Q04-A": {
+      "item_id": "Q04-A",
+      "q_code": "Q04",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_06",
+      "answer_sha256": "8ea5ea3f61e8ba2a6585e6a602a1f5af6a0829eb45bd2c01ae65d8a9a116c641"
+    },
+    "Q04-B": {
+      "item_id": "Q04-B",
+      "q_code": "Q04",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_06",
+      "answer_sha256": "a605d20748813a7ea54eddad03d9485f5df63d19524d721a2c7ff14e4dec62ff"
+    },
+    "Q04-C": {
+      "item_id": "Q04-C",
+      "q_code": "Q04",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_06",
+      "answer_sha256": "07e74bbf86335d78deb7c2b8d115e40f5b23d6de6792e72a65d2673f25515ebe"
+    },
+    "Q30-A": {
+      "item_id": "Q30-A",
+      "q_code": "Q30",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_50",
+      "answer_sha256": "88c3e4929f8290b9c4e1e2f1a2cc8d00c1213db769cab47382d239f45425341e"
+    },
+    "Q30-B": {
+      "item_id": "Q30-B",
+      "q_code": "Q30",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_50",
+      "answer_sha256": "623a174f83f9759185a984e66f19c1eb2d73f5f98dea2918c93465d35029885e"
+    },
+    "Q30-C": {
+      "item_id": "Q30-C",
+      "q_code": "Q30",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_50",
+      "answer_sha256": "8e71880684448afe07ed7450cb54bde0e7e231883d86bcc2cf702cfcf935028f"
+    },
+    "Q29-A": {
+      "item_id": "Q29-A",
+      "q_code": "Q29",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_49",
+      "answer_sha256": "b8a552ac6a4e22235ed8d5aa7c7c309f48e4053f5da71e47c152dfb68c734c45"
+    },
+    "Q29-B": {
+      "item_id": "Q29-B",
+      "q_code": "Q29",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_49",
+      "answer_sha256": "fda476749e13b1c59e34fbd08b3235be4790e2074f5218bae99988a9bbf49efd"
+    },
+    "Q29-C": {
+      "item_id": "Q29-C",
+      "q_code": "Q29",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_49",
+      "answer_sha256": "9d96c2e704a8aabee46ca0bbe7d9fa627480c34c6019358394c23033b25b0a86"
+    },
+    "Q24-A": {
+      "item_id": "Q24-A",
+      "q_code": "Q24",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_08",
+      "answer_sha256": "77ac2e8652127146a5c069635c408b6a6838daa4274678c122774920e54dd3ea"
+    },
+    "Q24-B": {
+      "item_id": "Q24-B",
+      "q_code": "Q24",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_08",
+      "answer_sha256": "55f65fce87177963832e0f244987716a6808434dcfe33e5e2ed02ff7652b6b8e"
+    },
+    "Q24-C": {
+      "item_id": "Q24-C",
+      "q_code": "Q24",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_08",
+      "answer_sha256": "4c899064b3199d2104faebf865bf4eaa280ded1e15124f9c8ceaa219f6760e10"
+    },
+    "Q09-A": {
+      "item_id": "Q09-A",
+      "q_code": "Q09",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_54",
+      "answer_sha256": "7ff7faa0c57cc56643ba036882d914a057182fabf81f01c7d9a4e953f0e04fd5"
+    },
+    "Q09-B": {
+      "item_id": "Q09-B",
+      "q_code": "Q09",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_54",
+      "answer_sha256": "7e6b3e8d227b28829eec07d28bd9a29594d9505e28bf33e724e15776fa345779"
+    },
+    "Q09-C": {
+      "item_id": "Q09-C",
+      "q_code": "Q09",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_54",
+      "answer_sha256": "fda476749e13b1c59e34fbd08b3235be4790e2074f5218bae99988a9bbf49efd"
+    },
+    "Q18-A": {
+      "item_id": "Q18-A",
+      "q_code": "Q18",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_55",
+      "answer_sha256": "eecb5042b862f8d31790dd07b033f2a1a8acae90dd4fc5e16988e49714fea490"
+    },
+    "Q18-B": {
+      "item_id": "Q18-B",
+      "q_code": "Q18",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_55",
+      "answer_sha256": "1d2ea4090865dc65a69a65e49d95ac89b9b3be68e34d152df5d27748d7efe6da"
+    },
+    "Q18-C": {
+      "item_id": "Q18-C",
+      "q_code": "Q18",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_55",
+      "answer_sha256": "03d6a22436ab21e22aaa9a67309de2c6add819f62654520f3746add26b0bc309"
+    },
+    "Q05-A": {
+      "item_id": "Q05-A",
+      "q_code": "Q05",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_40",
+      "answer_sha256": "899a1c6ef60b70fa8984789b4808b8a9a73f512dda11903168d0c47a4ccd0959"
+    },
+    "Q05-B": {
+      "item_id": "Q05-B",
+      "q_code": "Q05",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_40",
+      "answer_sha256": "f9b66589cb2064b8a036853d494f56f526fced26de3b1b7c5ade2f13c90d7bed"
+    },
+    "Q05-C": {
+      "item_id": "Q05-C",
+      "q_code": "Q05",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_40",
+      "answer_sha256": "c07333ca1c9c75eaa781abfccb6766a43207371607963aa113b7a813101c9dd4"
+    },
+    "Q08-A": {
+      "item_id": "Q08-A",
+      "q_code": "Q08",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_53",
+      "answer_sha256": "d1e332888ef282c6476f95ba35eb0af5ee64b9d99f52f786981969d549c6fc31"
+    },
+    "Q08-B": {
+      "item_id": "Q08-B",
+      "q_code": "Q08",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_53",
+      "answer_sha256": "626521db13ba9a403a21a896e566c0a64adf4c5c1155317ea26358511e558269"
+    },
+    "Q08-C": {
+      "item_id": "Q08-C",
+      "q_code": "Q08",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_53",
+      "answer_sha256": "d2368dbd0f24729542895942fdc1e7a074c05ccb3a21f0dd36d303555e19aaab"
+    },
+    "Q10-A": {
+      "item_id": "Q10-A",
+      "q_code": "Q10",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_59",
+      "answer_sha256": "dcbb5df94d9027c4951b2b9e14746e34ca6cdd175ff46a44c9ee38088984fd8f"
+    },
+    "Q10-B": {
+      "item_id": "Q10-B",
+      "q_code": "Q10",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_59",
+      "answer_sha256": "ba8ee838fd0841dbb9c8a0b617e60591afaaec5bd37b902a7a4cdaf0fc5eda89"
+    },
+    "Q10-C": {
+      "item_id": "Q10-C",
+      "q_code": "Q10",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_59",
+      "answer_sha256": "8ee0db8a027deda9d2c8caeacf4cc4c77cb798eade2dd4ce9c197d33fe702340"
+    },
+    "Q27-A": {
+      "item_id": "Q27-A",
+      "q_code": "Q27",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_16",
+      "answer_sha256": "1c007ccbb4e9dd65ca501a3bbd504a2fff406ae8654e284ee51d8b5db51723a4"
+    },
+    "Q27-B": {
+      "item_id": "Q27-B",
+      "q_code": "Q27",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_16",
+      "answer_sha256": "d740d4c4f97f7b12195ef60b56a097a0f086ffdc07b5ff5c12f4f23796e760bd"
+    },
+    "Q27-C": {
+      "item_id": "Q27-C",
+      "q_code": "Q27",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_16",
+      "answer_sha256": "09d03496c2611e777bb6e5544ad8dfd888782beb97380f9fc5e7084dd950a88d"
+    },
+    "Q12-A": {
+      "item_id": "Q12-A",
+      "q_code": "Q12",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_05",
+      "answer_sha256": "2a4534333486c56ff55ee9d61aab2c4e0d922366eb3e7456967c8db6171c7942"
+    },
+    "Q12-B": {
+      "item_id": "Q12-B",
+      "q_code": "Q12",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_05",
+      "answer_sha256": "c9f3a2dd1d42c3897d9345f89df309259cc85d3e6a0c48a5821853db9b7edad1"
+    },
+    "Q12-C": {
+      "item_id": "Q12-C",
+      "q_code": "Q12",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_05",
+      "answer_sha256": "968b24706209c38a0c7c20e1631484d00b3a1852229f8e43b18d9733af128ede"
+    },
+    "Q03-A": {
+      "item_id": "Q03-A",
+      "q_code": "Q03",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_05",
+      "answer_sha256": "5325e7f200cdddaf6386f9fbdae1eede87a5161c27585275393b52bf86610304"
+    },
+    "Q03-B": {
+      "item_id": "Q03-B",
+      "q_code": "Q03",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_05",
+      "answer_sha256": "f765a5b5800ca2acc79d44a838e51b846a41cf36bc565a6d4b821b8c2aca7327"
+    },
+    "Q03-C": {
+      "item_id": "Q03-C",
+      "q_code": "Q03",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_05",
+      "answer_sha256": "0f7e474b6224286ec98ef092a8a4edc3c17b31aaeda9bcc3a86aea9c4d68d274"
+    },
+    "Q20-A": {
+      "item_id": "Q20-A",
+      "q_code": "Q20",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_59",
+      "answer_sha256": "8664f13a9b8428191039a9dc1fcf253cec88b9de4d2a817589644a0dfd9e1d07"
+    },
+    "Q20-B": {
+      "item_id": "Q20-B",
+      "q_code": "Q20",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_59",
+      "answer_sha256": "49d9f502db49d5cec64f850aa88e3b10e098be52eb9785f78d60fd1d41357178"
+    },
+    "Q20-C": {
+      "item_id": "Q20-C",
+      "q_code": "Q20",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_59",
+      "answer_sha256": "1ec42a89cd83ec1a127da5e132cab6a5a3d3500defcde6ce2ac83979df055256"
+    },
+    "Q13-A": {
+      "item_id": "Q13-A",
+      "q_code": "Q13",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_10",
+      "answer_sha256": "16b2bdabc590dbef41b4ef47b19c032be96e20474295620cf92adfcdd882b0ce"
+    },
+    "Q13-B": {
+      "item_id": "Q13-B",
+      "q_code": "Q13",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_10",
+      "answer_sha256": "80f3f18d8d3e86d8a95ddabf8c4e9f5660a2aa242f1869d839b0be9e855ea207"
+    },
+    "Q13-C": {
+      "item_id": "Q13-C",
+      "q_code": "Q13",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_10",
+      "answer_sha256": "8fe38f13b198347620140b2505ef43fb07ff5033234380650a7a4e94832d6424"
+    },
+    "Q26-A": {
+      "item_id": "Q26-A",
+      "q_code": "Q26",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "LAND_180_14",
+      "answer_sha256": "4f5b003027ad1b9de56603108a696f7ff93eed67ca700cbefebd186872217e6c"
+    },
+    "Q26-B": {
+      "item_id": "Q26-B",
+      "q_code": "Q26",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "LAND_180_14",
+      "answer_sha256": "2b739dc08ce8a44e757c323161752c6c5054fb2c7e7f9b6a830ca01cb3dc355a"
+    },
+    "Q26-C": {
+      "item_id": "Q26-C",
+      "q_code": "Q26",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "LAND_180_14",
+      "answer_sha256": "59ab2019f8a580837e4d40c9a59af6c516de5d8451ce1a738f9e42423fc1c25a"
+    },
+    "Q17-A": {
+      "item_id": "Q17-A",
+      "q_code": "Q17",
+      "label": "A",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_53",
+      "answer_sha256": "fda476749e13b1c59e34fbd08b3235be4790e2074f5218bae99988a9bbf49efd"
+    },
+    "Q17-B": {
+      "item_id": "Q17-B",
+      "q_code": "Q17",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_53",
+      "answer_sha256": "3e9bcf6cba233ad58f4a34e2f4d40588b60bd44bc3104690f67687a84f36811c"
+    },
+    "Q17-C": {
+      "item_id": "Q17-C",
+      "q_code": "Q17",
+      "label": "C",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_53",
+      "answer_sha256": "fda476749e13b1c59e34fbd08b3235be4790e2074f5218bae99988a9bbf49efd"
+    },
+    "Q01-A": {
+      "item_id": "Q01-A",
+      "q_code": "Q01",
+      "label": "A",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_03",
+      "answer_sha256": "fafc9694751cabea1ae7ba5371dbd2ca2bdf873d0dd9566cdab874938386572f"
+    },
+    "Q01-B": {
+      "item_id": "Q01-B",
+      "q_code": "Q01",
+      "label": "B",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_03",
+      "answer_sha256": "793d5ac6cd0bef96336c0c7069939994671a0f27df7610e93e31fd06c03c0c10"
+    },
+    "Q01-C": {
+      "item_id": "Q01-C",
+      "q_code": "Q01",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_03",
+      "answer_sha256": "3500f944b15c540fa1589fddefdcce1d8792a7c83fed7509ddeee72294555121"
+    },
+    "Q14-A": {
+      "item_id": "Q14-A",
+      "q_code": "Q14",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "FAM_180_47",
+      "answer_sha256": "34155437528749edbef7b62ee5fecc310dcfff7a05cdc459fb0dd042bbc10e26"
+    },
+    "Q14-B": {
+      "item_id": "Q14-B",
+      "q_code": "Q14",
+      "label": "B",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "FAM_180_47",
+      "answer_sha256": "898cadf339fe98b290e53b4ea881abe808b7e40aea21bc6a718ef372fb0fb6de"
+    },
+    "Q14-C": {
+      "item_id": "Q14-C",
+      "q_code": "Q14",
+      "label": "C",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "FAM_180_47",
+      "answer_sha256": "a1dbac2916e42283a26a64a109908cdd8b6c52b3c17fe3e433408ab07e3bf90a"
+    },
+    "Q06-A": {
+      "item_id": "Q06-A",
+      "q_code": "Q06",
+      "label": "A",
+      "model_tag": "gemma4:e4b-it-qat",
+      "source_query_id": "CRIM_180_49",
+      "answer_sha256": "4f4887982387898bb1011eb78b347784ed7280f6ec5214694da20c2e52ae5ef5"
+    },
+    "Q06-B": {
+      "item_id": "Q06-B",
+      "q_code": "Q06",
+      "label": "B",
+      "model_tag": "qwen3.5:4b",
+      "source_query_id": "CRIM_180_49",
+      "answer_sha256": "b143b0241ec5eeb86e323de331f960097f450238cf49d5f6cab6f79b1c4a9201"
+    },
+    "Q06-C": {
+      "item_id": "Q06-C",
+      "q_code": "Q06",
+      "label": "C",
+      "model_tag": "qwen3.5:9b",
+      "source_query_id": "CRIM_180_49",
+      "answer_sha256": "f430a8edd964ee7e0f1566b75bd9dab2cd069347813758436abf4839f37b7ea1"
+    }
+  }
+}

@@ -1,0 +1,716 @@
+{
+  "CRIM_180_01": {
+    "query_id": "CRIM_180_01",
+    "english_query": "Under what conditions is an act done in good faith for the benefit of a minor or a person of unsound mind with the guardian's consent exempted from criminal liability, and what is the exception?",
+    "nepali_translation": "बालबालिका वा मानसिक रूपमा अस्वस्थ व्यक्तिलाई अभिभावकको सहमतिले हितका लागि सद्भावपूर्वक गरिएको कार्य कुन परिस्थितिमा फौजदारी दायित्वबाट छुट पाउँछ र त्यसको अपवाद के हो?",
+    "has_devanagari": true,
+    "latency_ms": 13252.6
+  },
+  "CRIM_180_02": {
+    "query_id": "CRIM_180_02",
+    "english_query": "If a company, firm, or organization breaks the law, who is held criminally responsible when the actual person behind it cannot be identified?",
+    "nepali_translation": "यदि कुनै कम्पनी, फर्म वा संस्थाले कानुन उल्लंघन गरेमा, त्यसको वास्तविक दोषी पहिचान हुन नसकेको अवस्थामा कसलाई फौजदारी रूपमा जिम्मेवार ठहराइने?",
+    "has_devanagari": true,
+    "latency_ms": 831.5
+  },
+  "CRIM_180_05": {
+    "query_id": "CRIM_180_05",
+    "english_query": "What is the penalty for instigating military, police, or armed police personnel to desert or break discipline, or for knowingly harboring a deserter?",
+    "nepali_translation": "सैन्य, प्रहरी वा सशस्त्र प्रहरीका कर्मचारीलाई पलायन गर्न वा अनुशासन तोड्न उक्साउने वा पलायन भएको व्यक्तिलाई जानीजानी लुकाउने कसरी सजाय हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 831.7
+  },
+  "CRIM_180_06": {
+    "query_id": "CRIM_180_06",
+    "english_query": "When does a group gathering become unlawful, and what punishment applies to someone who knowingly joins it or pays others to attend?",
+    "nepali_translation": "कुनै समूहको भेला कहिले गैरकानूनी हुन्छ, र कसले जान्दै जान्दै त्यसमा सामेल हुन्छ वा अरूलाई उपस्थित हुन पैसा दिन्छ, उसलाई कस्तो सजाय हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 933.4
+  },
+  "CRIM_180_09": {
+    "query_id": "CRIM_180_09",
+    "english_query": "What is the punishment for a person legally obligated to serve a court notice or summons who serves it falsely?",
+    "nepali_translation": "न्यायालयको सूचना वा सम्बोधन दिने कानूनी दायित्व भएको व्यक्तिले त्यसलाई झूटा रूपमा दिने व्यक्तिको दण्ड के हो?",
+    "has_devanagari": true,
+    "latency_ms": 677.4
+  },
+  "CRIM_180_10": {
+    "query_id": "CRIM_180_10",
+    "english_query": "What happens if someone uses force or commotion to stop a government worker from doing their job, or intentionally interferes with a legal property seizure or auction?",
+    "nepali_translation": "सरकारी कर्मचारीलाई आफ्नो काम गर्न अवरोध गर्न बल प्रयोग वा हंगामा गरेमा वा कानूनी सम्पत्ति कब्जा वा नीलाम गर्दा जानीजानी हस्तक्षेप गरेमा के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 722.2
+  },
+  "CRIM_180_13": {
+    "query_id": "CRIM_180_13",
+    "english_query": "How do the penalties for spreading a life-threatening infectious disease differ based on intent, negligence, and recklessness?",
+    "nepali_translation": "जीवनघात पुर्‍याउने संक्रामक रोग फैलाउने कार्यको दण्ड नियत, लापरवाही र लापरबाहीको आधारमा कसरी फरक हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 665.9
+  },
+  "CRIM_180_14": {
+    "query_id": "CRIM_180_14",
+    "english_query": "What is the punishment for polluting public drinking water versus contaminating water meant for other everyday uses?",
+    "nepali_translation": "सार्वजनिक पिउने पानी प्रदूषण गर्ने र अन्य दैनिक प्रयोगका लागि पानी दूषित गर्ने कार्यको दण्ड के हो?",
+    "has_devanagari": true,
+    "latency_ms": 559.0
+  },
+  "CRIM_180_17": {
+    "query_id": "CRIM_180_17",
+    "english_query": "What activities constitute illegal 'dealing' in arms and ammunition without a license or in violation of license terms, and what is the penalty?",
+    "nepali_translation": "लाइसेन्स बिना वा लाइसेन्सको सर्त उल्लंघन गरी हतियार र गोलाबार कारोबार गर्नु कुन गतिविधि हो र त्यसको दण्ड के हो?",
+    "has_devanagari": true,
+    "latency_ms": 715.8
+  },
+  "CRIM_180_18": {
+    "query_id": "CRIM_180_18",
+    "english_query": "If someone is caught illegally transporting weapons, are the weapons, tools, money, and vehicle seized, and can an innocent vehicle owner keep their vehicle?",
+    "nepali_translation": "यदि कसैले अवैध रूपमा हतियार ढुवानी गरेको पाइएमा, हतियार, औजार, पैसा र सवारी साधन जफत गरिन्छ र निर्दोष सवारी मालिकले आफ्नो सवारी साधन राख्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 969.6
+  },
+  "CRIM_180_21": {
+    "query_id": "CRIM_180_21",
+    "english_query": "What is the criminal penalty for hurting the religious sentiments of any caste, ethnic group, community, or class?",
+    "nepali_translation": "कुनै पनि जात, जातीय समूह, समुदाय वा वर्गको धार्मिक भावना दुखाउने कार्यको फौजदारी दण्ड के हो?",
+    "has_devanagari": true,
+    "latency_ms": 582.0
+  },
+  "CRIM_180_22": {
+    "query_id": "CRIM_180_22",
+    "english_query": "What punishment does someone face for forcing another person to live or work as a slave or in a similar bonded-labor status?",
+    "nepali_translation": "कसैलाई दास वा त्यसरी बाध्यकारी श्रमको अवस्थामा बाँच्न वा काम गर्न बाध्य पार्ने व्यक्तिको दण्ड के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 642.8
+  },
+  "CRIM_180_25": {
+    "query_id": "CRIM_180_25",
+    "english_query": "What is the penalty for abetting someone to commit suicide or creating circumstances that drive someone to do so?",
+    "nepali_translation": "आत्महत्या गर्न उक्साउने वा त्यस्तो परिस्थिति सिर्जना गर्ने व्यक्तिको दण्ड के हो?",
+    "has_devanagari": true,
+    "latency_ms": 517.5
+  },
+  "CRIM_180_26": {
+    "query_id": "CRIM_180_26",
+    "english_query": "If someone injures another person in the heat of a sudden fight, after being gravely provoked, or by using too much force in self-defense, how are they punished and when does this lighter rule not apply?",
+    "nepali_translation": "यदि कसैले अचानक झगडाको आवेगमा, गम्भीर रूपमा उत्तेजित भएर वा आत्मरक्षामा अत्यधिक बल प्रयोग गरेर अर्को व्यक्तिलाई चोट पुर्‍याए भने, उनीहरूलाई कसरी सजाय गरिन्छ र यो हल्का नियम कहिले लागू हुँदैन?",
+    "has_devanagari": true,
+    "latency_ms": 1194.5
+  },
+  "CRIM_180_29": {
+    "query_id": "CRIM_180_29",
+    "english_query": "When an offence under this chapter is established, who is entitled to receive reasonable compensation from the offender if the victim has already passed away?",
+    "nepali_translation": "यस अध्याय अन्तर्गत अपराध स्थापित भएमा पीडितको मृत्यु भएमा अपराधीबाट उचित क्षतिपूर्ति पाउने हकदार को हो?",
+    "has_devanagari": true,
+    "latency_ms": 579.0
+  },
+  "CRIM_180_30": {
+    "query_id": "CRIM_180_30",
+    "english_query": "What happens if an employee or service provider at a government or private office engages in sexual intercourse with someone working there or visiting for services during work?",
+    "nepali_translation": "सरकारी वा निजी कार्यालयमा कार्यरत कर्मचारी वा सेवा प्रदायकले कार्य समयमा त्यहाँ काम गर्ने वा सेवाका लागि आउने व्यक्तिसँग यौनसम्पर्क गरेमा के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 804.5
+  },
+  "CRIM_180_33": {
+    "query_id": "CRIM_180_33",
+    "english_query": "How is the offence of theft legally defined, and whose consent is treated as invalid for this purpose?",
+    "nepali_translation": "चोरीको अपराधलाई कानूनी रूपमा कसरी परिभाषित गरिएको छ, र यस प्रयोजनका लागि कसको सहमतिलाई अवैध मानिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 644.4
+  },
+  "CRIM_180_34": {
+    "query_id": "CRIM_180_34",
+    "english_query": "What penalties apply when a contractor deliberately uses lower quality or less material in construction work, or when a supplier delivers substandard goods or services?",
+    "nepali_translation": "निर्माण कार्यमा ठेकेदारले जानीजानी कम गुणस्तर वा कम सामग्री प्रयोग गर्दा वा आपूर्ति गर्ने पक्षले गुणस्तरहीन सामान वा सेवा प्रदान गर्दा कस्ता दण्डहरू लागू हुन्छन्?",
+    "has_devanagari": true,
+    "latency_ms": 862.5
+  },
+  "CRIM_180_37": {
+    "query_id": "CRIM_180_37",
+    "english_query": "What is the penalty for fraudulently using or tampering with measuring, weighing, or quality-determining instruments in trade or business?",
+    "nepali_translation": "व्यापार वा व्यवसायमा मापन, तौल वा गुण निर्धारण गर्ने उपकरणहरू जालसाजीले प्रयोग वा हेरफेर गर्दा कस्तो दण्ड हुने?",
+    "has_devanagari": true,
+    "latency_ms": 719.5
+  },
+  "CRIM_180_38": {
+    "query_id": "CRIM_180_38",
+    "english_query": "When is entering or staying on someone else's property considered a crime, what are the punishments, and which shared public places are exempt?",
+    "nepali_translation": "कसैको सम्पत्तिमा प्रवेश गर्नु वा बस्नु अपराध कहिले मानिन्छ, त्यसका दण्डहरू के हुन् र कुन साझा सार्वजनिक स्थानहरू छुट छन्?",
+    "has_devanagari": true,
+    "latency_ms": 795.2
+  },
+  "CRIM_180_41": {
+    "query_id": "CRIM_180_41",
+    "english_query": "Under the law of evidence, do facts admitted in writing by the opposing party still require proof, and what discretion does the court retain?",
+    "nepali_translation": "साक्ष्य ऐन अनुसार विपक्षी पक्षले लिखित रूपमा स्वीकार गरेका तथ्यहरूलाई पनि प्रमाण चाहिन्छ कि चाहँदैन र अदालतले कस्तो विवेक राख्दछ?",
+    "has_devanagari": true,
+    "latency_ms": 749.5
+  },
+  "CRIM_180_42": {
+    "query_id": "CRIM_180_42",
+    "english_query": "If stolen goods are found with someone, can the court assume they stole them or bought them knowingly, and how can they avoid that assumption?",
+    "nepali_translation": "चोरी भएको सामान कसैको कब्जामा भेटिएमा अदालतले उनीहरूले चोरी गरेका हुन् वा जानबूझकर किनेका हुन् भन्ने अनुमान लगाउन सक्छ, र त्यो अनुमानबाट कसरी जोगिन सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 992.6
+  },
+  "CRIM_180_45": {
+    "query_id": "CRIM_180_45",
+    "english_query": "When the admissibility of one fact in evidence depends on first proving another preliminary fact, which party bears the burden of proving that preliminary fact?",
+    "nepali_translation": "जब प्रमाणमा एउटा तथ्यको स्वीकार्यता अर्को प्रारम्भिक तथ्य प्रमाणित गर्ने कुरामा निर्भर गर्दछ, त्यो प्रारम्भिक तथ्य प्रमाणित गर्ने भार कुन पक्षलाई हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 773.9
+  },
+  "CRIM_180_46": {
+    "query_id": "CRIM_180_46",
+    "english_query": "If there is a dispute over whether a missing person is still alive after the legal period to presume death has passed, who has to prove they are alive?",
+    "nepali_translation": "मृत्युको अनुमान लगाउने कानूनी अवधि सकिएपछि हराएको व्यक्ति जीवित छ कि छैन भन्ने विवाद भएमा कसले उनी जीवित छन् भनेर प्रमाणित गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 757.0
+  },
+  "CRIM_180_49": {
+    "query_id": "CRIM_180_49",
+    "english_query": "Who is competent to testify as a witness in court, and are accomplices or co-accused permitted to be witnesses?",
+    "nepali_translation": "अदालतमा साक्षीको रूपमा कसले बयान दिन सक्षम हुन्छ र अपराधमा सहभागी वा सह-अभियुक्तहरू साक्षी हुन अनुमति पाउँछन्?",
+    "has_devanagari": true,
+    "latency_ms": 698.0
+  },
+  "CRIM_180_50": {
+    "query_id": "CRIM_180_50",
+    "english_query": "Can someone submit or reveal secret unpublished official documents kept inside a government office?",
+    "nepali_translation": "सरकारी कार्यालयभित्र राखिएका गोप्य र प्रकाशित नभएका आधिकारिक कागजातहरू कसले पेश वा खुलासा गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 608.0
+  },
+  "CRIM_180_53": {
+    "query_id": "CRIM_180_53",
+    "english_query": "Can a witness refuse to answer a question in court on the ground that the answer might incriminate them, and what protection applies if they are forced to answer?",
+    "nepali_translation": "साक्षीले अदालतमा आफ्नो उत्तरले आफूलाई अपराधमा फसाउन सक्ने डरले प्रश्नको जवाफ दिन अस्वीकार गर्न सक्छ र यदि उनलाई जवाफ दिन बाध्य पारियो भने के सुरक्षा लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 926.8
+  },
+  "CRIM_180_54": {
+    "query_id": "CRIM_180_54",
+    "english_query": "When can a court call a specialist to testify like a witness, must the parties get to question them, and what if the specialist cannot attend on the set date?",
+    "nepali_translation": "न्यायालयले विशेषज्ञलाई साक्षी जस्तै बोलाउन कहिले सक्छ, पक्षहरूले उनीहरूलाई प्रश्न गर्न पाउने अधिकार राख्छन् कि राख्दैनन्, र यदि विशेषज्ञ निर्धारित मितिमा उपस्थित हुन नसक्नुभयो भने के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1110.4
+  },
+  "CRIM_180_57": {
+    "query_id": "CRIM_180_57",
+    "english_query": "Under what condition are statements recorded in a public document admissible as evidence?",
+    "nepali_translation": "सार्वजनिक कागजातमा रेकर्ड गरिएका बयानहरू कुन अवस्थामा प्रमाणको रूपमा स्वीकार्य हुन्छन्?",
+    "has_devanagari": true,
+    "latency_ms": 610.0
+  },
+  "CRIM_180_58": {
+    "query_id": "CRIM_180_58",
+    "english_query": "When can statements in a report or document created during a legal investigation or inquiry be accepted as evidence in court?",
+    "nepali_translation": "कानुनी अनुसन्धान वा छानबिनको क्रममा तयार पारिएको प्रतिवेदन वा कागजातमा भएका बयानहरू अदालतमा प्रमाणको रूपमा कहिले स्वीकार गर्न सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 812.1
+  },
+  "FAM_180_01": {
+    "query_id": "FAM_180_01",
+    "english_query": "Within how many days must the concerned authority decide on an application for marriage by registration, and what happens if an authority abroad has doubts about the proposed marriage?",
+    "nepali_translation": "पञ्जीकरणद्वारा विवाहको निवेदनमा सम्बन्धित निकायले कति दिनभित्र निर्णय गर्नुपर्छ, र यदि विदेशमा रहेको निकायलाई प्रस्तावित विवाहबारे शंका भए के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 861.6
+  },
+  "FAM_180_02": {
+    "query_id": "FAM_180_02",
+    "english_query": "Is it illegal to encourage someone else to commit domestic violence, or just to attempt it without actually doing it?",
+    "nepali_translation": "घरभित्र हिंसा गर्न अरूलाई प्रोत्साहन दिनु वा प्रयास मात्र गर्नु पनि गैरकानूनी हो कि होइन?",
+    "has_devanagari": true,
+    "latency_ms": 534.6
+  },
+  "FAM_180_05": {
+    "query_id": "FAM_180_05",
+    "english_query": "For what purposes may the Government of Nepal establish service centers for victims of domestic violence?",
+    "nepali_translation": "घरेलु हिंसा पीडितका लागि नेपाल सरकारले सेवा केन्द्र स्थापना गर्न कुन-कुन उद्देश्यका लागि गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 575.1
+  },
+  "FAM_180_06": {
+    "query_id": "FAM_180_06",
+    "english_query": "If an act of domestic violence is also a crime under another law, can the abuser still be charged under that other law too?",
+    "nepali_translation": "यदि घरेलु हिंसाको कार्य अर्को कानुनअनुसार अपराध भएमा, पीडकलाई उक्त अर्को कानुनअनुसार पनि मुद्दा चलाउन सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 733.0
+  },
+  "FAM_180_09": {
+    "query_id": "FAM_180_09",
+    "english_query": "When may an investigating officer take a child accused of an offense into custody during an investigation?",
+    "nepali_translation": "जाँच गर्ने अधिकारीले अपराधमा आरोपित बालबालिकालाई अनुसन्धानको क्रममा कहिले हिरासतमा लिन सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 595.5
+  },
+  "FAM_180_10": {
+    "query_id": "FAM_180_10",
+    "english_query": "Where can the government keep children who are held during an investigation into an alleged offense?",
+    "nepali_translation": "कुनै कथित अपराधको अनुसन्धानको क्रममा हिरासतमा राखिएका बालबालिकालाई सरकारले कहाँ राख्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 645.6
+  },
+  "FAM_180_13": {
+    "query_id": "FAM_180_13",
+    "english_query": "Who may recommend reducing or waiving a child's reform period, and under what circumstance?",
+    "nepali_translation": "बालबालिकाको सुधार अवधि घटाउने वा छुट दिने सिफारिस कसले गर्न सक्छ र कुन परिस्थितिमा?",
+    "has_devanagari": true,
+    "latency_ms": 550.4
+  },
+  "FAM_180_14": {
+    "query_id": "FAM_180_14",
+    "english_query": "Can a child staying in a correction home be moved somewhere else if they have a serious illness, disability, or drug addiction?",
+    "nepali_translation": "सुधार गृहमा बस्ने बच्चालाई गम्भीर रोग, अपाङ्गता वा लागू पदार्थको लत भएमा अर्को ठाउँमा स्थानान्तरण गर्न सकिन्छ कि?",
+    "has_devanagari": true,
+    "latency_ms": 852.1
+  },
+  "FAM_180_17": {
+    "query_id": "FAM_180_17",
+    "english_query": "Within what deadline and to which body must persons, guardians, or institutions responsible for caring for children submit their annual reports?",
+    "nepali_translation": "बालबालिकाको हेरचाह गर्ने व्यक्ति, अभिभावक वा संस्थाले आफ्नो वार्षिक प्रतिवेदन कुन समयसीमाभित्र र कुन निकायमा बुझाउनुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 804.6
+  },
+  "FAM_180_18": {
+    "query_id": "FAM_180_18",
+    "english_query": "If someone violates a child's rights or fails to fulfill their duties toward a child, where can the child or a concerned person file a complaint locally?",
+    "nepali_translation": "यदि कसैले बालबालिकाको अधिकारको उल्लंघन गर्छ वा बालबालिकाप्रति आफ्नो कर्तव्य पूरा गर्न असफल हुन्छ भने, बालबालिका वा सम्बन्धित व्यक्तिले स्थानीय स्तरमा कहाँ उजुरी दिन सक्छन्?",
+    "has_devanagari": true,
+    "latency_ms": 1000.0
+  },
+  "FAM_180_21": {
+    "query_id": "FAM_180_21",
+    "english_query": "On what grounds is discrimination against a child prohibited?",
+    "nepali_translation": "बालबालिका विरुद्ध भेदभाव गर्नु कुन आधारमा निषेध गरिएको छ?",
+    "has_devanagari": true,
+    "latency_ms": 385.2
+  },
+  "FAM_180_22": {
+    "query_id": "FAM_180_22",
+    "english_query": "Who investigates when a child is accused of committing a crime—the regular unit or a separate one?",
+    "nepali_translation": "बालबालिकाले अपराध गरेको आरोप लागेको अवस्थामा सामान्य इकाईले अनुसन्धान गर्ने कि छुट्टै इकाईले गर्ने?",
+    "has_devanagari": true,
+    "latency_ms": 575.5
+  },
+  "FAM_180_25": {
+    "query_id": "FAM_180_25",
+    "english_query": "What registration requirement applies to a person who wishes to work as a social worker or child psychologist?",
+    "nepali_translation": "सामाजिक कार्यकर्ता वा बाल मनोवैज्ञानिकको रूपमा काम गर्न चाहने व्यक्तिलाई कुन दर्ता आवश्यकता लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 503.1
+  },
+  "FAM_180_26": {
+    "query_id": "FAM_180_26",
+    "english_query": "What duties do children have toward their parents, teachers, and elders under the law?",
+    "nepali_translation": "कानूनअनुसार बालबालिकाले आफ्ना अभिभावक, शिक्षक र ठूला व्यक्तिहरूप्रति के कर्तव्यहरू पूरा गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 693.7
+  },
+  "FAM_180_29": {
+    "query_id": "FAM_180_29",
+    "english_query": "Where must a couple apply for a marriage by registration, and what witness and residency requirements apply?",
+    "nepali_translation": "विवाह दर्ताद्वारा विवाहका लागि कहाँ आवेदन दिनुपर्छ र कस्ता साक्षी तथा बसोबासको आवश्यकता लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 588.1
+  },
+  "FAM_180_30": {
+    "query_id": "FAM_180_30",
+    "english_query": "In what situations is a married man or woman allowed to get married again?",
+    "nepali_translation": "विवाहित पुरुष वा महिला कहिले पुनः विवाह गर्न पाउँछन्?",
+    "has_devanagari": true,
+    "latency_ms": 406.5
+  },
+  "FAM_180_33": {
+    "query_id": "FAM_180_33",
+    "english_query": "How is the paternity of a child born through artificial insemination using another person's sperm determined?",
+    "nepali_translation": "अन्य व्यक्तिको शुक्रबार प्रयोग गरी कृत्रिम गर्भाधानबाट जन्मिएको बच्चाको पितृत्व कसरी निर्धारण गरिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 590.9
+  },
+  "FAM_180_34": {
+    "query_id": "FAM_180_34",
+    "english_query": "What things are both parents expected to provide together while raising a minor child?",
+    "nepali_translation": "बालबालिकालाई हुर्काउँदा दुवै अभिभावकले सँगै प्रदान गर्नुपर्ने कुराहरू के-के हुन्?",
+    "has_devanagari": true,
+    "latency_ms": 655.9
+  },
+  "FAM_180_37": {
+    "query_id": "FAM_180_37",
+    "english_query": "When does parental authority over children end, and what exception applies to children with physical or mental disabilities?",
+    "nepali_translation": "बालबालिकामा अभिभावकत्व कहिले समाप्त हुन्छ, र शारीरिक वा मानसिक रूपमा अपाङ्गता भएका बालबालिकाका लागि कुन अपवाद लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 775.5
+  },
+  "FAM_180_38": {
+    "query_id": "FAM_180_38",
+    "english_query": "When can a court step in to appoint a guardian for someone who cannot manage on their own, and does the court have to get that guardian's agreement first?",
+    "nepali_translation": "कुन परिस्थितिमा अदालतले आफैँले व्यवस्थापन गर्न नसक्ने व्यक्तिको अभिभावक नियुक्त गर्न हस्तक्षेप गर्न सक्छ र अदालतले त्यो अभिभावकको सहमति पहिले लिनुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 840.6
+  },
+  "FAM_180_41": {
+    "query_id": "FAM_180_41",
+    "english_query": "If a guardian deliberately or fraudulently causes damage to the property of an incompetent or semi-competent person, can the aggrieved person recover compensation?",
+    "nepali_translation": "यदि अभिभावकले अक्षम वा अर्ध-अक्षम व्यक्तिको सम्पत्तिमा जानीजानी वा बेइमानीले क्षति पुर्‍याउँछ भने पीडित व्यक्तिले क्षतिपूर्ति दाबी गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 869.9
+  },
+  "FAM_180_42": {
+    "query_id": "FAM_180_42",
+    "english_query": "If a person who has no guardian is being cared for by an organization, who acts as their legal caretaker?",
+    "nepali_translation": "जसको कुनै अभिभावक छैन र जसलाई कुनै संस्थाले हेरचाह गरिरहेको छ, त्यस्तो व्यक्तिको कानूनी संरक्षक को हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 707.7
+  },
+  "FAM_180_45": {
+    "query_id": "FAM_180_45",
+    "english_query": "What court procedure must be followed to legally adopt a child?",
+    "nepali_translation": "बालबालिकालाई कानूनी रूपमा अङ्गीकरण गर्न कुन अदालतको प्रक्रिया पालना गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 560.6
+  },
+  "FAM_180_46": {
+    "query_id": "FAM_180_46",
+    "english_query": "What responsibilities do adoptive parents have toward an adopted child, and what can the child do if those aren't met?",
+    "nepali_translation": "गोद लिएका अभिभावकले गोद लिइएको बच्चाप्रति के कस्ता जिम्मेवारीहरू राख्नुपर्छ र ती जिम्मेवारीहरू पूरा नभए बच्चाले के गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 879.0
+  },
+  "FAM_180_49": {
+    "query_id": "FAM_180_49",
+    "english_query": "How are \"minors requiring special care\" defined for adoption family selection, and who determines that status?",
+    "nepali_translation": "गोद समात्न विशेष हेरचाह आवश्यक पर्ने बालबालिका कसरी परिभाषित गरिन्छ र कसले त्यो स्थिति निर्धारण गर्दछ?",
+    "has_devanagari": true,
+    "latency_ms": 678.0
+  },
+  "FAM_180_50": {
+    "query_id": "FAM_180_50",
+    "english_query": "If a Nepali child adopted abroad isn't being treated in their best interest, what steps can Nepal take—and does the child get a say?",
+    "nepali_translation": "विदेशमा अपनाइएको नेपाली बालबालिकाको सर्वोत्तम हितमा व्यवहार नगरिएको खण्डमा नेपालले के कदम चाल्न सक्छ—र के बालबालिकाको राय लिइन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 865.1
+  },
+  "FAM_180_53": {
+    "query_id": "FAM_180_53",
+    "english_query": "What mandatory details must be disclosed in a deed of property partition?",
+    "nepali_translation": "सम्पत्ति विभाजनको डीडमा अनिवार्य रूपमा कुन-कुन विवरणहरू खुलाउनुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 547.5
+  },
+  "FAM_180_54": {
+    "query_id": "FAM_180_54",
+    "english_query": "During a family property split, what happens if nobody agrees on how much a house, land, or other item is worth?",
+    "nepali_translation": "पारिवारिक सम्पत्ति विभाजन गर्दा घर, जग्गा वा अन्य वस्तुको मूल्य कति छ भन्ने विषयमा कसैको सहमति नभए के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 703.5
+  },
+  "FAM_180_57": {
+    "query_id": "FAM_180_57",
+    "english_query": "What financial consequence faces a person who files a claim for a property share when they are not legally entitled to one?",
+    "nepali_translation": "जसलाई कानूनी रूपमा सम्पत्तिको अंश पाउने हक छैन, उसले सम्पत्तिको अंशको दाबी गर्दा कस्तो आर्थिक परिणाम भोग्नुपर्ने हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 834.1
+  },
+  "FAM_180_58": {
+    "query_id": "FAM_180_58",
+    "english_query": "If close relatives don't take care of someone and a more distant relative looks after them instead, who inherits their property when they pass away?",
+    "nepali_translation": "यदि नजिकका आफन्तले कसैको हेरचाह गरेनन् र टाढाका आफन्तले उनीहरूको हेरचाह गरे भने, उनीको मृत्यु भएपछि कसले सम्पत्ति पाउने?",
+    "has_devanagari": true,
+    "latency_ms": 958.6
+  },
+  "LAND_180_01": {
+    "query_id": "LAND_180_01",
+    "english_query": "What is the legal effect of abolishing the Jimidari system on the rights of agents and on land attached to the Jimidari?",
+    "nepali_translation": "जिमिदारी प्रणाली खारेज गर्दा एजेन्टहरूको अधिकार र जिमिदारीसँग जोडिएको जग्गामा के कानूनी असर पर्दछ?",
+    "has_devanagari": true,
+    "latency_ms": 664.7
+  },
+  "LAND_180_02": {
+    "query_id": "LAND_180_02",
+    "english_query": "After the old local landlord system was ended and before the government sets up a new arrangement, who can collect land taxes in the meantime?",
+    "nepali_translation": "पुरानो स्थानीय भूस्वामित्व प्रणाली समाप्त भएर सरकारले नयाँ व्यवस्था गर्न अगाडि, त्यसबीच भूमिकर कसले कर संकलन गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 718.3
+  },
+  "LAND_180_05": {
+    "query_id": "LAND_180_05",
+    "english_query": "Within what timeframe must landowners holding land exceeding the maximum ceiling submit the prescribed land statement after receiving notice?",
+    "nepali_translation": "अधिकतम सीमाभन्दा बढी जग्गा 보유 गरेका भूस्वामित्व भएका व्यक्तिले सूचना प्राप्त गरेपछि तोकिएको जग्गाको विवरण कहिले बुझाउनुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 792.8
+  },
+  "LAND_180_06": {
+    "query_id": "LAND_180_06",
+    "english_query": "If an official wants to fix a mistake in the land statement someone turned in for holding too much land, what chance must the person get first?",
+    "nepali_translation": "यदि कुनै अधिकारीले धेरै जसो जग्गा राखेको आरोप लागेको भूमिको विवरणमा त्रुटि सच्याउन चाहन्छ भने, व्यक्तिलाई पहिले कस्तो अवसर दिनुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 882.0
+  },
+  "LAND_180_09": {
+    "query_id": "LAND_180_09",
+    "english_query": "Under government land distribution sales, what interest rate applies to installment payments, and may the recipient prepay early?",
+    "nepali_translation": "सरकारी जग्गा वितरण बिक्रीमा किस्ता भुक्तानीमा कति ब्याज दर लागू हुन्छ र प्राप्तकर्ताले अग्रिम भुक्तानी गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 662.0
+  },
+  "LAND_180_10": {
+    "query_id": "LAND_180_10",
+    "english_query": "If someone gets land through a government distribution sale, how long are they barred from selling it, splitting it up, or mortgaging it to a private lender?",
+    "nepali_translation": "सरकारी वितरण बिक्रीबाट कसैले जग्गा प्राप्त गरेपछि त्यसलाई बेच्न, विभाजन गर्न वा निजी ऋणदातालाई धित्राउन कति समयसम्म प्रतिबन्ध लाग्छ?",
+    "has_devanagari": true,
+    "latency_ms": 810.8
+  },
+  "LAND_180_13": {
+    "query_id": "LAND_180_13",
+    "english_query": "How are records of land, landowners, and tenants compiled and tenancy certificates issued, and what is the validity of prior government actions on this matter?",
+    "nepali_translation": "जग्गा, भूस्वामान र भाडावालहरूको अभिलेख कसरी संकलन गरिन्छ र भाडा प्रमाणपत्र कसरी जारी गरिन्छ, र यस विषयमा भएका पूर्व सरकारी कार्यहरूको वैधता के हो?",
+    "has_devanagari": true,
+    "latency_ms": 883.2
+  },
+  "LAND_180_14": {
+    "query_id": "LAND_180_14",
+    "english_query": "If a landlord breaks the rules and illegally collects extra money from a tenant farmer, what can the authority order the landlord to do?",
+    "nepali_translation": "यदि घरजमीनी मालिकले नियम तोडेर भाडामा भएको किसानबाट अवैध रूपमा अतिरिक्त रकम सङ्कलन गरेमा अधिकारले घरजमीनी मालिकलाई के गर्न आदेश दिन सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 872.5
+  },
+  "LAND_180_17": {
+    "query_id": "LAND_180_17",
+    "english_query": "Upon commencement of this provision, what happens to pending tenancy right dispute cases filed in any office or court other than the Supreme Court?",
+    "nepali_translation": "यो प्रावधान लागू भएपछि सर्वोच्च अदालत बाहेक कुनै कार्यालय वा अदालतमा दायर गरिएका लामो समयदेखिका भाडा/जग्गासम्बन्धी विवादका मुद्दाहरूको के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 841.2
+  },
+  "LAND_180_18": {
+    "query_id": "LAND_180_18",
+    "english_query": "When officials or local authorities need to enter someone's house or land to investigate a land matter, what rules must they follow?",
+    "nepali_translation": "जग्गा सम्बन्धी विषयमा अनुसन्धान गर्न अधिकारी वा स्थानीय निकायले कसैको घर वा जग्गामा प्रवेश गर्दा कुन नियमहरू पालना गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 834.3
+  },
+  "LAND_180_21": {
+    "query_id": "LAND_180_21",
+    "english_query": "How may the Government of Nepal issue directions regarding the cultivation of specific crops, and who is obligated to follow those directions?",
+    "nepali_translation": "नेपाल सरकारले विशिष्ट बालीको खेती सम्बन्धी निर्देशन कसरी जारी गर्न सक्छ र ती निर्देशनहरू पालना गर्न कसलाई बाध्यकारी हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 675.2
+  },
+  "LAND_180_22": {
+    "query_id": "LAND_180_22",
+    "english_query": "If the government takes over land that exceeds the legal limit, is the landowner paid compensation?",
+    "nepali_translation": "यदि सरकारले कानूनी सीमाभन्दा बढी जग्गा कब्जा गर्छ भने भूस्वाँलाई क्षतिपूर्ति दिइन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 572.0
+  },
+  "LAND_180_25": {
+    "query_id": "LAND_180_25",
+    "english_query": "Upon commencement of the law, how are existing Land Administration Offices and Land Administrators converted, and who performs functions under the Lands Act, 2021?",
+    "nepali_translation": "कानून लागू भएपछि विद्यमान भूमिसञ्चालन कार्यालय र भूमिसञ्चालकहरूलाई कसरी परिवर्तन गरिन्छ, र भूमिसम्बन्धी ऐन, २०८० अन्तर्गत कसले कार्यहरू गर्दछ?",
+    "has_devanagari": true,
+    "latency_ms": 1036.2
+  },
+  "LAND_180_26": {
+    "query_id": "LAND_180_26",
+    "english_query": "If a piece of land was accidentally left off the survey map when land records were being prepared, how can it be mapped and registered?",
+    "nepali_translation": "जग्गाको अभिलेख तयार गर्दा कुनै जग्गा सर्वेक्षण नक्साबाट संयोगवश छुट्यो भने त्यसलाई कसरी नक्साङ्कन गरी दर्ता गर्न सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 805.2
+  },
+  "LAND_180_29": {
+    "query_id": "LAND_180_29",
+    "english_query": "What enforcement power does the Land Revenue Office possess to recover unpaid land revenue recorded in the arrears statement?",
+    "nepali_translation": "भूमि राजस्व कार्यालयले बक्यौता विवरणमा दर्ता भएको भुक्तानी नभएको भूमिकर राजस्व असुल गर्न कस्तो कार्यान्वयन शक्तिको प्रयोग गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 753.4
+  },
+  "LAND_180_30": {
+    "query_id": "LAND_180_30",
+    "english_query": "If people in a district, part of a district, or even a single person cannot pay their annual land tax on time, can the government extend the deadline?",
+    "nepali_translation": "यदि कुनै जिल्ला, जिल्लाको अंश वा कुनै एक व्यक्तिले आफ्नो वार्षिक भूमिकर समयमा भुक्तानी गर्न नसकेमा सरकारले समय सीमा लम्ब्याउन सक्छ कि सक्दैन?",
+    "has_devanagari": true,
+    "latency_ms": 853.5
+  },
+  "LAND_180_33": {
+    "query_id": "LAND_180_33",
+    "english_query": "What legal liability applies to a person assigned to collect land revenue who willfully or with bad intent violates the law and causes loss to the government or another party?",
+    "nepali_translation": "जग्गाको राजस्व संकलन गर्न नियुक्त व्यक्तिले जानीजानी वा दुर्भावनापूर्वक कानुन उल्लंघन गरी सरकार वा अन्य पक्षलाई हानि पुर्‍याएमा कस्तो कानुनी दायित्व लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 846.9
+  },
+  "LAND_180_34": {
+    "query_id": "LAND_180_34",
+    "english_query": "Is a person allowed to farm or cultivate unregistered land on their own, and what are the exceptions?",
+    "nepali_translation": "अनापत्ति दर्ता नभएको जग्गामा व्यक्तिले आफैँ खेती गर्न पाउँछ र यसका अपवादहरू के-के हुन्?",
+    "has_devanagari": true,
+    "latency_ms": 737.5
+  },
+  "LAND_180_37": {
+    "query_id": "LAND_180_37",
+    "english_query": "What financial penalty and land sanction apply to anyone who cultivates or causes the cultivation of unregistered land without obtaining approval?",
+    "nepali_translation": "अनुमति बिना दर्ता नभएको जग्गा खेती गर्ने वा खेती गराउने व्यक्तिमा कस्तो आर्थिक जरिवाना र जग्गाको कारबाही लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 736.5
+  },
+  "LAND_180_38": {
+    "query_id": "LAND_180_38",
+    "english_query": "What court-like powers does the head of the land revenue office hold during proceedings, what happens to staff acting in bad faith, and who can overturn a seriously flawed land transfer decision before a court case is filed?",
+    "nepali_translation": "जग्गा राजस्व कार्यालयको प्रमुखले कार्यवाहीको समयमा कस्तो न्यायिक अधिकार राख्दछ, खराब नियतले काम गर्ने कर्मचारीको के हुन्छ, र अदालतमा मुद्दा दायर हुनुअघि गम्भीर त्रुटि भएको जग्गा हस्तान्तरण निर्णय कसले खारेज गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1224.8
+  },
+  "LAND_180_41": {
+    "query_id": "LAND_180_41",
+    "english_query": "What rights does a person hold over property in the capacity of its owner, subject to law?",
+    "nepali_translation": "कानुनी व्यवस्था बमोजिम सम्पत्तिको मालिकको हैसियतले व्यक्तिको के अधिकार हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 522.0
+  },
+  "LAND_180_42": {
+    "query_id": "LAND_180_42",
+    "english_query": "Can someone block a neighbor's path or drain, damage their land by building on the border, take their property, or walk into their home compound without permission?",
+    "nepali_translation": "कसैले छिमेकीको बाटो वा निकास अवरुद्ध गर्न सक्छ, सीमामा निर्माण गरेर उनीहरूको जग्गालाई क्षति पुर्‍याउन सक्छ, उनीहरूको सम्पत्ति लिन सक्छ, वा अनुमति बिना उनीहरूको घर परिसरभित्र जान सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1139.7
+  },
+  "LAND_180_45": {
+    "query_id": "LAND_180_45",
+    "english_query": "Who holds custody of ownership and possession documents for Guthi property, and what filing requirement applies to public Guthis?",
+    "nepali_translation": "गुठी सम्पत्तिको स्वामित्व र कब्जाका कागजातहरू कसको कब्जामा हुन्छन्, र सार्वजनिक गुठीहरूका लागि कुन फाइल गर्ने आवश्यकता लागू हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 747.3
+  },
+  "LAND_180_46": {
+    "query_id": "LAND_180_46",
+    "english_query": "If someone lets you enjoy the benefits and income of their property, how can you use it, what if several people share that right, and can you go to court to protect it?",
+    "nepali_translation": "यदि कसैले आफ्नो सम्पत्तिको लाभ र आम्दानी तपाईंलाई उपभोग गर्न दिन्छ भने, तपाईं त्यसको कसरी प्रयोग गर्न सक्नुहुन्छ, यदि धेरै व्यक्तिले त्यो अधिकार साझा गर्छन् भने के हुन्छ, र तपाईं यसको रक्षा गर्न अदालत जान सक्नुहुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1224.7
+  },
+  "LAND_180_49": {
+    "query_id": "LAND_180_49",
+    "english_query": "Within what timeframe must a creditor take possession of mortgaged property under a usufructuary mortgage versus a simple mortgage, and what occurs if they fail to act?",
+    "nepali_translation": "उपभोग अधिकारको ढेघर (usufructuary mortgage) र साधारण ढेघर (simple mortgage) अन्तर्गत ऋणीले धित्रा सम्पत्ति कब्जा गर्न कति समयभित्र जानुपर्छ र यदि उनीहरू असफल भए के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1076.7
+  },
+  "LAND_180_50": {
+    "query_id": "LAND_180_50",
+    "english_query": "If a lender holds mortgaged property, can they enjoy its income and benefits as their own, and what happens if the borrower interferes or the property is defective?",
+    "nepali_translation": "ऋणदाताले धित्रा सम्पत्ति राखेको अवस्थामा, के उसले त्यसको आम्दानी र फाइदा आफ्नै रूपमा उपभोग गर्न सक्छ, र यदि ऋणीले हस्तक्षेप गरेमा वा सम्पत्तिमा कुनै दोष भएमा के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1080.8
+  },
+  "LAND_180_53": {
+    "query_id": "LAND_180_53",
+    "english_query": "Under the Civil Code, what constitutes pre-emption (hak-safa) of immovable property, and who qualifies as an adjoining neighbor (sandhi-sarpan)?",
+    "nepali_translation": "दीवानी संहिता अनुसार, अचल सम्पत्तिको प्राथमिकता (हक-सफा) के हो, र कुन व्यक्तिलाई सँधिसर्पन (पड़ोसी) को रूपमा योग्य मानिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 952.0
+  },
+  "LAND_180_54": {
+    "query_id": "LAND_180_54",
+    "english_query": "When someone leases out a property or item for regular rent, what must the owner guarantee to the renter, and can consumable items be leased?",
+    "nepali_translation": "नियमित भाडामा सम्पत्ति वा वस्तु भाडामा दिँदा मालिकले भाडामा लिनेलाई के-के ग्यारेन्टी गर्नुपर्छ र उपभोग्य वस्तुहरू भाडामा दिन सकिन्छ कि?",
+    "has_devanagari": true,
+    "latency_ms": 1021.1
+  },
+  "LAND_180_57": {
+    "query_id": "LAND_180_57",
+    "english_query": "What are the maximum statutory lease durations for different categories of property, including residential, easement, industrial/infrastructure, and agricultural land, and can leases be extended?",
+    "nepali_translation": "आवासीय, सहज अधिकार, औद्योगिक/पूर्वाधार र कृषि जग्गा लगायत विभिन्न प्रकारको सम्पत्तिको अधिकतम वैधानिक भाडा अवधि कति हुन्छ र भाडा सम्झौता लम्बाइ सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 968.6
+  },
+  "LAND_180_58": {
+    "query_id": "LAND_180_58",
+    "english_query": "When a lease ends, how long does the renter have to hand the property back, in what condition must it be returned, and what happens to real estate if it is not handed over?",
+    "nepali_translation": "भाडाको अवधि समाप्त भएपछि भाडाले सम्पत्ति कति समयभित्र फिर्ता गर्नुपर्छ, कुन अवस्थामा फिर्ता गर्नुपर्छ, र यदि सम्पत्ति फिर्ता गरिएन भने के हुन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 1004.1
+  },
+  "HN_TAX_ENG_01": {
+    "query_id": "HN_TAX_ENG_01",
+    "english_query": "What is the annual turnover threshold for mandatory VAT registration under Nepal's Value Added Tax Act?",
+    "nepali_translation": "नेपालको मूल्य अभिवृद्धि कर ऐन अन्तर्गत अनिवार्य भ्याट दर्ताका लागि वार्षिक कारोबारको सीमा कति छ?",
+    "has_devanagari": true,
+    "latency_ms": 607.7
+  },
+  "HN_TAX_ENG_02": {
+    "query_id": "HN_TAX_ENG_02",
+    "english_query": "What penalty or interest applies if a taxpayer fails to file an annual income tax return on time under the Income Tax Act 2058?",
+    "nepali_translation": "आयकर ऐन २०५८ बमोजिम करदाताले वार्षिक आयकर विवरण समयमै बुझाउन असफल भएमा कस्तो दण्ड वा ब्याज लाग्छ?",
+    "has_devanagari": true,
+    "latency_ms": 726.9
+  },
+  "HN_LAB_ENG_01": {
+    "query_id": "HN_LAB_ENG_01",
+    "english_query": "How many days of paid maternity leave is a female employee entitled to under the Labour Act 2074 of Nepal?",
+    "nepali_translation": "नेपालको श्रम ऐन २०७४ अनुसार महिला कर्मचारीले कति दिनको तलब सहितको मातृत्व बिदा पाउँछिन्?",
+    "has_devanagari": true,
+    "latency_ms": 650.5
+  },
+  "HN_LAB_ENG_02": {
+    "query_id": "HN_LAB_ENG_02",
+    "english_query": "What is the statutory overtime wage rate and maximum weekly overtime hours under the Labour Act of Nepal?",
+    "nepali_translation": "नेपालको श्रम ऐन बमोजिम वैधानिक अतिरिक्त समयको ज्याला दर र अधिकतम साप्ताहिक अतिरिक्त समय कति हो?",
+    "has_devanagari": true,
+    "latency_ms": 597.0
+  },
+  "HN_COM_ENG_01": {
+    "query_id": "HN_COM_ENG_01",
+    "english_query": "What is the maximum number of shareholders permitted in a private company under the Companies Act 2063 of Nepal?",
+    "nepali_translation": "नेपालको कम्पनी ऐन २०६३ बमोजिम निजी कम्पनीमा अधिकतम कति जना शेयरधनी हुन पाउँछन्?",
+    "has_devanagari": true,
+    "latency_ms": 677.5
+  },
+  "HN_COM_ENG_02": {
+    "query_id": "HN_COM_ENG_02",
+    "english_query": "Within how many months of fiscal year-end must a public limited company hold its Annual General Meeting under the Companies Act?",
+    "nepali_translation": "सार्वजनिक कम्पनीले कम्पनी ऐन बमोजिम आफ्नो वार्षिक साधारण सभा आर्थिक वर्षको अन्त्यबाट कति महिनाभित्र राख्नुपर्ने?",
+    "has_devanagari": true,
+    "latency_ms": 701.9
+  },
+  "HN_CON_ENG_01": {
+    "query_id": "HN_CON_ENG_01",
+    "english_query": "Under Article 133 of the Constitution of Nepal, what extraordinary writs can the Supreme Court issue?",
+    "nepali_translation": "नेपालको संविधानको १३३ मा सर्वोच्च अदालतले कस्ता असाधारण रिट जारी गर्न सक्छ?",
+    "has_devanagari": true,
+    "latency_ms": 484.4
+  },
+  "HN_CON_ENG_02": {
+    "query_id": "HN_CON_ENG_02",
+    "english_query": "Within how many days must a proclamation of a state of emergency be approved by the Federal Parliament under the Constitution of Nepal?",
+    "nepali_translation": "नेपालको संविधान अनुसार राष्ट्रिय आपत्कालीन अवस्थाको घोषणा संघीय संसदद्वारा कति दिनभित्र अनुमोदन गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 632.9
+  },
+  "HN_IMM_ENG_01": {
+    "query_id": "HN_IMM_ENG_01",
+    "english_query": "What is the maximum number of days a foreign national can stay in Nepal on a tourist visa in a single visa year under Immigration Rules?",
+    "nepali_translation": "आप्रवासन नियमअनुसार विदेशी नागरिकले एक भिसा वर्षमा पर्यटक भिसामा नेपालमा अधिकतम कति दिन बस्न पाउँछन्?",
+    "has_devanagari": true,
+    "latency_ms": 693.4
+  },
+  "HN_IMM_ENG_02": {
+    "query_id": "HN_IMM_ENG_02",
+    "english_query": "What legal penalties and deportation procedures apply to visa overstay under Nepal's Immigration Act 2049?",
+    "nepali_translation": "नेपालको अध्यागमन ऐन २०४९ बमोजिम भिसा बढी समयसम्म बस्ने (ओभरस्टे) का लागि कस्ता कानुनी दण्ड र निष्कासन प्रक्रियाहरू लागू हुन्छन्?",
+    "has_devanagari": true,
+    "latency_ms": 979.2
+  },
+  "HN_CRP_ENG_01": {
+    "query_id": "HN_CRP_ENG_01",
+    "english_query": "Within how many hours of arrest must police present a suspect before the adjudicating authority under the National Criminal Procedure Code 2074?",
+    "nepali_translation": "राष्ट्रिय फौजदारी कार्यविधि संहिता २०७४ बमोजिम गिरफ्तारी भएको कति घण्टाभित्र प्रहरीले शंकास्पद व्यक्तिलाई न्यायिक निकायसमक्ष पेश गर्नुपर्छ?",
+    "has_devanagari": true,
+    "latency_ms": 831.5
+  },
+  "HN_CRP_ENG_02": {
+    "query_id": "HN_CRP_ENG_02",
+    "english_query": "What is the maximum number of days a suspect can be kept in police custody remand during investigation under Nepal's Criminal Procedure Code?",
+    "nepali_translation": "नेपालको फौजदारी कार्यविधि संहिता अनुसार अनुसन्धानको क्रममा शंकास्पद व्यक्तिलाई प्रहरी हिरासतमा अधिकतम कति दिनसम्म राख्न सकिन्छ?",
+    "has_devanagari": true,
+    "latency_ms": 770.6
+  }
+}

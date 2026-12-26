@@ -14,10 +14,11 @@ from backend.schemas import (
     ChatRequest, ChatResponse,
     FeedbackRequest, FeedbackResponse,
     SessionHistoryResponse, MessageHistoryItem, Citation,
-    DraftRequest, DraftResponse, ProceduralGuide
+    DraftRequest, DraftResponse, ProceduralGuide,
+    TranslateRequest, TranslateResponse
 )
-from backend.database import log_query, save_feedback, get_session_history, get_stats
-from backend.rag_service import query_rag_pipeline, get_chroma_collection
+from backend.database import log_query, log_domain_override, save_feedback, get_session_history, get_stats
+from backend.rag_service import query_rag_pipeline, get_chroma_collection, translate_answer_text
 from backend.draft_generator import generate_legal_draft
 
 app = FastAPI(
@@ -56,7 +57,10 @@ def on_startup():
 def read_root():
     index_file = os.path.join(DIST_DIR, "index.html")
     if os.path.exists(index_file):
-        return FileResponse(index_file)
+        return FileResponse(
+            index_file,
+            headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+        )
     return {
         "project": "NyayaSathi",
         "description": "Bilingual Nepalese Legal Assistant RAG API",
@@ -177,6 +181,21 @@ def chat_endpoint(request: ChatRequest):
         latency_ms=result["latency_ms"]
     )
     
+    # Log manual-domain override against router prediction for disagreement tracking
+    req_dom = (request.domain or "auto").lower()
+    if req_dom in {"criminal", "family", "land"}:
+        router_pred = result.get("router_predicted_domain")
+        log_domain_override(
+            query_id=query_id,
+            session_id=session_id,
+            query=result["query"],
+            manual_domain=req_dom,
+            router_predicted_domain=router_pred,
+            router_confidence=result.get("router_confidence"),
+            router_method=result.get("router_method"),
+            disagreed=bool(router_pred and router_pred != req_dom),
+        )
+    
     citations_models = [Citation(**c) for c in result["citations"]]
     guide_model = ProceduralGuide(**result["procedural_guide"]) if result.get("procedural_guide") else None
     
@@ -192,8 +211,38 @@ def chat_endpoint(request: ChatRequest):
         warning_message=result["warning_message"],
         relevance_score=result["relevance_score"],
         post_similarity_score=result["post_similarity_score"],
-        latency_ms=result["latency_ms"]
+        latency_ms=result["latency_ms"],
+        is_abstention=bool(result.get("is_abstention", False)),
+        degeneration_flagged=bool(result.get("degeneration_flagged", False)),
+        allow_draft=bool(result.get("allow_draft", not result.get("is_abstention", False))),
+        requested_domain=req_dom,
+        router_predicted_domain=result.get("router_predicted_domain"),
+        router_confidence=result.get("router_confidence"),
+        domain_mismatch=bool(result.get("domain_mismatch", False)),
+        suggested_domain=result.get("suggested_domain"),
     )
+
+@app.post("/api/translate", response_model=TranslateResponse)
+def translate_endpoint(request: TranslateRequest):
+    """Translates an existing assistant answer between English and Nepali locally without re-running RAG."""
+    if not request.text.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Text to translate cannot be empty."
+        )
+    if request.target_lang.strip().lower() not in {"en", "ne"}:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="target_lang must be 'en' or 'ne'."
+        )
+    try:
+        result = translate_answer_text(request.text, request.target_lang)
+        return TranslateResponse(**result)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Translation failed: {str(e)}"
+        )
 
 @app.post("/api/generate_draft", response_model=DraftResponse)
 def create_draft(request: DraftRequest):

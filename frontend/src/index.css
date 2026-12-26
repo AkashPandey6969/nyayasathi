@@ -528,6 +528,50 @@ body, html, #root {
   color: var(--danger);
 }
 
+.refusal-card {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.domain-switch-banner {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.82rem;
+}
+
+.domain-switch-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.domain-switch-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.domain-switch-btn:hover {
+  background: #1d4ed8;
+}
+
 .citations-panel {
   margin-top: 16px;
   padding-top: 14px;
@@ -1122,5 +1166,49 @@ body, html, #root {
   gap: 8px;
   font-size: 0.85rem;
   color: #64748b;
+}
+
+/* Official Nepal Emergency Helplines Strip */
+.emergency-helpline-strip {
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #991b1b;
+  line-height: 1.4;
+}
+
+.helpline-label {
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.helpline-link {
+  color: #b91c1c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.helpline-link:hover {
+  color: #7f1d1d;
+  text-decoration: underline;
+}
+
+.helpline-dot {
+  color: #f87171;
+  user-select: none;
+}
+
+.tool-btn.active-speaking {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #1d4ed8;
 }
 

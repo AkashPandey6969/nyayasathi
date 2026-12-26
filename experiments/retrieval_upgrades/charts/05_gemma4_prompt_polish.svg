@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="940" height="430" fill="#FFFFFF" rx="8"/>
+  <rect x="0.5" y="0.5" width="939" height="429" fill="none" stroke="#E2E8F0" rx="8"/>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0F172A">Gemma 4 2×2 Ablation: Prompt (V1 vs. V2) × Retrieval (Orig vs. F_dual_rerank)</text>
+  <text x="28" y="54" font-size="12" fill="#64748B">gemma4:e4b-it-qat (think=False, temp=0.1, num_ctx=6144) on all 180 queries — V2 regressed lang match!</text>
+  <rect x="68" y="64" width="12" height="12" fill="#64748B" rx="2"/>
+  <text x="85" y="74" font-size="11.5" fill="#334155">V1 + Orig Ctx</text>
+  <rect x="263" y="64" width="12" height="12" fill="#DC2626" rx="2"/>
+  <text x="280" y="74" font-size="11.5" fill="#334155">V2 + Orig Ctx</text>
+  <rect x="458" y="64" width="12" height="12" fill="#F59E0B" rx="2"/>
+  <text x="475" y="74" font-size="11.5" fill="#334155">V2 + Win Ctx</text>
+  <rect x="653" y="64" width="12" height="12" fill="#059669" rx="2"/>
+  <text x="670" y="74" font-size="11.5" fill="#334155">V1 + Win Ctx ★</text>
+  <line x1="68" y1="364.0" x2="912" y2="364.0" stroke="#E2E8F0"/>
+  <text x="60" y="368.0" text-anchor="end" font-size="11" fill="#64748B">0%</text>
+  <line x1="68" y1="310.4" x2="912" y2="310.4" stroke="#E2E8F0"/>
+  <text x="60" y="314.4" text-anchor="end" font-size="11" fill="#64748B">20%</text>
+  <line x1="68" y1="256.8" x2="912" y2="256.8" stroke="#E2E8F0"/>
+  <text x="60" y="260.8" text-anchor="end" font-size="11" fill="#64748B">40%</text>
+  <line x1="68" y1="203.2" x2="912" y2="203.2" stroke="#E2E8F0"/>
+  <text x="60" y="207.2" text-anchor="end" font-size="11" fill="#64748B">60%</text>
+  <line x1="68" y1="149.6" x2="912" y2="149.6" stroke="#E2E8F0"/>
+  <text x="60" y="153.6" text-anchor="end" font-size="11" fill="#64748B">80%</text>
+  <line x1="68" y1="96.0" x2="912" y2="96.0" stroke="#E2E8F0"/>
+  <text x="60" y="100.0" text-anchor="end" font-size="11" fill="#64748B">100%</text>
+  <line x1="68" y1="364" x2="912" y2="364" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="84.5" y="116.7" width="25.4" height="247.3" fill="#64748B" rx="2"/>
+  <text x="97.2" y="112.7" text-anchor="middle" font-size="9" fill="#334155">92%</text>
+  <rect x="111.9" y="126.3" width="25.4" height="237.7" fill="#DC2626" rx="2"/>
+  <text x="124.6" y="122.3" text-anchor="middle" font-size="9" fill="#334155">89%</text>
+  <rect x="139.3" y="124.2" width="25.4" height="239.8" fill="#F59E0B" rx="2"/>
+  <text x="152.0" y="120.2" text-anchor="middle" font-size="9" fill="#334155">89%</text>
+  <rect x="166.8" y="113.3" width="25.4" height="250.7" fill="#059669" rx="2"/>
+  <text x="179.5" y="109.3" text-anchor="middle" font-size="9" fill="#334155">94%</text>
+  <text x="138.3" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Gold Sim</text>
+  <rect x="225.1" y="136.7" width="25.4" height="227.3" fill="#64748B" rx="2"/>
+  <text x="237.9" y="132.7" text-anchor="middle" font-size="9" fill="#334155">85%</text>
+  <rect x="252.6" y="131.3" width="25.4" height="232.7" fill="#DC2626" rx="2"/>
+  <text x="265.3" y="127.3" text-anchor="middle" font-size="9" fill="#334155">87%</text>
+  <rect x="280.0" y="127.9" width="25.4" height="236.1" fill="#F59E0B" rx="2"/>
+  <text x="292.7" y="123.9" text-anchor="middle" font-size="9" fill="#334155">88%</text>
+  <rect x="307.4" y="135.9" width="25.4" height="228.1" fill="#059669" rx="2"/>
+  <text x="320.1" y="131.9" text-anchor="middle" font-size="9" fill="#334155">85%</text>
+  <text x="279.0" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Post-Sim</text>
+  <rect x="365.8" y="104.9" width="25.4" height="259.1" fill="#64748B" rx="2"/>
+  <text x="378.5" y="100.9" text-anchor="middle" font-size="9" fill="#334155">97%</text>
+  <rect x="393.2" y="207.7" width="25.4" height="156.3" fill="#DC2626" rx="2"/>
+  <text x="406.0" y="203.7" text-anchor="middle" font-size="9" fill="#334155">58%</text>
+  <rect x="420.7" y="218.1" width="25.4" height="145.9" fill="#F59E0B" rx="2"/>
+  <text x="433.4" y="214.1" text-anchor="middle" font-size="9" fill="#334155">54%</text>
+  <rect x="448.1" y="104.9" width="25.4" height="259.1" fill="#059669" rx="2"/>
+  <text x="460.8" y="100.9" text-anchor="middle" font-size="9" fill="#334155">97%</text>
+  <text x="419.7" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Lang Match</text>
+  <rect x="506.5" y="359.5" width="25.4" height="4.5" fill="#64748B" rx="2"/>
+  <text x="519.2" y="355.5" text-anchor="middle" font-size="9" fill="#334155">2%</text>
+  <rect x="533.9" y="338.7" width="25.4" height="25.3" fill="#DC2626" rx="2"/>
+  <text x="546.6" y="334.7" text-anchor="middle" font-size="9" fill="#334155">9%</text>
+  <rect x="561.3" y="343.1" width="25.4" height="20.9" fill="#F59E0B" rx="2"/>
+  <text x="574.0" y="339.1" text-anchor="middle" font-size="9" fill="#334155">8%</text>
+  <rect x="588.8" y="361.0" width="25.4" height="3.0" fill="#059669" rx="2"/>
+  <text x="601.5" y="357.0" text-anchor="middle" font-size="9" fill="#334155">1%</text>
+  <text x="560.3" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Sec Leak ↓</text>
+  <rect x="647.1" y="364.0" width="25.4" height="0.0" fill="#64748B" rx="2"/>
+  <text x="659.9" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <rect x="674.6" y="364.0" width="25.4" height="0.0" fill="#DC2626" rx="2"/>
+  <text x="687.3" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <rect x="702.0" y="364.0" width="25.4" height="0.0" fill="#F59E0B" rx="2"/>
+  <text x="714.7" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <rect x="729.4" y="364.0" width="25.4" height="0.0" fill="#059669" rx="2"/>
+  <text x="742.1" y="360.0" text-anchor="middle" font-size="9" fill="#334155">0%</text>
+  <text x="701.0" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Ungrounded# ↓</text>
+  <rect x="787.8" y="251.1" width="25.4" height="112.9" fill="#64748B" rx="2"/>
+  <text x="800.5" y="247.1" text-anchor="middle" font-size="9" fill="#334155">42%</text>
+  <rect x="815.2" y="251.1" width="25.4" height="112.9" fill="#DC2626" rx="2"/>
+  <text x="828.0" y="247.1" text-anchor="middle" font-size="9" fill="#334155">42%</text>
+  <rect x="842.7" y="264.7" width="25.4" height="99.3" fill="#F59E0B" rx="2"/>
+  <text x="855.4" y="260.7" text-anchor="middle" font-size="9" fill="#334155">37%</text>
+  <rect x="870.1" y="274.7" width="25.4" height="89.3" fill="#059669" rx="2"/>
+  <text x="882.8" y="270.7" text-anchor="middle" font-size="9" fill="#334155">33%</text>
+  <text x="841.7" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">Miss Abstain</text>
+</svg>

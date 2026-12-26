@@ -1,5 +1,3 @@
-# nyayasathi
-ai powered legal assistance for nepal
 # NyayaSathi — Domain-Based Bilingual Legal Assistant for Nepal
 
 **NyayaSathi** is a local-first, bilingual (**Nepali** and **English**) Retrieval-Augmented Generation (RAG) legal assistant covering **Criminal Law**, **Family & Civil Law**, and **Land Law** in Nepal. Users can ask legal questions in everyday Nepali or English and receive clear, point-to-point answers backed by verified **Act, Chapter, and Section** citations drawn directly from official Nepal Law Commission statutes.
@@ -249,3 +247,14 @@ nyayasathi/
 - **Latency on 6 GB VRAM:** Running embeddings and reranker on CPU preserves VRAM for `gemma4` (`~1.8 GiB` free), resulting in `~16–35 s` end-to-end latency locally (LLM generation itself is `~1.5 s`).
 - **Evaluation pending:** Held-out `data/eval_set_test.json` remains untouched for final evaluation, alongside manual verification / blind audit scoring.
 - **Future scope:** Criminal Procedure Code 2074, Supreme Court judgment case-similarity search, streaming responses, and Docker packaging.
+
+---
+
+## Team
+
+- **Akash Pandey** (`SEC079BCT005`)
+- **Arati Paudel** (`SEC079BCT008`)
+- **Mohit Bhatta** (`SEC079BCT020`)
+- **Shristi Shahi** (`SEC079BCT030`)
+
+*Department of Electronics and Computer Engineering, Sagarmatha Engineering College (Tribhuvan University, IOE), Sanepa, Lalitpur, Nepal.*

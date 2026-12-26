@@ -32,6 +32,14 @@ class ChatResponse(BaseModel):
     relevance_score: Optional[float] = None
     post_similarity_score: Optional[float] = None
     latency_ms: int
+    is_abstention: bool = False
+    degeneration_flagged: bool = False
+    allow_draft: bool = True
+    requested_domain: Optional[str] = "auto"
+    router_predicted_domain: Optional[str] = None
+    router_confidence: Optional[float] = None
+    domain_mismatch: bool = False
+    suggested_domain: Optional[str] = None
 
 class FeedbackRequest(BaseModel):
     query_id: int = Field(..., description="The query ID from ChatResponse")
@@ -69,3 +77,13 @@ class DraftResponse(BaseModel):
     target_authority: str
     statutory_grounds: List[str]
     draft_text: str
+
+class TranslateRequest(BaseModel):
+    text: str = Field(..., description="Exact assistant answer text to translate")
+    target_lang: str = Field(..., description="Target language: 'ne' (Nepali) or 'en' (English)")
+
+class TranslateResponse(BaseModel):
+    translated_text: str
+    source_lang: str
+    target_lang: str
+    latency_ms: int

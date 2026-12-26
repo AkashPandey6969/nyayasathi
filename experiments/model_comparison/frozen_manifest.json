@@ -1,0 +1,47 @@
+{
+  "created_at_utc": "2026-12-19T03:06:51.774446+00:00",
+  "source_audit_csv": "output/faithfulness_audit_30.csv",
+  "source_audit_csv_sha256": "0e5e5f2c02cc218998ab252010a855170cb614b3334e2f5aac2fe0ed547fe160",
+  "source_details_json": "output/llm_eval_test_qwen_details.json",
+  "source_details_json_sha256": "dedb70f3206aa2475ba75f09f30b691e627ac1b6e7f628b69f672cf217b47226",
+  "source_rag_service_sha256": "799cc45994b10c64e4fd232c4cac21ff8dbcec82145706c61da215a6070f2072",
+  "prompt_template_sha256": "adb12ca77e2d7cbd196831fa807d5c2398b1a17814d18c88aaec7e1500a8db7f",
+  "prompt_template": "You are an expert Nepalese legal assistant. You are given a context of extracted legal text to answer the user's question.\n\nCRITICAL INSTRUCTIONS:\n1. You MUST answer the question using ONLY the provided context.\n2. DO NOT hallucinate or make up laws.\n3. DO NOT mention Act names, Chapter numbers, or Section (दफा) numbers in your response. Citations will be provided automatically by our system. Just explain the legal concept and answer accurately in the user's language (Nepali if asked in Nepali, English if asked in English).\n4. If the context does not contain the answer, say \"I cannot find the answer in the provided legal text.\"\n\nContext:\n{context}\n\nQuestion:\n{question}\n\nAnswer:",
+  "output_jsonl": "experiments/model_comparison/frozen_inputs_30.jsonl",
+  "output_jsonl_sha256": "7f520a0ebdfc5c427834728468388bd1cb19338c31e5c871bc767f47968ad04c",
+  "record_count": 30,
+  "languages": {
+    "english": 13,
+    "nepali": 17
+  },
+  "domains": {
+    "criminal": 10,
+    "family": 11,
+    "land": 9
+  },
+  "context_chars_min": 893,
+  "context_chars_max": 5255,
+  "prompt_chars_min": 1631,
+  "prompt_chars_max": 5997,
+  "discrepancies_vs_gemini_details": [
+    {
+      "query_id": "FAM_NEP_PL_06",
+      "qwen_ctx_chars": 2577,
+      "gemini_ctx_chars": 1791,
+      "qwen_citations": [
+        "children's act 075 | दफा ९.",
+        "मुलुकी देवानी संहिता ऐन, २०७४ | दफा ९.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा २१२.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा ३००.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा ४५."
+      ],
+      "gemini_citations": [
+        "children's act 075 | दफा ९.",
+        "मुलुकी देवानी संहिता ऐन, २०७४ | दफा ९.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा २८.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा ३००.",
+        "मुलुकी अपराध संहिता ऐन, २०७४ | दफा २१२."
+      ]
+    }
+  ]
+}

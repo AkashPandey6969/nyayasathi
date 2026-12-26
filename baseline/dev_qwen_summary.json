@@ -1,0 +1,97 @@
+{
+  "benchmark_file": "data/eval_set_dev.json",
+  "retrieval_mode": "hybrid_federated",
+  "provider_requested": "ollama",
+  "top_k": 5,
+  "pre_guard_threshold": 0.6,
+  "total_queries_evaluated": 58,
+  "in_domain_queries": 36,
+  "control_queries": 10,
+  "hard_negative_queries": 12,
+  "metrics": {
+    "domain_routing_accuracy_pct": 100.0,
+    "recall_at_1_pct": 55.56,
+    "recall_at_3_pct": 63.89,
+    "recall_at_5_pct": 69.44,
+    "mrr": 0.6144,
+    "citation_strict_accuracy_pct": 72.22,
+    "section_hit_rate_pct": 72.22,
+    "pre_guard_legal_sensitivity_pct": 94.44,
+    "pre_guard_control_specificity_pct": 90.0,
+    "pre_guard_hard_negative_specificity_pct": 16.67,
+    "pre_guard_all_negative_specificity_pct": 50.0,
+    "mean_semantic_similarity": 0.8699,
+    "mean_post_similarity": 0.8533,
+    "post_guard_drift_count": 0,
+    "output_language_match_pct": 82.35,
+    "citation_integrity_no_inline_leak_pct": 67.65,
+    "mean_latency_ms": 5907.6,
+    "median_latency_ms": 4917.2
+  },
+  "domain_breakdown": {
+    "criminal": {
+      "total": 12,
+      "citation_accuracy": 75.0,
+      "section_hit_rate": 75.0,
+      "recall_at_5": 75.0,
+      "mrr": 0.75,
+      "mean_similarity": 0.883
+    },
+    "family": {
+      "total": 12,
+      "citation_accuracy": 66.7,
+      "section_hit_rate": 66.7,
+      "recall_at_5": 66.7,
+      "mrr": 0.5625,
+      "mean_similarity": 0.888
+    },
+    "land": {
+      "total": 12,
+      "citation_accuracy": 75.0,
+      "section_hit_rate": 75.0,
+      "recall_at_5": 66.7,
+      "mrr": 0.5306,
+      "mean_similarity": 0.837
+    }
+  },
+  "language_breakdown": {
+    "nepali": {
+      "total": 18,
+      "citation_accuracy": 77.8,
+      "recall_at_5": 72.2,
+      "mrr": 0.6759,
+      "output_language_match_pct": 100.0,
+      "mean_similarity": 0.876
+    },
+    "english": {
+      "total": 18,
+      "citation_accuracy": 66.7,
+      "recall_at_5": 66.7,
+      "mrr": 0.5528,
+      "output_language_match_pct": 62.5,
+      "mean_similarity": 0.863
+    }
+  },
+  "style_breakdown": {
+    "standard": {
+      "total": 18,
+      "domain_routing_accuracy": 100.0,
+      "pre_guard_sensitivity": 88.9,
+      "citation_accuracy": 61.1,
+      "section_hit_rate": 61.1,
+      "recall_at_5": 61.1,
+      "mrr": 0.5833,
+      "mean_similarity": 0.864
+    },
+    "plain_language": {
+      "total": 18,
+      "domain_routing_accuracy": 100.0,
+      "pre_guard_sensitivity": 100.0,
+      "citation_accuracy": 83.3,
+      "section_hit_rate": 83.3,
+      "recall_at_5": 77.8,
+      "mrr": 0.6454,
+      "mean_similarity": 0.875
+    }
+  }
+}

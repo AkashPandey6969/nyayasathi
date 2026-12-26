@@ -1,0 +1,259 @@
+{
+  "timestamp": "2026-12-17",
+  "git_head_short": "c11f624",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9",
+  "pytorch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "embedding_model": "intfloat/multilingual-e5-large",
+  "default_ollama_model": "qwen2.5:3b",
+  "ollama_url_default": "http://localhost:11434/api/generate",
+  "gemini_fallback_order": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.8-flash",
+    "gemini-2.5-flash"
+  ],
+  "default_top_k": 5,
+  "default_retrieval_mode": "hybrid_federated",
+  "pre_llm_guard_threshold": 0.6,
+  "post_llm_guard_threshold": 0.5,
+  "prompt_template": "You are an expert Nepalese legal assistant. You are given a context of extracted legal text to answer the user's question.\n\nCRITICAL INSTRUCTIONS:\n1. You MUST answer the question using ONLY the provided context.\n2. DO NOT hallucinate or make up laws.\n3. DO NOT mention Act names, Chapter numbers, or Section (दफा) numbers in your response. Citations will be provided automatically by our system. Just explain the legal concept and answer accurately in the user's language (Nepali if asked in Nepali, English if asked in English).\n4. If the context does not contain the answer, say \"I cannot find the answer in the provided legal text.\"\n\nContext:\n{context}\n\nQuestion:\n{question}\n\nAnswer:",
+  "package_count": 147,
+  "checksums": {
+    "pdf_files/15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv.pdf": {
+      "bytes": 576840,
+      "sha256": "3ac3ae4220846b734662e972208e71da43896bd80d34259c5db8a324e6982400"
+    },
+    "pdf_files/6.भम_समबनध_ऐन_२०२१.pdf": {
+      "bytes": 1132371,
+      "sha256": "0decacc9d31ba422adfad3f1223fb310adea585ec1a61f918292e53bfd8a1611"
+    },
+    "pdf_files/children's act 075.pdf": {
+      "bytes": 1303117,
+      "sha256": "4f0ed557f959fc0bf704e813a0d04458d11560c9c4ce7b8cd00b73a7519612d1"
+    },
+    "pdf_files/civil_code_1st_amendment_en.pdf": {
+      "bytes": 1036137,
+      "sha256": "3b127de8ae66f136b146e2155be2185a094890394dde19fc90ea26d422f6f4f2"
+    },
+    "pdf_files/land acqusition acr 034.pdf": {
+      "bytes": 261036,
+      "sha256": "0ae70a3c6a9228d14e983273e17f53a714ecd982e78d92556a844f126bf83e7c"
+    },
+    "pdf_files/land revenue act 034.pdf": {
+      "bytes": 598549,
+      "sha256": "e6e5a99a489ba047d4f8623717d2d8f614d56ab086ffb9b99a2bc09f044c3fb9"
+    },
+    "pdf_files/parmad.pdf": {
+      "bytes": 1139082,
+      "sha256": "7fe2a21729f4432790909188bbfe2fffddc22163ba4a4974c4da0d60ca2a834c"
+    },
+    "pdf_files/मुलुकी-अपराध-संहिता-ऐन-२०७४.pdf": {
+      "bytes": 1503040,
+      "sha256": "f9e905a2686b339d9b5c8e0e76de403c9251744d8ae0c97679d2f57fffe12e01"
+    },
+    "pdf_files/मुलुकी_देवानी_(संहिता) ऐन,_२०७४.pdf": {
+      "bytes": 2699839,
+      "sha256": "698ec194d9018f33a8005103afb84da33d8cd66c3a03ae3322fdc7961043b21a"
+    },
+    "txt_files/15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv.txt": {
+      "bytes": 46526,
+      "sha256": "7237d856f7f31aaa911e42fc13a09d1232e04a7a6780825787bc68ee083c4ee6"
+    },
+    "txt_files/6.भम_समबनध_ऐन_२०२१.txt": {
+      "bytes": 206722,
+      "sha256": "a5f98f600a7305b99e27141f7260753c37abd16e4c0642b57862d084cd329e34"
+    },
+    "txt_files/children's act 075.txt": {
+      "bytes": 172849,
+      "sha256": "81eb74d3213b390356303abe5fb67a362c6281483ec1a354b04399d0f11a0d3c"
+    },
+    "txt_files/cleaning_log.txt": {
+      "bytes": 1208,
+      "sha256": "00160d81c57fc94c1699b12d94df242553aea04cf63ed9fc12aecf008b457c96"
+    },
+    "txt_files/extraction_log.txt": {
+      "bytes": 1150,
+      "sha256": "ed97a87ebd0332d9373f25b30ccbbc797453938ae800d0dee202261f46c167d5"
+    },
+    "txt_files/land acqusition acr 034.txt": {
+      "bytes": 34458,
+      "sha256": "0b9df10c2d1e9d1dff6da3cf02f5db7d7bc575faadd413a3f4eadc1286913d69"
+    },
+    "txt_files/land revenue act 034.txt": {
+      "bytes": 83126,
+      "sha256": "fba7878d890c675baa482f9c3bd08f4d2bcf32c5c37dd5f9e60161213470fb37"
+    },
+    "txt_files/parmad.txt": {
+      "bytes": 90323,
+      "sha256": "4b77f3e8db87f052b56dc920aa1ab5b8c385ea5668cbd626a322399529c40a1f"
+    },
+    "txt_files/मुलुकी-अपराध-संहिता-ऐन-२०७४.txt": {
+      "bytes": 211506,
+      "sha256": "0a818427d21fbc6606dd0fa0a4ebbdb04c99a1da6ddfab0dd9dd99e6ffc8eba6"
+    },
+    "txt_files/मुलुकी_देवानी_(संहिता) ऐन,_२०७४.txt": {
+      "bytes": 435028,
+      "sha256": "bcc241e2a48f2237e2d91808f5123b2b6726d10cc146a3ce86a872730dbef319"
+    },
+    "data/criminal/parmad_cleaned.txt": {
+      "bytes": 84967,
+      "sha256": "0ff8568db66932e8318f540cd98283b133d5d4fdf1efc03c7c5fdee208762953"
+    },
+    "data/criminal/मुलुकी-अपराध-संहिता-ऐन-२०७४_cleaned.txt": {
+      "bytes": 510848,
+      "sha256": "ff97aa1435eb94fe1b9c35f9a0d861711b97997cf6b95529268fd175eb0284f7"
+    },
+    "data/family/15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv_cleaned.txt": {
+      "bytes": 40507,
+      "sha256": "ac241b2559378fdd9fc946aac10dca3d7c1135e936d99b137bd4a0c3ca45a354"
+    },
+    "data/family/children's act 075_cleaned.txt": {
+      "bytes": 174636,
+      "sha256": "aa1a6504c2101eae911cc8284d5c018ba4b652bc93ffa0da7f14bb0276ca89aa"
+    },
+    "data/family/मुलुकी_देवानी_(संहिता) ऐन,_२०७४_cleaned.txt": {
+      "bytes": 1127043,
+      "sha256": "50292e07ffdb440e5345e0e958c395705afc388a6b2ae264d1b6dd7dc7bb7782"
+    },
+    "data/land/6.भम_समबनध_ऐन_२०२१_cleaned.txt": {
+      "bytes": 194053,
+      "sha256": "ccb27649eccca68b14f284a64c95c130f28b22d326c2a59ec38b37e32189c617"
+    },
+    "data/land/land acqusition acr 034_cleaned.txt": {
+      "bytes": 83132,
+      "sha256": "1fde47b7d27952b69608273e17462cb0f42f3e24c604faf0b26d506551b2dbe2"
+    },
+    "data/land/land revenue act 034_cleaned.txt": {
+      "bytes": 78150,
+      "sha256": "c91aaed82b14ff9d89f2c6915ca62569e93d009cbbbf2584599de28054d07b6a"
+    },
+    "jsonl_files/15.घरेलु हिंसा (कसूर र सजाय) ऐन, २०६६_vq6r3kv_segmented.jsonl": {
+      "bytes": 53318,
+      "sha256": "688f310926e630b39af76d659e07a3a8c15b30d0b842916626634c99983a4e15"
+    },
+    "jsonl_files/6.भम_समबनध_ऐन_२०२१_segmented.jsonl": {
+      "bytes": 297426,
+      "sha256": "cd1f93f5fa248f90969338731230764537cdbcebda138ab53b4c916e0ae490f7"
+    },
+    "jsonl_files/children's act 075_segmented.jsonl": {
+      "bytes": 289535,
+      "sha256": "69993976d4419da106a15e28955edaf66dac902057c997fb2e3357e3e6a11b3c"
+    },
+    "jsonl_files/land acqusition acr 034_segmented.jsonl": {
+      "bytes": 62036,
+      "sha256": "6900262221b1447bb072f6fd0c55255d41256aad2d34be752b75003f0ffed8e3"
+    },
+    "jsonl_files/land revenue act 034_segmented.jsonl": {
+      "bytes": 109423,
+      "sha256": "d2c08a341f64a42232f7dcb240c3998d33757ff76c880883f8a9e24f28201ff8"
+    },
+    "jsonl_files/parmad_segmented.jsonl": {
+      "bytes": 119143,
+      "sha256": "74ea07c83d3990437811b1e08caf6e6bf512b7e6866201303f76661f0e797ec2"
+    },
+    "jsonl_files/मुलुकी-अपराध-संहिता-ऐन-२०७४_segmented.jsonl": {
+      "bytes": 366459,
+      "sha256": "23834393c862f7a524219d06643cef2164fba6c228cbe6b849a53b3ea92c2899"
+    },
+    "jsonl_files/मुलुकी_देवानी_(संहिता) ऐन,_२०७४_segmented.jsonl": {
+      "bytes": 794459,
+      "sha256": "fcf475dac8817a63567c7deb027bbcfeae2344d1089b4e6a2ce6911ba15f0f60"
+    },
+    "output/criminal_chunks.json": {
+      "bytes": 767422,
+      "sha256": "f7fe2cd93435606621caa17cecd916798955df0f52cc180c63bba76656747797"
+    },
+    "output/family_chunks.json": {
+      "bytes": 1735480,
+      "sha256": "4360a29829671cd920e78cb336ccfba8f806048c19767cfc277c79ddea2f0fee"
+    },
+    "output/land_chunks.json": {
+      "bytes": 590366,
+      "sha256": "97c9ae3dff9326cf3d45dce4e231b02b88ff152ed3439f9c2996cd81cbbfdbb2"
+    },
+    "data/eval_set_18.json": {
+      "bytes": 16892,
+      "sha256": "c06c7db9840c16c22cbd32daf85ef39c5bcd3af11e45ead5bd98dc5669b19a6f"
+    },
+    "data/eval_set_90.json": {
+      "bytes": 74514,
+      "sha256": "dcf8085de289a5a2b4d14c07021af1329a7081198a09ac26829d60d4fcf082ff"
+    },
+    "data/eval_set_dev.json": {
+      "bytes": 42954,
+      "sha256": "ce7e7bc7b18bd7eb3abd837cc8f0d44668deec5726f14a3472cacc3d6a0fd025"
+    },
+    "data/eval_set_test.json": {
+      "bytes": 41635,
+      "sha256": "a68d1775a97203219576b27893fb646495f87cc85779e63185c30e9a172e6e45"
+    },
+    "data/hard_negatives_24.json": {
+      "bytes": 9859,
+      "sha256": "10c69ab1702e9a7c96e170b2c9ddff2810114701d9c709b479fae30e7e8bec6c"
+    },
+    "chroma_db_data/chroma.sqlite3": {
+      "bytes": 26042368,
+      "sha256": "705304341297d5acd36af858d4f10df4496406f6b03fa824622fc93600cd74f7"
+    },
+    "nyayasathi.db": {
+      "bytes": 200704,
+      "sha256": "fa48bfc973ac0b302211e3a2b8e6dd8632e7e1052f278e45beb63ca464bdd08f"
+    },
+    "backend/app.py": {
+      "bytes": 9236,
+      "sha256": "fbb1c6acee1151ca2e6025f0f364b074793c5017fc9b647e75a1016ea26937fe"
+    },
+    "backend/bm25_retriever.py": {
+      "bytes": 5319,
+      "sha256": "ab0626965b312d683e70ebcc7c0ccc8fa7cf384fdd58f5b5f2a846a1627a9ae8"
+    },
+    "backend/database.py": {
+      "bytes": 4873,
+      "sha256": "50877cd8ed6a62850386839e3f3e618d154c3be22325dcd25af5ee2f3a4d1a83"
+    },
+    "backend/domain_router.py": {
+      "bytes": 8224,
+      "sha256": "5e26262ed6ce9794e3b2b645b66c490111ff5a7ecbdd559d9e054d8c2279f198"
+    },
+    "backend/draft_generator.py": {
+      "bytes": 9008,
+      "sha256": "431116cce9657a15cd0aa7fdb0f7063706c2412bc1152b317e4af5a195db951a"
+    },
+    "backend/nepali_text_cleaner.py": {
+      "bytes": 27282,
+      "sha256": "b121360e083f76af68f2f84bfe0c3871edcfefbe8d96b9050be346b981bb823b"
+    },
+    "backend/rag_service.py": {
+      "bytes": 27184,
+      "sha256": "799cc45994b10c64e4fd232c4cac21ff8dbcec82145706c61da215a6070f2072"
+    },
+    "backend/schemas.py": {
+      "bytes": 2756,
+      "sha256": "cc806767bea80bc0456364e4e5e3618c799b093029ee404d7c10b7b181354919"
+    },
+    "run_evaluation.py": {
+      "bytes": 27074,
+      "sha256": "e611989013a092b6f4c6dd18be6f7819e105995c6d9b1b5b06afb579df328a18"
+    },
+    "embedding.py": {
+      "bytes": 1604,
+      "sha256": "210717785493288921037aa54fb532a09841c0e1ed17312bed5222c1b98ef458"
+    },
+    "frontend/package.json": {
+      "bytes": 514,
+      "sha256": "c36a69a5de309beb53a17a8ad10d983629f5d8c5daa28342ffacabca9f86e8e9"
+    }
+  },
+  "ollama_version": "0.40.22",
+  "ollama_models": [
+    "qwen2.5:3b (357c53fb659c, 1.9 GB)"
+  ],
+  "node_version": "v24.18.1",
+  "npm_version": "11.16.0",
+  "gpu_driver": "581.57",
+  "gpu_vram_total_mib": 6141
+}

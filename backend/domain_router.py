@@ -115,6 +115,59 @@ def classify_federated_embeddings(query: str, embedding_model) -> List[str]:
         
     return [top_domain]
 
+def predict_domain_with_confidence(query: str, embedding_model=None) -> Dict[str, object]:
+    """
+    Independently predicts the router's best legal domain with a confidence score
+    and method ('keyword', 'embedding', or 'none'), used for manual-domain mismatch checks.
+    """
+    query_lower = (query or "").lower()
+    scores = {"criminal": 0, "family": 0, "land": 0}
+    for domain, keywords in DOMAIN_KEYWORDS.items():
+        for kw in keywords:
+            if kw in query_lower:
+                scores[domain] += 1
+
+    ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    top_dom, top_score = ranked[0]
+    second_score = ranked[1][1]
+
+    if top_score > 0 and top_score > second_score:
+        gap = top_score - second_score
+        if top_score >= 2 and gap >= 1:
+            conf = min(0.95, 0.78 + 0.05 * gap)
+        else:
+            conf = 0.72
+        return {
+            "domain": top_dom,
+            "confidence": round(conf, 3),
+            "method": "keyword",
+            "is_confident": conf >= 0.70,
+        }
+
+    if embedding_model:
+        try:
+            q_vec = embedding_model.embed_query(query)
+            sims = []
+            for domain, desc in DOMAIN_DESCRIPTIONS.items():
+                d_vec = embedding_model.embed_documents([desc])[0]
+                sims.append((domain, cosine_similarity(q_vec, d_vec)))
+            sims.sort(key=lambda x: x[1], reverse=True)
+            t_dom, t_sim = sims[0]
+            _, s_sim = sims[1]
+            gap = t_sim - s_sim
+            is_conf = (t_sim >= 0.65) and (gap >= 0.04)
+            return {
+                "domain": t_dom,
+                "confidence": round(float(t_sim), 3),
+                "method": "embedding",
+                "is_confident": bool(is_conf),
+            }
+        except Exception as e:
+            print(f"Embedding prediction fallback error: {e}")
+
+    return {"domain": None, "confidence": 0.0, "method": "none", "is_confident": False}
+
+
 def route_domains(query: str, requested_domain: Optional[str] = "auto", embedding_model=None) -> List[str]:
     """
     Determines the target domain(s) ('criminal', 'family', and/or 'land')

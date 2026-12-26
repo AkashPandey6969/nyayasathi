@@ -98,6 +98,8 @@ All source documents come from the **Nepal Law Commission**:
 
 ### Retrieval Upgrade (`data/eval_set_180.json`, 180 Non-Overlapping Queries)
 
+The `F_dual_rerank` configuration was selected using these same 180 queries, so treat its scores as development-set results, not held-out performance.
+
 | Config | R@1 | R@3 | R@5 | MRR | EN R@5 | NE R@5 | Crim R@5 | Fam R@5 | Land R@5 | AUC (RR) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prod Baseline (`top_k=5`) | 47.2% | 59.4% | 68.3% | 0.5453 | 55.6% | 81.1% | 80.0% | 48.3% | 76.7% | — |
@@ -135,7 +137,6 @@ cd nyayasathi
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install google-genai
 ```
 
 ### 2. Local Models (Ollama + HuggingFace)
@@ -143,7 +144,10 @@ Install [Ollama](https://ollama.com/) and pull the selected local model:
 ```powershell
 ollama pull gemma4:e4b-it-qat
 ```
-Ensure `intfloat/multilingual-e5-large` and `BAAI/bge-reranker-v2-m3` are cached locally (`embedding.py` uses `local_files_only=True` once downloaded).
+Both search models are loaded from the local cache only, so download them once before the first run:
+```powershell
+python -c "from huggingface_hub import snapshot_download as d; d('intfloat/multilingual-e5-large'); d('BAAI/bge-reranker-v2-m3')"
+```
 
 ### 3. Environment Configuration (`.env`)
 Create a `.env` file in the project root (never commit it):

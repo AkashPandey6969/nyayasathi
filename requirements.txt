@@ -9,6 +9,13 @@ langchain-huggingface
 sentence-transformers
 torch
 google-generativeai
+google-genai
+transformers
+numpy
+pymupdf
+npttf2utf
+tqdm
+openpyxl
 python-dotenv
 pytest
 pytest-asyncio
